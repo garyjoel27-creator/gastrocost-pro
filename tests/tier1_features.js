@@ -1697,7 +1697,7 @@ function runTier1Tests(registerTest) {
     assert(html.includes('id="legal-modal"') && html.includes('id="btn-arsopol-wipe"'), 'Must include RGPD/ARSOPOL legal tools');
     assert(fs.existsSync(path.join(rootDir, 'icon.svg')), 'icon.svg must exist');
     assert.strictEqual(manifest.display, 'standalone', 'manifest.json must configure standalone PWA mode');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v21.8-cache'"), 'sw.js must bump cache version to v21.8');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.0-cache'"), 'sw.js must bump cache version to v22.0');
   });
 
   registerTest('T1.R10.6: Mobile & Tablet scroll architecture unblocks end-of-strip buttons and modals', () => {
@@ -1808,7 +1808,7 @@ function runTier1Tests(registerTest) {
 
     const sw = getServiceWorkerJs();
     assert(sw.includes("const CACHE_NAME = 'gastrocost-v16.8-cache'"), 'sw.js baseline comment must remain intact');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v21.8-cache'"), 'sw.js cache version must be v21.8');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.0-cache'"), 'sw.js cache version must be v22.0');
   });
 
   registerTest('T1.R11.1: Albaranes Parser handles natural Spanish delivery notes, CSV & sanitary lots', () => {
@@ -2009,7 +2009,7 @@ function runTier1Tests(registerTest) {
     const indexStat = fs.statSync(path.join(rootDir, 'index.html'));
     assert(indexStat.size < 1100 * 1024, `index.html size (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v21.8-cache'"), 'sw.js must run v21.8 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.0-cache'"), 'sw.js must run v22.0 cache');
   });
 
   registerTest('T1.R11.6: Full-Viewport Responsive & Anti-Overflow Engine adapts from 360px mobile to desktop', () => {
@@ -2157,7 +2157,7 @@ function runTier1Tests(registerTest) {
     assert.strictEqual(cl.archivedLocal, true, 'Closure must mark archivedLocal = true after folder write');
 
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v21.8-cache'"), 'sw.js must run v21.8 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.0-cache'"), 'sw.js must run v22.0 cache');
   });
 
   registerTest('T1.R13.1: Quick Weekly Price Paste records purchase-to-purchase history & cascades recipes', () => {
@@ -2267,7 +2267,7 @@ function runTier1Tests(registerTest) {
     assert(html.includes('V21.0 Visual Legibility'), 'Visual legibility floor stylesheet must be present');
     assert(html.includes('.appcc-section-card { background:var(--s1)'), 'APPCC cards must use theme surface var(--s1) to avoid dark-on-dark in light themes');
     assert(html.includes('id="btn-test-ai-key"') && html.includes('_testGeminiConnection'), 'Settings must provide 1-click Gemini AI connection tester & status badge');
-    assert(html.includes("updateViaCache: 'none'") && html.includes('V21.8 COMMERCIAL SUITE'), 'SW registration must disable HTTP SW cache & display V21.8 badge');
+    assert(html.includes("updateViaCache: 'none'") && html.includes('V22.0 COMMERCIAL SUITE'), 'SW registration must disable HTTP SW cache & display V22.0 badge');
     assert(html.includes('V21.7 ATELIER GASTRONÓMICO') && html.includes('.btn-success-solid') && !html.includes('@keyframes metallicShimmer'), 'V21.7 Atelier flat layered palette must be active without metallic shimmer bloat');
     assert(html.includes('Plus Jakarta Sans') && html.includes('tabular-nums') && html.includes('id="ic-receipt"') && html.includes('.status-pill'), 'V21.8 Plus Jakarta Sans + tabular-nums, Lucide SVG sprite & status pills must be present');
     assert(html.includes('_renderHtmlToPdf') && html.includes('scrollX: 0, scrollY: 0'), 'APPCC PDF renderer must reset scroll coordinates via _renderHtmlToPdf');
@@ -2278,7 +2278,131 @@ function runTier1Tests(registerTest) {
     assert(indexStat.size < 1100 * 1024, `index.html (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
     assert(sw.includes('networkResponse.clone()') && sw.includes("event.request.mode === 'navigate'"), 'sw.js must use Network-First for HTML navigation with response cloning');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v21.8-cache'"), 'sw.js must run v21.8 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.0-cache'"), 'sw.js must run v22.0 cache');
+  });
+
+  registerTest('T1.R14.1: Chef Copiloto context snapshot injects live brand, catalog, recipes, albaranes & APPCC within char cap', () => {
+    const { GC, window } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+    app.db.brand = { restaurantName: 'Atelier Marisquería', chefName: 'Chef Mateo' };
+    app.db.catalog.push({ id: 'cat-cop-1', name: 'Bogavante Azul', price: 42.50, unit: 'g', waste: 35, allergens: ['crustacean'], lastSupplier: 'Mariscos Vigo' });
+    app._commitAlbaran({
+      supplier: 'Mariscos Vigo',
+      number: 'ALB-COP-01',
+      date: '2026-11-28',
+      lines: [{ name: 'Bogavante Azul', qty: 3, unit: 'kg', unitPrice: 44.00, catalogId: 'cat-cop-1' }]
+    });
+
+    const snap = app._buildRestaurantContextSnapshot(6000);
+    assert(snap.length <= 6000, 'Context snapshot must obey maxChars budget');
+    assert(snap.includes('Atelier Marisquería') && snap.includes('Chef Mateo'), 'Snapshot must include restaurant branding');
+    assert(snap.includes('Bogavante Azul') && snap.includes('Mariscos Vigo'), 'Snapshot must include catalog & supplier metadata');
+    assert(snap.includes('ALB-COP-01') && snap.includes('APPCC HOY'), 'Snapshot must include recent albaranes & APPCC state');
+  });
+
+  registerTest('T1.R14.2: Chef Copiloto action parser, XSS guard & 1-tap create_recipe matching catalog with reload persistence', () => {
+    const { GC, window } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+    app.db.catalog.push({ id: 'cat-cop-ib', name: 'Jamón Ibérico Bellota', price: 60.00, category: 'protein', unit: 'g', waste: 0, allergens: [] });
+    app.db.catalog.push({ id: 'cat-cop-le', name: 'Leche Entera Fresca', price: 1.20, category: 'dairy', unit: 'g', waste: 0, allergens: ['dairy'] });
+
+    const safeHtml = app._formatCopilotMarkdown('<script>alert(1)</script> **Margen OK**');
+    assert(!safeHtml.includes('<script>') && safeHtml.includes('&lt;script&gt;') && safeHtml.includes('<strong>Margen OK</strong>'), 'Markdown formatter must escape HTML/XSS');
+
+    const rawAi = `He preparado la ficha:\n\`\`\`gastrocost-action\n{"action":"create_recipe","dishName":"Croquetas de Jamón Copiloto","portions":10,"fcGoal":26,"ingredients":[{"name":"Jamón Ibérico Bellota","net":300,"unit":"g","price":10},{"name":"Leche Entera Fresca","net":1000,"unit":"g","price":1},{"name":"Panko Japonés Crujiente","net":120,"unit":"g","price":4.5,"allergens":["gluten"]}],"steps":["Hacer roux","Enfriar y bolear"]}\n\`\`\``;
+    const parsed = app._parseCopilotResponse(rawAi);
+    assert(!parsed.cleanText.includes('gastrocost-action'), 'Fenced action block must be stripped from visible markdown');
+    assert.strictEqual(parsed.actions.length, 1);
+    assert.strictEqual(parsed.actions[0].action, 'create_recipe');
+
+    const created = app._executeCopilotCreateRecipe(parsed.actions[0]);
+    assert(created && created.id && created.matchedCount === 2, `Must match 2 existing catalog items automatically, got ${created && created.matchedCount}`);
+    const createdRec = app.db.recipes[created.id];
+    assert.strictEqual(app.db.activeId, created.id, 'Newly created recipe must become active');
+    assert.strictEqual(createdRec.ingredients[0].originalPrice, 60.00, 'Catalog real price must override AI estimate (60 vs 10)');
+    assert(createdRec.ingredients[1].allergens.includes('dairy'), 'Catalog allergen dairy must be inherited');
+    assert(createdRec.config.notes.includes('1. Hacer roux'), 'Numbered culinary steps must populate recipe notes');
+
+    const rawLs = window.localStorage.getItem('gc_v11');
+    const env2 = loadGastroCostApp({ initialStorage: { gc_v11: rawLs } });
+    const app2 = new env2.GC();
+    assert(app2.db.recipes[created.id] && app2.db.recipes[created.id].config.dishName === 'Croquetas de Jamón Copiloto', 'Copilot-created recipe must survive reload');
+  });
+
+  registerTest('T1.R14.3: Event shopping list expands sub-recipes recursively, applies waste & groups WhatsApp order by supplier', () => {
+    const { GC, window } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    app.db.catalog.push({ id: 'cat-sh-hue', name: 'Hueso Ternera Cop', price: 5.00, category: 'protein', unit: 'g', waste: 20, allergens: [], lastSupplier: 'Cárnicas Norte' });
+    app.db.catalog.push({ id: 'cat-sh-arr', name: 'Arroz Carnaroli Cop', price: 4.00, category: 'other', unit: 'g', waste: 0, allergens: [], lastSupplier: 'Despensa Sur' });
+
+    const subId = 'sub-cop-caldo';
+    app.db.recipes[subId] = {
+      id: subId,
+      config: { dishName: 'Caldo Ternera Cop', portions: 1, isSubRecipe: true, yieldQty: 2, yieldUnit: 'L' },
+      ingredients: [{ id: 's1', name: 'Hueso Ternera Cop', net: 1000, waste: 20, gross: 1250, originalPrice: 5.00, cost: 6.25, unit: 'g', allergens: [] }]
+    };
+    const dishId = 'dish-cop-risotto';
+    app.db.recipes[dishId] = {
+      id: dishId,
+      config: { dishName: 'Risotto Milanesa Cop', portions: 2, fcGoal: 28, taxRate: 10 },
+      ingredients: [
+        { id: 'd1', name: 'Caldo Ternera Cop', isSubRecipe: true, subRecipeId: subId, net: 1000, waste: 0, gross: 1000, originalPrice: 3.125, cost: 3.125, unit: 'g', allergens: [] },
+        { id: 'd2', name: 'Arroz Carnaroli Cop', net: 200, waste: 0, gross: 200, originalPrice: 4.00, cost: 0.80, unit: 'g', allergens: [] }
+      ]
+    };
+
+    const list = app._buildEventShoppingList([{ recipeId: dishId, pax: 20 }]);
+    const hueso = list.items.find(i => i.name === 'Hueso Ternera Cop');
+    const arroz = list.items.find(i => i.name === 'Arroz Carnaroli Cop');
+    assert(hueso && Math.abs(hueso.grossQty - 6250) < 0.5, `Sub-recipe waste expansion must require 6250g Hueso, got ${hueso && hueso.grossQty}`);
+    assert(arroz && Math.abs(arroz.grossQty - 2000) < 0.5, 'Direct ingredient must require 2000g Arroz');
+    assert(list.bySupplier['Cárnicas Norte'] && list.bySupplier['Despensa Sur'], 'Items must be grouped by catalog supplier');
+    assert(list.whatsappText.includes('Cárnicas Norte') && list.whatsappText.includes('Despensa Sur') && list.whatsappText.includes('6.25 kg/L'), 'WhatsApp order text must format suppliers & kg/L totals');
+  });
+
+  registerTest('T1.R14.4: Allergen-safe menu filter (including sub-recipes), offline router & V22.0 UI controls + size < 1.1MB', () => {
+    const fs = require('fs');
+    const path = require('path');
+    const rootDir = path.join(__dirname, '..');
+    const html = getIndexHtml();
+    const indexStat = fs.statSync(path.join(rootDir, 'index.html'));
+    const { GC, window } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    app.db.recipes['sub-pesto-nut'] = {
+      id: 'sub-pesto-nut',
+      config: { dishName: 'Pesto Piñones Cop', portions: 1, isSubRecipe: true, yieldQty: 500, yieldUnit: 'g' },
+      ingredients: [
+        { id: 'pn1', name: 'Piñones', net: 100, waste: 0, gross: 100, originalPrice: 40, cost: 4, unit: 'g', allergens: ['nuts'] },
+        { id: 'pn2', name: 'Parmesano', net: 100, waste: 0, gross: 100, originalPrice: 20, cost: 2, unit: 'g', allergens: ['dairy'] }
+      ]
+    };
+    app.db.recipes['dish-cop-pasta'] = {
+      id: 'dish-cop-pasta',
+      config: { dishName: 'Pasta al Pesto Cop', portions: 2, fcGoal: 28, taxRate: 10 },
+      ingredients: [{ id: 'pp1', name: 'Pesto Piñones Cop', isSubRecipe: true, subRecipeId: 'sub-pesto-nut', net: 100, waste: 0, gross: 100, originalPrice: 12, cost: 1.2, unit: 'g', allergens: [] }]
+    };
+    app.db.recipes['dish-cop-clean'] = {
+      id: 'dish-cop-clean',
+      config: { dishName: 'Lubina a la Plancha Cop', portions: 1, fcGoal: 28, taxRate: 10 },
+      ingredients: [{ id: 'cl1', name: 'Lubina', net: 250, waste: 0, gross: 250, originalPrice: 18, cost: 4.5, unit: 'g', allergens: ['fish'] }]
+    };
+
+    const safeRes = app._findAllergenSafeDishes('Cliente alergico sin lacteos ni frutos secos');
+    assert(safeRes.excludedKeys.includes('dairy') && safeRes.excludedKeys.includes('nuts'), 'Natural Spanish query must map dairy & nuts keys');
+    assert(safeRes.safeDishes.some(d => d.id === 'dish-cop-clean'), 'Fish-only dish must remain safe');
+    assert(!safeRes.safeDishes.some(d => d.id === 'dish-cop-pasta') && safeRes.unsafeDishes.some(d => d.id === 'dish-cop-pasta'), 'Dish inheriting dairy+nuts via sub-recipe must be flagged unsafe');
+
+    const offReply = app._handleOfflineCopilotQuery('¿Qué puede pedir sin lácteos ni frutos secos?');
+    assert(offReply.includes('Lubina a la Plancha Cop') && offReply.includes('Pasta al Pesto Cop'), 'Offline copilot router must report safe & unsafe dishes accurately');
+
+    assert(html.includes('id="ai-recipe-photo-input"') && html.includes('id="ai-btn-mic-chat"') && html.includes('id="btn-ai-clear-chat"') && html.includes('id="ai-ctx-pill"'), 'V22.0 Chef Copiloto UI controls must exist');
+    assert(indexStat.size < 1100 * 1024, `index.html size (${indexStat.size} B) must stay strictly under 1.1 MB`);
   });
 }
 

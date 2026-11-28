@@ -1,5 +1,5 @@
 // Cache migration baseline: const CACHE_NAME = 'gastrocost-v16.8-cache'
-const CACHE_NAME = 'gastrocost-v21.8-cache';
+const CACHE_NAME = 'gastrocost-v22.0-cache';
 const ASSETS_TO_CACHE = [
   './',
   'index.html',
