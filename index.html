@@ -2721,373 +2721,338 @@ padding: 8px 8px calc(120px + env(safe-area-inset-bottom, 24px)) 8px !important;
 }
 
 /* ═══════════════════════════════════════════════
-   V15.7 LUXURY NEUMORPHISM SUITE
-   - Carbón & Oro Oscuro (Dark Neomorphism)
-   - Perla & Bronce/Cobre (Light Neomorphism)
-   - Navy & Plata (Executive Neomorphism)
+   V21.7 ATELIER GASTRONÓMICO — 2026 FLAT LAYERED SYSTEM
+   - Atelier Noche (Carbón cálido & Oro latón)
+   - Atelier Cocina (Piedra lino & Bronce tostado)
+   - Pizarra Ejecutiva (Navy & Acero)
    ═══════════════════════════════════════════════ */
 :root {
---nm-out: -5px -5px 12px rgba(255, 255, 255, 0.035), 6px 6px 14px rgba(0, 0, 0, 0.75);
---nm-out-sm: -3px -3px 7px rgba(255, 255, 255, 0.03), 4px 4px 8px rgba(0, 0, 0, 0.65);
---nm-in: inset -3px -3px 7px rgba(255, 255, 255, 0.025), inset 3px 3px 7px rgba(0, 0, 0, 0.75);
---nm-btn-active: inset -2px -2px 5px rgba(255, 255, 255, 0.04), inset 2px 2px 6px rgba(0, 0, 0, 0.85);
---shimmer-glow: rgba(212, 175, 55, 0.35);
---r-pill: 9999px;
---r-card: 20px;
+--nm-out: 0 1px 2px rgba(0, 0, 0, 0.35);
+--nm-out-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+--nm-in: none;
+--nm-btn-active: none;
+--shimmer-glow: transparent;
+--r-pill: 10px;
+--r-card: 14px;
 }
 
-/* 👑 TEMA 1: CARBÓN & ORO OSCURO (Default) */
+/* 👑 TEMA 1: ATELIER NOCHE — CARBÓN & ORO (Default) */
 body.theme-carbon-gold,
 body.theme-default,
 body:not([class*="theme-"]) {
---s0: #131418;
---s1: #1a1b22;
---s2: #15161c;
---s3: #22232c;
---s4: #2a2b36;
+--s0: #111215;
+--s1: #181a1f;
+--s2: #20232a;
+--s3: #282c35;
+--s4: #323743;
 
---glass: rgba(26, 27, 34, 0.88);
---glass-border: rgba(212, 175, 55, 0.16);
---glass-hover: rgba(212, 175, 55, 0.05);
+--glass: rgba(24, 26, 31, 0.92);
+--glass-border: rgba(244, 242, 236, 0.08);
+--glass-hover: rgba(212, 176, 89, 0.06);
 
---b1: rgba(212, 175, 55, 0.12);
---b2: rgba(212, 175, 55, 0.22);
---b3: rgba(212, 175, 55, 0.35);
+--b1: rgba(244, 242, 236, 0.08);
+--b2: rgba(244, 242, 236, 0.15);
+--b3: rgba(212, 176, 89, 0.38);
 
---t1: #f8f6f0;
---t2: #c8c3b6;
---t3: #928b7e;
---t4: #5e594f;
+--t1: #f4f2ec;
+--t2: #cbc6bc;
+--t3: #9e988c;
+--t4: #8a8478;
 
---cyan: #d4af37; /* Rich Burnished Gold */
---cyanD: #aa8c2c;
---cyanL: rgba(212, 175, 55, 0.14);
---cyanG: rgba(212, 175, 55, 0.07);
+--gold: #d4b059;
+--gold-light: #e7cf8e;
+--gold-dark: #a68536;
+--gold-subtle: rgba(212, 176, 89, 0.13);
 
---green: #34d399;
---greenD: #10b981;
---greenL: rgba(52, 211, 153, 0.12);
+--cyan: #d4b059;
+--cyanD: #b5903a;
+--cyanL: rgba(212, 176, 89, 0.14);
+--cyanG: rgba(212, 176, 89, 0.08);
 
---purple: #d4af37;
---purpleD: #aa8c2c;
---purpleL: rgba(212, 175, 55, 0.12);
+--green: #4ade80;
+--greenD: #15803d;
+--greenL: rgba(74, 222, 128, 0.12);
+
+--purple: #d4b059;
+--purpleD: #b5903a;
+--purpleL: rgba(212, 176, 89, 0.12);
 
 --amber: #fbbf24;
---amberD: #f59e0b;
---amberL: rgba(251, 191, 36, 0.12);
+--amberD: #d97706;
+--amberL: rgba(251, 191, 36, 0.13);
 
 --red: #f87171;
---redD: #ef4444;
---redL: rgba(248, 113, 113, 0.12);
+--redD: #dc2626;
+--redL: rgba(248, 113, 113, 0.13);
 
---nm-out: -5px -5px 12px rgba(255, 255, 255, 0.035), 6px 6px 14px rgba(0, 0, 0, 0.75);
---nm-out-sm: -3px -3px 7px rgba(255, 255, 255, 0.03), 4px 4px 8px rgba(0, 0, 0, 0.65);
---nm-in: inset -3px -3px 7px rgba(255, 255, 255, 0.025), inset 3px 3px 7px rgba(0, 0, 0, 0.75);
---nm-btn-active: inset -2px -2px 5px rgba(255, 255, 255, 0.04), inset 2px 2px 6px rgba(0, 0, 0, 0.85);
---shimmer-glow: rgba(212, 175, 55, 0.4);
+--nm-out: 0 1px 2px rgba(0, 0, 0, 0.35);
+--nm-out-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+--nm-in: none;
+--nm-btn-active: none;
+--shimmer-glow: transparent;
 
 background-color: var(--s0);
-background-image:
-radial-gradient(ellipse at 15% 50%, rgba(212, 175, 55, 0.035) 0%, transparent 55%),
-radial-gradient(ellipse at 85% 15%, rgba(212, 175, 55, 0.025) 0%, transparent 50%),
-radial-gradient(ellipse at 50% 95%, rgba(255, 255, 255, 0.015) 0%, transparent 45%);
+background-image: none;
 }
 
-/* 🕊️ TEMA 2: PERLA & BRONCE (Light Neomorphism) */
+/* ☀️ TEMA 2: ATELIER COCINA — PIEDRA LINO & BRONCE (Light) */
 body.theme-pearl-bronze,
 body.theme-chef-imperial {
---s0: #e6e9ef;
---s1: #edf0f7;
---s2: #e1e5ed;
---s3: #d5dae4;
---s4: #c9cfdc;
+--s0: #f5f2eb;
+--s1: #ffffff;
+--s2: #ede9df;
+--s3: #e3ded2;
+--s4: #d6d0c2;
 
---glass: rgba(237, 240, 247, 0.92);
---glass-border: rgba(184, 106, 40, 0.16);
---glass-hover: rgba(184, 106, 40, 0.05);
+--glass: rgba(255, 255, 255, 0.94);
+--glass-border: rgba(24, 26, 31, 0.10);
+--glass-hover: rgba(138, 83, 21, 0.05);
 
---b1: rgba(184, 106, 40, 0.12);
---b2: rgba(184, 106, 40, 0.22);
---b3: rgba(184, 106, 40, 0.35);
+--b1: rgba(24, 26, 31, 0.10);
+--b2: rgba(24, 26, 31, 0.18);
+--b3: rgba(138, 83, 21, 0.38);
 
---t1: #1a1e26;
---t2: #3a4250;
---t3: #5f6b7d;
---t4: #8792a2;
+--t1: #181a1f;
+--t2: #3d3b36;
+--t3: #5e5a52;
+--t4: #6e6a61;
 
---cyan: #b86a28; /* Warm Bronze / Copper */
---cyanD: #944e16;
---cyanL: rgba(184, 106, 40, 0.12);
---cyanG: rgba(184, 106, 40, 0.06);
+--cyan: #8a5315;
+--cyanD: #6e410e;
+--cyanL: rgba(138, 83, 21, 0.11);
+--cyanG: rgba(138, 83, 21, 0.06);
 --gold: #8a5315;
---gold-subtle: rgba(138, 83, 21, 0.12);
+--gold-subtle: rgba(138, 83, 21, 0.11);
 
---green: #10b981;
---greenD: #047857;
---greenL: rgba(16, 185, 129, 0.1);
+--green: #047857;
+--greenD: #065f46;
+--greenL: rgba(4, 120, 87, 0.10);
 
---purple: #b86a28;
---purpleD: #944e16;
---purpleL: rgba(184, 106, 40, 0.1);
+--purple: #8a5315;
+--purpleD: #6e410e;
+--purpleL: rgba(138, 83, 21, 0.10);
 
---amber: #d97706;
---amberD: #b45309;
---amberL: rgba(217, 119, 6, 0.1);
+--amber: #b45309;
+--amberD: #92400e;
+--amberL: rgba(180, 83, 9, 0.10);
 
---red: #dc2626;
+--red: #b91c1c;
 --redD: #991b1b;
---redL: rgba(220, 38, 38, 0.1);
+--redL: rgba(185, 28, 28, 0.10);
 
---nm-out: -6px -6px 14px #ffffff, 6px 6px 14px rgba(166, 175, 190, 0.6);
---nm-out-sm: -3px -3px 8px #ffffff, 3px 3px 8px rgba(166, 175, 190, 0.52);
---nm-in: inset -3px -3px 7px #ffffff, inset 3px 3px 7px rgba(166, 175, 190, 0.65);
---nm-btn-active: inset -2px -2px 5px #ffffff, inset 2px 2px 6px rgba(166, 175, 190, 0.85);
---shimmer-glow: rgba(184, 106, 40, 0.4);
+--nm-out: 0 1px 3px rgba(24, 26, 31, 0.07);
+--nm-out-sm: 0 1px 2px rgba(24, 26, 31, 0.05);
+--nm-in: none;
+--nm-btn-active: none;
+--shimmer-glow: transparent;
 
 --kit-bg: #ffffff;
---kit-text: #1a1e26;
---kit-hdr-bg: #944e16;
+--kit-text: #181a1f;
+--kit-hdr-bg: #181a1f;
 --kit-hdr-text: #ffffff;
---kit-border: #d5dae4;
+--kit-border: #d6d0c2;
 --kit-row-bg: #ffffff;
---kit-row-hover: #f7f8fc;
---kit-row-checked: #e1e5ed;
---kit-row-border: #e1e5ed;
+--kit-row-hover: #f5f2eb;
+--kit-row-checked: #ede9df;
+--kit-row-border: #e3ded2;
 
 background-color: var(--s0);
-background-image:
-radial-gradient(ellipse at 15% 50%, rgba(184, 106, 40, 0.035) 0%, transparent 55%),
-radial-gradient(ellipse at 85% 15%, rgba(217, 119, 6, 0.025) 0%, transparent 50%),
-radial-gradient(ellipse at 50% 95%, rgba(16, 185, 129, 0.02) 0%, transparent 45%);
+background-image: none;
 }
 body.theme-pearl-bronze .ux-drawer,
-body.theme-chef-imperial .ux-drawer { background: rgba(255,255,255,0.65); border-color: rgba(138,83,21,0.22); }
+body.theme-chef-imperial .ux-drawer { background: #faf8f4; border-color: rgba(24,26,31,0.12); }
 body.theme-pearl-bronze .ux-subtab.active,
-body.theme-chef-imperial .ux-subtab.active { background: rgba(138,83,21,0.14); border-color: rgba(138,83,21,0.45); color: #7c450d; }
+body.theme-chef-imperial .ux-subtab.active { background: rgba(138,83,21,0.12); border-color: rgba(138,83,21,0.45); color: #6e410e; }
 body.theme-pearl-bronze .appcc-pill-ok,
-body.theme-chef-imperial .appcc-pill-ok { color: #047857; background: rgba(16,185,129,0.14); border-color: rgba(4,120,87,0.4); }
+body.theme-chef-imperial .appcc-pill-ok { color: #047857; background: rgba(4,120,87,0.10); border-color: rgba(4,120,87,0.4); }
 body.theme-pearl-bronze .appcc-pill-pending,
-body.theme-chef-imperial .appcc-pill-pending { color: #92400e; background: rgba(217,119,6,0.14); border-color: rgba(146,64,14,0.4); }
+body.theme-chef-imperial .appcc-pill-pending { color: #92400e; background: rgba(180,83,9,0.10); border-color: rgba(146,64,14,0.4); }
 
-/* ⚓ TEMA 3: NAVY & PLATA (Executive Neomorphism) */
+/* ⚓ TEMA 3: PIZARRA EJECUTIVA — NAVY & ACERO */
 body.theme-navy-silver,
 body.theme-nordic-forest {
 --s0: #0b1322;
 --s1: #121c32;
---s2: #0e172a;
---s3: #182644;
---s4: #203154;
+--s2: #18243e;
+--s3: #203052;
+--s4: #2a3d66;
 
---glass: rgba(18, 28, 50, 0.9);
---glass-border: rgba(148, 163, 184, 0.16);
---glass-hover: rgba(148, 163, 184, 0.05);
+--glass: rgba(18, 28, 50, 0.92);
+--glass-border: rgba(148, 163, 184, 0.14);
+--glass-hover: rgba(56, 189, 248, 0.06);
 
---b1: rgba(148, 163, 184, 0.12);
---b2: rgba(148, 163, 184, 0.22);
---b3: rgba(148, 163, 184, 0.35);
+--b1: rgba(148, 163, 184, 0.14);
+--b2: rgba(148, 163, 184, 0.24);
+--b3: rgba(56, 189, 248, 0.38);
 
 --t1: #f8fafc;
 --t2: #cbd5e1;
---t3: #94a3b8;
---t4: #64748b;
+--t3: #a2b3cc;
+--t4: #889bb8;
 
---cyan: #38bdf8; /* Ice Cyan & Platinum Silver */
+--gold: #d4b059;
+--gold-subtle: rgba(212, 176, 89, 0.12);
+--cyan: #38bdf8;
 --cyanD: #0284c7;
 --cyanL: rgba(56, 189, 248, 0.14);
 --cyanG: rgba(56, 189, 248, 0.07);
 
---green: #34d399;
---greenD: #10b981;
---greenL: rgba(52, 211, 153, 0.12);
+--green: #4ade80;
+--greenD: #15803d;
+--greenL: rgba(74, 222, 128, 0.12);
 
 --purple: #38bdf8;
 --purpleD: #0284c7;
 --purpleL: rgba(56, 189, 248, 0.12);
 
 --amber: #fbbf24;
---amberD: #f59e0b;
+--amberD: #d97706;
 --amberL: rgba(251, 191, 36, 0.12);
 
 --red: #f87171;
---redD: #ef4444;
+--redD: #dc2626;
 --redL: rgba(248, 113, 113, 0.12);
 
---nm-out: -5px -5px 13px rgba(255, 255, 255, 0.035), 6px 6px 16px rgba(3, 7, 18, 0.85);
---nm-out-sm: -3px -3px 8px rgba(255, 255, 255, 0.03), 4px 4px 9px rgba(3, 7, 18, 0.8);
---nm-in: inset -3px -3px 7px rgba(255, 255, 255, 0.03), inset 3px 3px 7px rgba(3, 7, 18, 0.85);
---nm-btn-active: inset -2px -2px 5px rgba(255, 255, 255, 0.04), inset 2px 2px 6px rgba(3, 7, 18, 0.95);
---shimmer-glow: rgba(56, 189, 248, 0.4);
+--nm-out: 0 1px 2px rgba(3, 7, 18, 0.4);
+--nm-out-sm: 0 1px 2px rgba(3, 7, 18, 0.3);
+--nm-in: none;
+--nm-btn-active: none;
+--shimmer-glow: transparent;
 
 --kit-bg: #121c32;
 --kit-text: #f8fafc;
---kit-hdr-bg: #0e172a;
+--kit-hdr-bg: #0b1322;
 --kit-hdr-text: #38bdf8;
---kit-border: #182644;
+--kit-border: #203052;
 --kit-row-bg: #121c32;
---kit-row-hover: #182644;
---kit-row-checked: #182644;
---kit-row-border: #182644;
+--kit-row-hover: #18243e;
+--kit-row-checked: #18243e;
+--kit-row-border: #203052;
 
 background-color: var(--s0);
-background-image:
-radial-gradient(ellipse at 15% 50%, rgba(56, 189, 248, 0.04) 0%, transparent 55%),
-radial-gradient(ellipse at 85% 15%, rgba(148, 163, 184, 0.03) 0%, transparent 50%),
-radial-gradient(ellipse at 50% 95%, rgba(56, 189, 248, 0.02) 0%, transparent 45%);
+background-image: none;
 }
 
 /* ═══════════════════════════════════════════════
-   NEUMORPHIC GLOBAL COMPONENTS ELEVATION
+   2026 FLAT LAYERED SURFACE & ACTION HIERARCHY
    ═══════════════════════════════════════════════ */
-
-/* 1. CARDS & CONTAINERS */
 .card, .export-modal-card {
 border-radius: var(--r-card) !important;
 box-shadow: var(--nm-out) !important;
 border: 1px solid var(--b1) !important;
-transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease) !important;
+transition: border-color 0.2s var(--ease) !important;
 }
-
 .card:hover {
-box-shadow: var(--nm-out), 0 8px 24px var(--shimmer-glow) !important;
+box-shadow: var(--nm-out) !important;
+border-color: var(--b2) !important;
 }
 
-/* 2. PILL BUTTONS & METALLIC SHIMMER */
 .btn {
 border-radius: var(--r-pill) !important;
-box-shadow: var(--nm-out-sm) !important;
-transition: all 0.22s var(--ease) !important;
+box-shadow: none !important;
+transition: background-color 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.12s var(--ease) !important;
 }
-
-.btn:hover {
-box-shadow: var(--nm-out) !important;
-transform: translateY(-1px);
-}
-
-.btn:active {
-box-shadow: var(--nm-btn-active) !important;
-transform: translateY(1px) scale(0.98) !important;
-}
+.btn:hover { box-shadow: none !important; filter: brightness(1.06); }
+.btn:active { box-shadow: none !important; transform: scale(0.985) !important; }
 
 .btn-primary, #btn-save, #btn-open-export {
-background: linear-gradient(135deg, var(--cyan), var(--cyanD)) !important;
-color: #0b0f19 !important;
-box-shadow: var(--nm-out-sm), 0 4px 14px var(--shimmer-glow) !important;
+background: var(--cyan) !important;
+color: #111215 !important;
+border: 1px solid var(--cyan) !important;
+box-shadow: none !important;
 font-weight: 700 !important;
-position: relative;
-overflow: hidden !important;
 }
-
+.btn-primary:hover, #btn-save:hover, #btn-open-export:hover {
+background: var(--cyanD) !important;
+border-color: var(--cyanD) !important;
+}
 body.theme-pearl-bronze .btn-primary,
 body.theme-pearl-bronze #btn-save,
-body.theme-pearl-bronze #btn-open-export {
+body.theme-pearl-bronze #btn-open-export,
+body.theme-chef-imperial .btn-primary,
+body.theme-chef-imperial #btn-save,
+body.theme-chef-imperial #btn-open-export {
 color: #ffffff !important;
 }
-
-/* METALLIC SHIMMER SWEEP ANIMATION */
-@keyframes metallicShimmer {
-0% { transform: translateX(-160%) skewX(-25deg); opacity: 0; }
-35% { opacity: 0.85; }
-100% { transform: translateX(280%) skewX(-25deg); opacity: 0; }
+.btn-success-solid {
+background: var(--greenD) !important;
+color: #ffffff !important;
+border: 1px solid var(--greenD) !important;
+font-weight: 700 !important;
 }
+.btn-success-solid:hover { filter: brightness(1.08); }
 
-.btn-primary::after, #btn-save::after, #btn-open-export::after {
-content: '';
-position: absolute;
-top: 0;
-left: 0;
-width: 45%;
-height: 100%;
-background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-transform: translateX(-160%) skewX(-25deg);
-pointer-events: none;
-}
-
-.btn-primary:hover::after, .btn-primary:active::after,
-#btn-save:hover::after, #btn-save:active::after,
-#btn-open-export:hover::after, #btn-open-export:active::after {
-
-animation: metallicShimmer 0.85s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* 3. INPUT FIELDS & SELECTS (Inset Neomorphism) */
 .fi, input[type="text"]:not(.visually-hidden), input[type="number"], input[type="url"], select.fi, textarea.fi {
-border-radius: 14px !important;
-box-shadow: var(--nm-in) !important;
-border: 1px solid var(--b1) !important;
+border-radius: 10px !important;
+box-shadow: none !important;
+border: 1px solid var(--b2) !important;
 background: var(--s2) !important;
-transition: all 0.2s var(--ease) !important;
+transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease) !important;
 }
-
 .fi:focus, input:focus, select.fi:focus, textarea.fi:focus {
 border-color: var(--cyan) !important;
-box-shadow: var(--nm-in), 0 0 0 2px var(--cyanG) !important;
+box-shadow: 0 0 0 2px var(--cyanL) !important;
 outline: none !important;
 }
 
-/* 4. LOGO EMBOSSED WITH POLISHED LIGHT */
 .hdr {
-border-radius: 22px !important;
+border-radius: 14px !important;
 box-shadow: var(--nm-out) !important;
 border: 1px solid var(--b1) !important;
 }
-
 .logo {
 display: flex !important;
 align-items: center !important;
 gap: 10px !important;
-padding: 6px 14px !important;
-background: var(--s1) !important;
+padding: 4px 10px !important;
+background: transparent !important;
 border-radius: var(--r-pill) !important;
-box-shadow: var(--nm-out-sm) !important;
-border: 1px solid var(--b1) !important;
+box-shadow: none !important;
+border: 1px solid transparent !important;
 }
-
 .logo-mark {
 font-family: var(--font-heading, 'Playfair Display', serif) !important;
-font-size: 1.35rem !important;
-font-weight: 800 !important;
-letter-spacing: 0.5px !important;
+font-size: 1.3rem !important;
+font-weight: 700 !important;
+letter-spacing: 0.2px !important;
 color: var(--t1) !important;
-text-shadow: -1px -1px 1px rgba(255,255,255,0.12), 1px 2px 3px rgba(0,0,0,0.65) !important;
+text-shadow: none !important;
 display: inline-flex !important;
 align-items: baseline !important;
 }
-
 .logo-mark em {
 font-style: normal !important;
-font-weight: 900 !important;
-background: linear-gradient(135deg, #fff2cc 0%, var(--cyan) 50%, var(--cyanD) 100%) !important;
--webkit-background-clip: text !important;
--webkit-text-fill-color: transparent !important;
-background-clip: text !important;
-filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35)) !important;
+font-weight: 800 !important;
+color: var(--gold) !important;
+background: none !important;
+-webkit-text-fill-color: var(--gold) !important;
+filter: none !important;
 margin-right: 2px !important;
 }
-
 .logo-badge {
-border-radius: var(--r-pill) !important;
-box-shadow: var(--nm-out-sm) !important;
-font-size: 0.62rem !important;
-padding: 3px 10px !important;
+border-radius: 6px !important;
+box-shadow: none !important;
+font-size: 0.64rem !important;
+padding: 3px 8px !important;
+background: var(--gold-subtle) !important;
+border: 1px solid var(--b3) !important;
+color: var(--gold) !important;
 }
 
-/* 5. TABS & NAVIGATION BAR */
 .tabs-nav, .bottom-nav {
-border-radius: 20px !important;
+border-radius: 14px !important;
 box-shadow: var(--nm-out) !important;
 border: 1px solid var(--b1) !important;
 }
-
 .tab-btn {
-border-radius: var(--r-pill) !important;
-transition: all 0.2s var(--ease) !important;
+border-radius: 8px !important;
+transition: all 0.18s var(--ease) !important;
 }
-
 .tab-btn.active {
-box-shadow: var(--nm-in) !important;
-background: var(--s2) !important;
+box-shadow: none !important;
+background: var(--cyanL) !important;
 color: var(--cyan) !important;
-border: 1px solid var(--cyan) !important;
+border: 1px solid var(--b3) !important;
 }
 
 
@@ -3775,7 +3740,7 @@ body.printing-appcc-sticker #appcc-sticker-print { display:flex !important; flex
 <div class="hdr-left">
 <div class="logo">
 <span class="logo-mark"><em>Gastro</em>Cost PRO</span>
-<span class="logo-badge" style="background:linear-gradient(135deg, rgba(212,175,55,0.2), rgba(212,175,55,0.05));border:1px solid rgba(212,175,55,0.4);color:var(--gold);font-weight:700;letter-spacing:0.04em;">V21.6 COMMERCIAL SUITE</span>
+<span class="logo-badge" style="font-weight:700;letter-spacing:0.04em;">V21.7 COMMERCIAL SUITE</span>
 </div>
 <span class="save-ind" id="save-ind">
 <span class="save-dot"></span> Guardado
@@ -3793,7 +3758,7 @@ body.printing-appcc-sticker #appcc-sticker-print { display:flex !important; flex
 <button class="btn btn-ghost" id="btn-open-recipe-import" title="Importar Escandallo desde Excel (.xlsx / .csv)" style="display:inline-flex;align-items:center;gap:6px;border-color:rgba(34,197,94,0.3);color:var(--green);font-weight:600;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>📥 Importar Excel</span></button>
 <button class="btn btn-ghost" id="btn-open-settings" title="Ajustes del Sistema, IA y Conectividad" style="display:inline-flex;align-items:center;gap:6px;border-color:rgba(212,175,55,0.3);color:var(--gold);font-weight:600;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>⚙️ Ajustes</span></button>
 <button class="btn btn-ghost" id="btn-hdr-new" onclick="window.gc && window.gc.openNewRecipeModal()" title="Crear Nuevo Plato o Elaboración (Ctrl+N)" style="display:inline-flex;align-items:center;gap:6px;border-color:rgba(6,182,212,0.4);color:var(--cyan);font-weight:700;"><span style="font-size:0.95rem;">➕</span><span>Nuevo Plato</span></button>
-<button class="btn btn-primary" id="btn-hdr-save" onclick="window.gc && window.gc.saveCurrentRecipe()" title="Guardar Plato en Base de Datos (Ctrl+S)" style="display:none;align-items:center;gap:6px;font-weight:700;background:linear-gradient(135deg, #06b6d4, #0284c7);border:1px solid rgba(6,182,212,0.5);box-shadow:0 3px 12px rgba(6,182,212,0.3);"><span style="font-size:0.95rem;">💾</span><span>Guardar Plato</span></button>
+<button class="btn btn-primary" id="btn-hdr-save" onclick="window.gc && window.gc.saveCurrentRecipe()" title="Guardar Plato en Base de Datos (Ctrl+S)" style="display:none;align-items:center;gap:6px;font-weight:700;"><span style="font-size:0.95rem;">💾</span><span>Guardar Plato</span></button>
 <button class="btn btn-primary" id="btn-open-export" title="Exportar o Compartir Receta">📤 Exportar / Compartir</button>
 </div>
 </header>
@@ -4340,9 +4305,9 @@ Configuración
 </div>
 <div class="appcc-kpi-strip" style="margin-bottom:14px;">
 <div class="appcc-kpi-card"><span style="font-size:0.74rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Platos Afectados</span><span class="appcc-kpi-val" id="rad-kpi-count">0</span></div>
-<div class="appcc-kpi-card"><span style="font-size:0.74rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Impacto / Mes</span><span class="appcc-kpi-val" id="rad-kpi-monthly-loss" style="color:#f87171;">0,00 €/mes</span></div>
+<div class="appcc-kpi-card"><span style="font-size:0.74rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Impacto / Mes</span><span class="appcc-kpi-val" id="rad-kpi-monthly-loss" style="color:var(--red);">0,00 €/mes</span></div>
 <div class="appcc-kpi-card"><span style="font-size:0.74rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Insumo Crítico</span><span class="appcc-kpi-val" id="rad-kpi-top-ing" style="font-size:1rem;color:var(--amber);">Sin subidas</span></div>
-<div class="appcc-kpi-card"><span style="font-size:0.74rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Rentabilidad</span><span class="appcc-kpi-val" id="rad-kpi-health" style="font-size:1rem;color:#4ade80;">Óptima</span></div>
+<div class="appcc-kpi-card"><span style="font-size:0.74rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Rentabilidad</span><span class="appcc-kpi-val" id="rad-kpi-health" style="font-size:1rem;color:var(--green);">Óptima</span></div>
 </div>
 <div class="appcc-table-scroll">
 <table class="appcc-ld-table" style="table-layout:auto;">
@@ -4359,7 +4324,7 @@ Configuración
 <div style="display:flex;align-items:center;gap:8px;"><span>📢</span><span>Briefing Semanal (Cocina + Sala)</span></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
 <button type="button" id="btn-briefing-share" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(6,182,212,0.45);color:var(--cyan);">📲 Compartir</button>
-<button type="button" id="btn-briefing-pdf" class="btn btn-primary appcc-touch-btn" style="background:linear-gradient(135deg,#d4af37,#b45309);border-color:rgba(212,175,55,0.6);color:#060911;">📄 PDF Paseo</button>
+<button type="button" id="btn-briefing-pdf" class="btn btn-primary appcc-touch-btn">📄 PDF Paseo</button>
 </div>
 </div>
 <div class="fg2-resp">
@@ -4372,7 +4337,7 @@ Configuración
 </div>
 <div class="brief-card" style="border-color:rgba(34,197,94,0.4);">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-<strong style="color:#4ade80;font-size:0.9rem;">🍽️ Briefing SALA</strong>
+<strong style="color:var(--green);font-size:0.9rem;">🍽️ Briefing SALA</strong>
 <button type="button" id="btn-briefing-copy-sala" class="btn btn-ghost" style="min-height:38px;font-size:0.78rem;">📋 WhatsApp Sala</button>
 </div>
 <div id="briefing-sala-box" class="brief-body"></div>
@@ -4515,8 +4480,8 @@ Configuración
 <div class="appcc-kpi-strip">
 <div class="appcc-kpi-card"><span style="font-size:0.7rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Albaranes</span><span class="appcc-kpi-val" id="alb-kpi-count">0</span></div>
 <div class="appcc-kpi-card"><span style="font-size:0.7rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Compras Mes</span><span class="appcc-kpi-val" id="alb-kpi-spend" style="color:var(--gold);">0,00 €</span></div>
-<div class="appcc-kpi-card"><span style="font-size:0.7rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Subidas Precio</span><span class="appcc-kpi-val" id="alb-kpi-spikes" style="color:#f87171;">0</span></div>
-<div class="appcc-kpi-card"><span style="font-size:0.7rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Incidencias PCC</span><span class="appcc-kpi-val" id="alb-kpi-incidents" style="color:#fbbf24;">0</span></div>
+<div class="appcc-kpi-card"><span style="font-size:0.7rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Subidas Precio</span><span class="appcc-kpi-val" id="alb-kpi-spikes" style="color:var(--red);">0</span></div>
+<div class="appcc-kpi-card"><span style="font-size:0.7rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Incidencias PCC</span><span class="appcc-kpi-val" id="alb-kpi-incidents" style="color:var(--amber);">0</span></div>
 </div>
 
 <div class="ux-subtabs" data-subtab-group="albaranes" role="tablist">
@@ -4531,12 +4496,12 @@ Configuración
 <input type="file" id="alb-camera-input" class="visually-hidden" accept="image/*" capture="environment">
 <input type="file" id="alb-file-input" class="visually-hidden" accept="image/*,application/pdf,.csv,.xlsx,.xls">
 <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:10px;width:100%;">
-<button type="button" id="btn-alb-take-photo" class="btn btn-primary appcc-touch-btn" style="background:linear-gradient(135deg,#0284c7,#0369a1);">📷 Hacer Foto</button>
+<button type="button" id="btn-alb-take-photo" class="btn btn-primary appcc-touch-btn">📷 Hacer Foto</button>
 <button type="button" id="btn-alb-upload-file" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(6,182,212,0.45);color:var(--cyan);">📎 Subir PDF / Excel</button>
 </div>
 <div id="alb-ocr-action-wrap" style="display:none;flex-wrap:wrap;gap:10px;align-items:center;padding-top:6px;">
 <div id="alb-doc-preview" style="display:none;align-items:center;gap:10px;flex-wrap:wrap;flex:1;"></div>
-<button type="button" id="btn-alb-ocr-ai" class="btn btn-primary appcc-touch-btn" style="background:linear-gradient(135deg,#d4af37,#b45309);border-color:rgba(212,175,55,0.6);color:#060911;">🤖 Leer con IA</button>
+<button type="button" id="btn-alb-ocr-ai" class="btn btn-primary appcc-touch-btn">🤖 Leer con IA</button>
 </div>
 </div>
 
@@ -4638,7 +4603,7 @@ Configuración
 </details>
 
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-<button type="button" id="btn-alb-commit" class="btn btn-primary appcc-touch-btn" style="flex:1;min-width:min(240px,100%);background:linear-gradient(135deg,#10b981,#059669);border-color:rgba(16,185,129,0.5);">✅ Guardar Albarán y Actualizar Escandallos</button>
+<button type="button" id="btn-alb-commit" class="btn btn-success-solid appcc-touch-btn" style="flex:1;min-width:min(240px,100%);">✅ Guardar Albarán y Actualizar Escandallos</button>
 <button type="button" id="btn-alb-reset-draft" class="btn btn-ghost appcc-touch-btn">↺ Limpiar</button>
 </div>
 </div>
@@ -4651,8 +4616,8 @@ Configuración
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
 <h3 style="margin:0;font-size:0.95rem;color:var(--t1);font-weight:800;">📚 Archivo Digital de Albaranes</h3>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button type="button" id="btn-alb-export-csv" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(34,197,94,0.45);color:#4ade80;">📊 Exportar CSV</button>
-<button type="button" id="btn-alb-prune-photos" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(245,158,11,0.45);color:#fbbf24;">🧹 Limpiar Fotos</button>
+<button type="button" id="btn-alb-export-csv" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(34,197,94,0.45);color:var(--green);">📊 Exportar CSV</button>
+<button type="button" id="btn-alb-prune-photos" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(245,158,11,0.45);color:var(--amber);">🧹 Limpiar Fotos</button>
 </div>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
@@ -4692,7 +4657,7 @@ Configuración
 <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px;">
 <span style="font-size:1.25rem;">🛡️</span>
 <h2 style="margin:0;font-size:1.1rem;font-weight:800;color:var(--t1);">Control Oficial APPCC</h2>
-<span style="font-size:0.65rem;padding:3px 8px;border-radius:4px;background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid rgba(34,197,94,0.35);font-weight:700;">Reg. CE 852/2004</span>
+<span style="font-size:0.65rem;padding:3px 8px;border-radius:4px;background:rgba(34,197,94,0.15);color:var(--green);border:1px solid rgba(34,197,94,0.35);font-weight:700;">Reg. CE 852/2004</span>
 </div>
 <p style="margin:0;font-size:0.78rem;color:var(--t3);">Registros diarios en 1 toque por bloque: Frío, Etiquetas, Limpieza y Cierre.</p>
 </div>
@@ -4701,7 +4666,7 @@ Configuración
 <label for="appcc-responsible" style="font-size:0.68rem;color:var(--t3);font-weight:700;text-transform:uppercase;display:block;margin-bottom:3px;">Responsable</label>
 <input type="text" id="appcc-responsible" class="fi" placeholder="Ej. Chef / Turno Tarde" style="min-width:min(190px,100%);min-height:48px;font-size:0.82rem;">
 </div>
-<button type="button" id="btn-appcc-export-pdf" class="btn btn-primary appcc-touch-btn" style="background:linear-gradient(135deg,#d4af37,#b45309);border-color:rgba(212,175,55,0.6);color:#060911;">📄 Acta Oficial PDF</button>
+<button type="button" id="btn-appcc-export-pdf" class="btn btn-primary appcc-touch-btn">📄 Acta Oficial PDF</button>
 </div>
 </div>
 
@@ -4725,7 +4690,7 @@ Configuración
 <h3 style="margin:0;font-size:0.95rem;color:var(--t1);font-weight:800;">🌡️ Control de Cámaras y Equipos de Frío</h3>
 <p style="margin:3px 0 0;font-size:0.75rem;color:var(--t3);">Registra todas las óptimas en 1 toque o anota la lectura individual.</p>
 </div>
-<button type="button" id="btn-appcc-log-all-optimal" class="btn btn-primary appcc-touch-btn" style="background:linear-gradient(135deg,#10b981,#059669);border-color:rgba(16,185,129,0.5);">✓ Registrar Todas Óptimas</button>
+<button type="button" id="btn-appcc-log-all-optimal" class="btn btn-success-solid appcc-touch-btn">✓ Registrar Todas Óptimas</button>
 </div>
 <div id="appcc-chambers-grid" class="appcc-chambers-grid"></div>
 <details class="ux-drawer">
@@ -4798,7 +4763,7 @@ Configuración
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
 <button type="button" id="btn-appcc-save-label" class="btn btn-primary appcc-touch-btn">🏷️ Guardar Lote</button>
-<button type="button" id="btn-appcc-print-pack" class="btn btn-primary appcc-touch-btn" style="background:linear-gradient(135deg,#d4af37,#b45309);border-color:rgba(212,175,55,0.6);color:#060911;">🖨️ Imprimir Pack</button>
+<button type="button" id="btn-appcc-print-pack" class="btn btn-primary appcc-touch-btn">🖨️ Imprimir Pack</button>
 </div>
 </div>
 <details class="ux-drawer">
@@ -4807,7 +4772,7 @@ Configuración
 <button type="button" id="btn-appcc-print-x1" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(212,175,55,0.45);color:var(--gold);">🖨️ Pegatina x1</button>
 <button type="button" id="btn-appcc-print-x2" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(212,175,55,0.45);color:var(--gold);">🖨️ Doble x2</button>
 <button type="button" id="btn-appcc-export-label-pdf" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(6,182,212,0.45);color:var(--cyan);">📄 PDF Térmico</button>
-<button type="button" id="btn-appcc-save-preset" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(251,191,36,0.55);color:#fbbf24;">⭐ Guardar Plantilla</button>
+<button type="button" id="btn-appcc-save-preset" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(251,191,36,0.55);color:var(--amber);">⭐ Guardar Plantilla</button>
 </div>
 </details>
 <div id="appcc-thermal-preview" class="appcc-thermal-preview-wrap" aria-live="polite"><div style="font-size:0.74rem;color:#475569;font-weight:700;">Vista previa en vivo de etiqueta térmica</div></div>
@@ -4825,7 +4790,7 @@ Configuración
 <option value="expiring">Caducan Hoy / Caducados</option>
 <option value="consumed">Consumidos / Cerrados</option>
 </select>
-<button type="button" id="btn-appcc-export-trace-csv" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(34,197,94,0.45);color:#4ade80;font-size:0.78rem;">📊 Trazabilidad CSV</button>
+<button type="button" id="btn-appcc-export-trace-csv" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(34,197,94,0.45);color:var(--green);font-size:0.78rem;">📊 Trazabilidad CSV</button>
 </div>
 <div class="appcc-table-scroll">
 <table class="appcc-ld-table" style="table-layout:auto;">
@@ -4845,7 +4810,7 @@ Configuración
 <h3 style="margin:0;font-size:0.95rem;color:var(--t1);font-weight:800;">🧼 Plan de Limpieza y Desinfección</h3>
 <p style="margin:3px 0 0;font-size:0.75rem;color:var(--t3);">Verifica los puntos críticos diarios en 1 toque.</p>
 </div>
-<button type="button" id="btn-appcc-new-turn" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(245,158,11,0.45);color:#fbbf24;">🔄 Nuevo Turno (Reiniciar L+D)</button>
+<button type="button" id="btn-appcc-new-turn" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(245,158,11,0.45);color:var(--amber);">🔄 Nuevo Turno (Reiniciar L+D)</button>
 </div>
 <h4 style="margin:10px 0 6px;font-size:0.84rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.04em;">A) Puntos Críticos Diarios (Por Turno)</h4>
 <div class="appcc-table-scroll">
@@ -4882,7 +4847,7 @@ Configuración
 <h3 style="margin:0 0 4px;font-size:0.95rem;color:var(--t1);font-weight:800;">🔒 Cierre de Turno y Archivo</h3>
 <p style="margin:0;font-size:0.75rem;color:var(--t3);">Sella el cierre en 1 toque y elige dónde se guarda si lo deseas.</p>
 </div>
-<span id="appcc-outbox-badge" style="font-size:0.72rem;padding:4px 9px;border-radius:999px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);color:#4ade80;font-weight:700;">Cola Nube: 0 pendientes</span>
+<span id="appcc-outbox-badge" style="font-size:0.72rem;padding:4px 9px;border-radius:999px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);color:var(--green);font-weight:700;">Cola Nube: 0 pendientes</span>
 </div>
 
 <div style="padding:12px;border-radius:8px;border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.05);margin-bottom:12px;">
@@ -4891,7 +4856,7 @@ Configuración
 <div><label for="appcc-closure-notes" style="font-size:0.72rem;color:var(--t3);display:block;margin-bottom:4px;">Observaciones</label><input type="text" id="appcc-closure-notes" class="fi" placeholder="Ej. Cámaras OK, limpieza verificada" style="min-height:48px;width:100%;"></div>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-<button type="button" id="btn-appcc-close-day" class="btn btn-primary appcc-touch-btn" style="flex:1;min-width:min(240px,100%);background:linear-gradient(135deg,#10b981,#059669);border-color:rgba(16,185,129,0.5);">🔒 Cerrar y Archivar Turno APPCC</button>
+<button type="button" id="btn-appcc-close-day" class="btn btn-success-solid appcc-touch-btn" style="flex:1;min-width:min(240px,100%);">🔒 Cerrar y Archivar Turno APPCC</button>
 <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;color:var(--t2);cursor:pointer;min-height:36px;"><input type="checkbox" id="appcc-closure-reset-ld"> Reiniciar L+D tras cerrar</label>
 </div>
 </div>
@@ -4933,8 +4898,8 @@ Configuración
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
 <div><label for="appcc-closure-from" style="font-size:0.7rem;color:var(--t3);display:block;margin-bottom:3px;">Desde</label><input type="date" id="appcc-closure-from" class="fi" style="min-height:44px;"></div>
 <div><label for="appcc-closure-to" style="font-size:0.7rem;color:var(--t3);display:block;margin-bottom:3px;">Hasta</label><input type="date" id="appcc-closure-to" class="fi" style="min-height:44px;"></div>
-<button type="button" id="btn-appcc-export-range-pdf" class="btn btn-primary appcc-touch-btn" style="background:linear-gradient(135deg,#d4af37,#b45309);border-color:rgba(212,175,55,0.6);color:#060911;">📄 PDF Consolidado</button>
-<button type="button" id="btn-appcc-export-closures-csv" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(34,197,94,0.45);color:#4ade80;">📊 CSV Cierres</button>
+<button type="button" id="btn-appcc-export-range-pdf" class="btn btn-primary appcc-touch-btn">📄 PDF Consolidado</button>
+<button type="button" id="btn-appcc-export-closures-csv" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(34,197,94,0.45);color:var(--green);">📊 CSV Cierres</button>
 </div>
 <div class="appcc-table-scroll">
 <table class="appcc-ld-table" style="table-layout:auto;">
@@ -5049,7 +5014,7 @@ Tus recetas y registros APPCC se guardan simultáneamente en <strong>LocalStorag
 <button type="button" class="btn btn-ghost" id="btn-settings-restore-backup" style="font-size:0.72rem;padding:6px 12px;border-color:rgba(6,182,212,0.4);color:var(--cyan);">
 📂 Restaurar Copia JSON
 </button>
-<button type="button" class="btn btn-ghost" id="btn-settings-clear-demos" style="font-size:0.72rem;padding:6px 12px;border-color:rgba(245,158,11,0.4);color:#fbbf24;">
+<button type="button" class="btn btn-ghost" id="btn-settings-clear-demos" style="font-size:0.72rem;padding:6px 12px;border-color:rgba(245,158,11,0.4);color:var(--amber);">
 🧹 Vaciar Recetas de Ejemplo
 </button>
 </div>
@@ -5064,9 +5029,9 @@ Tus recetas y registros APPCC se guardan simultáneamente en <strong>LocalStorag
 <div class="fg" style="margin-bottom:0;">
 <label class="fl" style="font-size:0.68rem;">Paleta de Interfaz</label>
 <select class="fi" id="cfg-theme" style="margin-bottom:0;">
-<option value="theme-carbon-gold">👑 Carbón & Oro (Neomorfismo Oscuro)</option>
-<option value="theme-pearl-bronze">🕊️ Perla & Bronce (Neomorfismo Claro)</option>
-<option value="theme-navy-silver">⚓ Navy & Plata (Neomorfismo Ejecutivo)</option>
+<option value="theme-carbon-gold">👑 Atelier Noche (Carbón &amp; Oro)</option>
+<option value="theme-pearl-bronze">☀️ Atelier Cocina (Piedra Lino &amp; Bronce)</option>
+<option value="theme-navy-silver">⚓ Pizarra Ejecutiva (Navy &amp; Acero)</option>
 </select>
 </div>
 </div>
@@ -5097,10 +5062,10 @@ Todos tus escandallos, tarifas de proveedores y registros sanitarios APPCC perma
 GastroCost PRO automatiza el cálculo de escandallos, 14 alérgenos oficiales UE y actas APPCC. La revisión final de fichas de ingredientes, prevención de contaminación cruzada en sala/cocina y cumplimiento de temperaturas es responsabilidad exclusiva del operador alimentario titular del establecimiento.
 </div>
 <div style="padding:12px;border-radius:8px;border:1px solid rgba(239,68,68,0.35);background:rgba(239,68,68,0.06);">
-<strong style="color:#fca5a5;display:block;margin-bottom:6px;">3. Ejercicio de Derechos ARSOPOL — Supresión Total Local</strong>
+<strong style="color:var(--red);display:block;margin-bottom:6px;">3. Ejercicio de Derechos ARSOPOL — Supresión Total Local</strong>
 Puedes descargar en cualquier momento tu copia íntegra en JSON o borrar todos los datos guardados en este dispositivo de forma irreversible.
 <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-<button type="button" class="btn btn-ghost" id="btn-arsopol-wipe" style="border-color:rgba(239,68,68,0.55);color:#f87171;font-weight:700;">🗑️ Borrar Todos los Datos Locales (ARSOPOL)</button>
+<button type="button" class="btn btn-ghost" id="btn-arsopol-wipe" style="border-color:rgba(239,68,68,0.55);color:var(--red);font-weight:700;">🗑️ Borrar Todos los Datos Locales (ARSOPOL)</button>
 </div>
 </div>
 </div>
@@ -5234,7 +5199,7 @@ Configura y guarda los parámetros culinarios para tu nuevo plato o elaboración
 </div>
 <div style="display:flex;gap:8px;align-items:center;">
 <button type="button" class="btn btn-ghost" id="btn-cancel-new-recipe" style="min-height:42px;padding:0 14px;font-size:0.82rem;">Cancelar</button>
-<button type="submit" class="btn btn-primary" id="btn-confirm-new-recipe" style="min-height:44px;padding:0 20px;font-size:0.88rem;font-weight:800;letter-spacing:0.01em;background:linear-gradient(135deg, #06b6d4, #0284c7);border:1px solid rgba(6,182,212,0.5);box-shadow:0 3px 12px rgba(6,182,212,0.35);display:inline-flex;align-items:center;gap:6px;">
+<button type="submit" class="btn btn-primary" id="btn-confirm-new-recipe" style="min-height:44px;padding:0 20px;font-size:0.88rem;font-weight:800;letter-spacing:0.01em;display:inline-flex;align-items:center;gap:6px;">
 <span>💾</span>
 <span id="btn-confirm-new-recipe-text">Guardar y Crear Plato</span>
 </button>
@@ -5307,7 +5272,7 @@ Configura y guarda los parámetros culinarios para tu nuevo plato o elaboración
 <div class="modal-scroll-body">
 
     <!-- Acceso Rápido: Compartir Nativo / Guardar en Drive (oculto para simplificar UI manteniendo compatibilidad) -->
-<div class="export-card" style="display:none;margin-bottom:14px;background:linear-gradient(135deg, rgba(37,99,235,0.08), rgba(6,182,212,0.08));border:1px solid rgba(59,130,246,0.35);padding:14px 16px;">
+<div class="export-card" style="display:none;margin-bottom:14px;background:var(--cyanL);border:1px solid var(--b3);padding:14px 16px;">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
 <div style="flex:1;min-width:230px;">
 <div class="export-card-header" style="color:var(--cyan);margin-bottom:3px;font-size:0.92rem;display:flex;align-items:center;gap:6px;">
@@ -5315,7 +5280,7 @@ Configura y guarda los parámetros culinarios para tu nuevo plato o elaboración
 </div>
 <div class="export-card-desc" style="margin-bottom:0;font-size:0.73rem;line-height:1.35;">Envía tus fichas técnicas a Google Drive, WhatsApp, Correo o Archivos de tu dispositivo en un solo toque (Web Share API nativa).</div>
 </div>
-<button type="button" class="btn btn-primary" id="btn-share-drive" style="background:#2563eb;border-color:#3b82f6;font-weight:700;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:6px;">
+<button type="button" class="btn btn-primary" id="btn-share-drive" style="font-weight:700;min-height:44px;padding:0 18px;display:inline-flex;align-items:center;gap:6px;">
 <span>📲</span> <span>Compartir / Guardar en Drive</span>
 </button>
 </div>
@@ -5335,7 +5300,7 @@ Configura y guarda los parámetros culinarios para tu nuevo plato o elaboración
 Uso operativo para la brigada. Incluye foto de emplatado, gramajes netos sin costes financieros, cuadro de los 14 alérgenos obligatorios (RD 126/2015), método de elaboración paso a paso y firmas de verificación de calidad.
 </div>
 <div class="export-card-actions" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:8px;">
-<button class="btn btn-primary" id="btn-export-doc-kitchen" style="font-weight:700;background:linear-gradient(135deg, #0284c7, #0369a1);border-color:#0284c7;min-height:48px;">📝 Descargar Word / Docs (.doc)</button>
+<button class="btn btn-primary" id="btn-export-doc-kitchen" style="font-weight:700;min-height:48px;">📝 Descargar Word / Docs (.doc)</button>
 <button class="btn btn-ghost" id="btn-export-pdf-kitchen" style="border-color:var(--cyan);color:var(--cyan);font-weight:700;min-height:48px;">📄 Descargar PDF Cocina</button>
 <details style="grid-column:1 / -1;margin-top:4px;">
 <summary style="cursor:pointer;font-size:0.74rem;color:var(--t3);font-weight:600;padding:4px 0;">▸ Más formatos y opciones (Drive / Imprimir)</summary>
@@ -5359,7 +5324,7 @@ Uso operativo para la brigada. Incluye foto de emplatado, gramajes netos sin cos
 Para dirección de F&B y gerencia gastronómica. Hoja de cálculo viva con fórmulas dinámicas reales de Excel (<code style="color:var(--green);font-weight:bold;">=SUM(...)</code>, márgenes, coste por ración, PVP e impuestos). Modifica cualquier ingrediente o precio en Excel o Google Sheets y los totales se recalculan automáticamente.
 </div>
 <div class="export-card-actions" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:8px;">
-<button class="btn btn-primary" id="btn-export-xls" style="font-weight:700;background:linear-gradient(135deg, #15803d, #16a34a);border-color:#16a34a;min-height:48px;">📊 Descargar Excel Financiero (.xlsx)</button>
+<button class="btn btn-success-solid" id="btn-export-xls" style="font-weight:700;min-height:48px;">📊 Descargar Excel Financiero (.xlsx)</button>
 <button class="btn btn-green" id="btn-export-pdf-financial" style="font-weight:700;min-height:48px;">📄 Descargar Escandallo PDF</button>
 <details style="grid-column:1 / -1;margin-top:4px;">
 <summary style="cursor:pointer;font-size:0.74rem;color:var(--t3);font-weight:600;padding:4px 0;">▸ Más formatos y opciones (Drive / Word / Imprimir)</summary>
@@ -5384,7 +5349,7 @@ Para dirección de F&B y gerencia gastronómica. Hoja de cálculo viva con fórm
 Compilación multirreceta ejecutiva para manuales de operaciones, aperturas y auditorías sanitarias oficiales. Genera un dossier con portada de restaurante, índice dinámico interactivo y fichas estandarizadas. Incluye motor de carga e importación bidireccional desde plantillas Excel externas.
 </div>
 <div class="export-card-actions" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:8px;">
-<button type="button" class="btn btn-primary" id="btn-open-recipe-book" style="background:linear-gradient(135deg, #d97706, #b45309);border-color:#d97706;font-weight:700;min-height:46px;">📖 Abrir Compilador de Libro</button>
+<button type="button" class="btn btn-primary" id="btn-open-recipe-book" style="font-weight:700;min-height:46px;">📖 Abrir Compilador de Libro</button>
 <button type="button" class="btn btn-ghost" id="btn-modal-open-recipe-import" style="border-color:rgba(212,175,55,0.5);color:var(--gold);font-weight:600;min-height:46px;">📥 Importar Escandallo Excel / CSV</button>
 </div>
 </div>
@@ -5477,7 +5442,7 @@ Dicta ingredientes y cantidades en lenguaje natural (ej. <i>"Medio kilo de atún
 <div class="modal-scroll-body">
       <!-- Recording Controller Area -->
 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 12px;background:var(--bg3);border:1px solid var(--b1);border-radius:12px;margin-bottom:14px;text-align:center;">
-<button type="button" class="voice-mic-btn" id="btn-voice-record-toggle" title="Iniciar / Detener Grabación" style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg, #0284c7, #06b6d4);color:#ffffff;border:3px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:10px;transition:all 0.2s ease;">
+<button type="button" class="voice-mic-btn btn-primary" id="btn-voice-record-toggle" title="Iniciar / Detener Grabación" style="width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:10px;transition:all 0.2s ease;">
 <svg id="voice-mic-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
 <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
