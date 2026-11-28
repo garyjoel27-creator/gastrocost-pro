@@ -1697,7 +1697,7 @@ function runTier1Tests(registerTest) {
     assert(html.includes('id="legal-modal"') && html.includes('id="btn-arsopol-wipe"'), 'Must include RGPD/ARSOPOL legal tools');
     assert(fs.existsSync(path.join(rootDir, 'icon.svg')), 'icon.svg must exist');
     assert.strictEqual(manifest.display, 'standalone', 'manifest.json must configure standalone PWA mode');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.0-cache'"), 'sw.js must bump cache version to v22.0');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.1-cache'"), 'sw.js must bump cache version to v22.1');
   });
 
   registerTest('T1.R10.6: Mobile & Tablet scroll architecture unblocks end-of-strip buttons and modals', () => {
@@ -1808,7 +1808,7 @@ function runTier1Tests(registerTest) {
 
     const sw = getServiceWorkerJs();
     assert(sw.includes("const CACHE_NAME = 'gastrocost-v16.8-cache'"), 'sw.js baseline comment must remain intact');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.0-cache'"), 'sw.js cache version must be v22.0');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.1-cache'"), 'sw.js cache version must be v22.1');
   });
 
   registerTest('T1.R11.1: Albaranes Parser handles natural Spanish delivery notes, CSV & sanitary lots', () => {
@@ -2009,7 +2009,7 @@ function runTier1Tests(registerTest) {
     const indexStat = fs.statSync(path.join(rootDir, 'index.html'));
     assert(indexStat.size < 1100 * 1024, `index.html size (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.0-cache'"), 'sw.js must run v22.0 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.1-cache'"), 'sw.js must run v22.1 cache');
   });
 
   registerTest('T1.R11.6: Full-Viewport Responsive & Anti-Overflow Engine adapts from 360px mobile to desktop', () => {
@@ -2157,7 +2157,7 @@ function runTier1Tests(registerTest) {
     assert.strictEqual(cl.archivedLocal, true, 'Closure must mark archivedLocal = true after folder write');
 
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.0-cache'"), 'sw.js must run v22.0 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.1-cache'"), 'sw.js must run v22.1 cache');
   });
 
   registerTest('T1.R13.1: Quick Weekly Price Paste records purchase-to-purchase history & cascades recipes', () => {
@@ -2278,7 +2278,7 @@ function runTier1Tests(registerTest) {
     assert(indexStat.size < 1100 * 1024, `index.html (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
     assert(sw.includes('networkResponse.clone()') && sw.includes("event.request.mode === 'navigate'"), 'sw.js must use Network-First for HTML navigation with response cloning');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.0-cache'"), 'sw.js must run v22.0 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.1-cache'"), 'sw.js must run v22.1 cache');
   });
 
   registerTest('T1.R14.1: Chef Copiloto context snapshot injects live brand, catalog, recipes, albaranes & APPCC within char cap', () => {
@@ -2403,6 +2403,223 @@ function runTier1Tests(registerTest) {
 
     assert(html.includes('id="ai-recipe-photo-input"') && html.includes('id="ai-btn-mic-chat"') && html.includes('id="btn-ai-clear-chat"') && html.includes('id="ai-ctx-pill"'), 'V22.0 Chef Copiloto UI controls must exist');
     assert(indexStat.size < 1100 * 1024, `index.html size (${indexStat.size} B) must stay strictly under 1.1 MB`);
+  });
+
+  /* ══════════════════════════════════════════════════════════════
+     REQUIREMENT R15: V22.1 Export Audit & Universal Compatibility
+     ══════════════════════════════════════════════════════════════ */
+
+  registerTest('T1.R15.1: Kitchen & Financial PDF + Editable Word/Docs honor customPVP, sub-recipe allergens, XSS escape & inline images without MHTML', async () => {
+    const { GC, window } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+    app.db.brand = { restaurantName: 'Atelier Prueba', chefName: 'Chef Ana' };
+
+    app.db.recipes['sub-mustard'] = {
+      id: 'sub-mustard',
+      config: { dishName: 'Salsa Base', portions: 1, isSubRecipe: true, yieldQty: 500, yieldUnit: 'g' },
+      ingredients: [{ id: 'sm1', name: 'Mostaza Antigua', net: 100, waste: 0, gross: 100, originalPrice: 20, cost: 2, unit: 'g', allergens: ['mustard', 'sesame'] }]
+    };
+    app.db.recipes['dish-r15'] = {
+      id: 'dish-r15',
+      config: {
+        dishName: 'Tataki Audit',
+        portions: 2,
+        fcGoal: 30,
+        taxRate: 10,
+        customPVP: 33.00,
+        currency: 'EUR',
+        notes: '<script>xss()</script>Marcar 20s por cara',
+        image: 'data:image/png;base64,iVBORw0KGgo='
+      },
+      ingredients: [
+        { id: 'i1', name: 'Atún', net: 400, waste: 0, gross: 400, originalPrice: 20, cost: 8, unit: 'g', allergens: ['fish'] },
+        { id: 'i2', name: 'Salsa Base', isSubRecipe: true, subRecipeId: 'sub-mustard', net: 100, waste: 0, gross: 100, originalPrice: 20, cost: 2, unit: 'g', allergens: [] }
+      ]
+    };
+    app.db.activeId = 'dish-r15';
+    app.R = app.db.recipes['dish-r15'];
+
+    const kitPdf = app._buildKitchenFichaHTML();
+    assert(kitPdf.includes('max-width:715px') && kitPdf.includes('Atelier Prueba') && kitPdf.includes('Chef Ana'), 'Kitchen PDF must fit 715px and show white-label brand');
+    assert(kitPdf.includes('Pescado') && kitPdf.includes('Mostaza') && kitPdf.includes('Sésamo'), 'Kitchen PDF must inherit sub-recipe allergens recursively');
+    assert(!kitPdf.includes('<script>xss()</script>') && kitPdf.includes('&lt;script&gt;xss()&lt;/script&gt;'), 'Kitchen PDF must escape XSS notes');
+    assert(kitPdf.includes('1169/2011'), 'Kitchen PDF must include EU 1169/2011 notice');
+
+    const finPdf = app._buildFinancialFichaHTML();
+    assert(finPdf.includes('max-width:715px') && finPdf.includes('PVP Carta (Manual)') && finPdf.includes('16.7%'), `Financial PDF must honor customPVP real FC 16.7%, got slice: ${finPdf.slice(0, 200)}`);
+    assert(finPdf.includes('Mostaza') && finPdf.includes('1169/2011'), 'Financial PDF must inherit allergens and legal disclaimer');
+
+    const kitDocText = await app._generateWordKitchenBlob().text();
+    const finDocText = await app._generateWordFinancialBlob().text();
+    [kitDocText, finDocText].forEach((txt, idx) => {
+      assert(txt.includes('urn:schemas-microsoft-com:office:word'), `DOC ${idx} must expose Word/Docs Office XML namespace`);
+      assert(!txt.includes('multipart/related') && !txt.includes('----=_NextPart'), `DOC ${idx} must not emit broken MHTML boundaries`);
+      assert(txt.includes('src="data:image/png;base64,iVBORw0KGgo="'), `DOC ${idx} must inline base64 photo cleanly`);
+      assert(!txt.includes('<script>xss()</script>'), `DOC ${idx} must escape XSS notes`);
+      assert(txt.includes('Mostaza') && txt.includes('Atelier Prueba'), `DOC ${idx} must include sub-recipe allergens & white-label brand`);
+    });
+    assert(finDocText.includes('16.7%') && finDocText.includes('Manual'), 'Financial DOC must reflect customPVP pricing accurately');
+
+    const downloads = [];
+    app._downloadBlob = (blob, filename, mime) => downloads.push({ filename, mime });
+    app._exportDOCKitchen();
+    app._exportDOC();
+    assert(downloads.length === 2 && downloads[0].filename.endsWith('.doc') && downloads[1].filename.endsWith('.doc'), 'Unified DOC exporters must download .doc blobs');
+  });
+
+  registerTest('T1.R15.2: Excel .xlsx deduplicates sheet names, guards 0-ingredient SUM, honors customPVP & emits numeric Comparativo', async () => {
+    const { GC, window } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    const appended = [];
+    const sheets = {};
+    const mockXLSX = {
+      utils: {
+        book_new: () => ({ SheetNames: [], Sheets: {} }),
+        aoa_to_sheet: (aoa) => ({ '!aoa': aoa }),
+        encode_range: (r) => 'A1:M25',
+        book_append_sheet: (wb, ws, name) => {
+          assert(!wb.SheetNames.includes(name), `Duplicate sheet name "${name}" would throw in SheetJS`);
+          wb.SheetNames.push(name);
+          sheets[name] = ws;
+          appended.push(name);
+        }
+      }
+    };
+    window.XLSX = mockXLSX;
+    global.XLSX = mockXLSX;
+
+    const wb = mockXLSX.utils.book_new();
+    const used = new Set();
+
+    const r1 = {
+      id: 'rec-dup-1',
+      config: { dishName: 'Solomillo de Ternera Madurada 45 Días', portions: 2, fcGoal: 28, taxRate: 10, customPVP: 33.0, currency: 'EUR' },
+      ingredients: [{ name: 'Solomillo', net: 500, waste: 0, price: 24, unit: 'g', allergens: ['dairy'] }]
+    };
+    const r2 = {
+      id: 'rec-dup-2',
+      config: { dishName: 'Solomillo de Ternera Madurada 45 Días', portions: 4, fcGoal: 25, taxRate: 10, currency: 'EUR' },
+      ingredients: []
+    };
+    const r3 = {
+      id: 'rec-dup-3',
+      config: { dishName: 'Solomillo de Ternera Madurada 45 Días', portions: 1, fcGoal: 25, taxRate: 10, currency: 'EUR' },
+      ingredients: [{ name: 'Ajo', net: 10, waste: 0, originalPrice: 5, unit: 'g', allergens: [] }]
+    };
+
+    app.db.recipes = { [r1.id]: r1, [r2.id]: r2, [r3.id]: r3 };
+    app.db.activeId = r1.id;
+
+    app._buildSheet(wb, r1, used);
+    app._buildSheet(wb, r2, used);
+    app._buildSheet(wb, r3, used);
+    app._buildComparSheet(wb, [r1, r2, r3], used);
+
+    assert.strictEqual(appended.length, 4, '3 recipe sheets + Comparativo must all append without collision');
+    assert(appended.every(n => n.length <= 31), 'All Excel sheet names must obey 31-char limit');
+
+    const s1 = sheets[appended[0]];
+    assert.strictEqual(s1['F5'].v, 12.0, 'Ingredient with price (no originalPrice) must compute F5.v = 12');
+    assert(s1['!aoa'][4][6].includes('LÁCTEOS'), 'Excel allergen column must map to Spanish display names');
+    const aoaLabels1 = s1['!aoa'].map(row => row[0]);
+    const manIdx = aoaLabels1.indexOf('PVP Manual Carta con imp. (€)');
+    assert(manIdx > 17, 'customPVP extra row must appear after standard B11..B20 rows without shifting formulas');
+    assert.strictEqual(s1['B' + (manIdx + 1)].v, 33.0, 'customPVP cell must hold manual PVP value');
+    assert(s1['B' + (manIdx + 3)].f.includes('IF('), 'customPVP Food Cost formula must be live');
+
+    const s2 = sheets[appended[1]];
+    assert.strictEqual(s2['B5'].v, 0, '0-ingredient recipe must set numeric 0 total instead of invalid SUM(B5:B4)');
+    assert(!s2['B5'].f, '0-ingredient recipe must not emit inverted SUM range');
+
+    const cmp = sheets['Comparativo'];
+    assert(cmp, 'Comparativo sheet must be generated');
+    ['C5', 'D5', 'E5', 'F5', 'G5', 'I5', 'J5', 'K5', 'L5'].forEach(ref => {
+      assert.strictEqual(cmp[ref].t, 'n', `Comparativo cell ${ref} must have numeric type`);
+      assert.strictEqual(typeof cmp[ref].v, 'number', `Comparativo cell ${ref} must store numeric value`);
+    });
+    assert.strictEqual(cmp['G5'].v, 33.0, 'Comparativo row 1 must use manual customPVP = 33.0');
+
+    // Verify offline CSV fallback when XLSX cannot be loaded
+    delete window.XLSX;
+    delete global.XLSX;
+    app._ensureXLSX = async () => false;
+    let offlineDownload = null;
+    app._downloadBlob = (content, filename) => { offlineDownload = { content, filename }; };
+    await app._exportExcel();
+    assert(offlineDownload && offlineDownload.filename.endsWith('.csv') && offlineDownload.content.startsWith('\uFEFF'), 'Offline Excel export must fall back to BOM UTF-8 CSV');
+  });
+
+  registerTest('T1.R15.3: Recipe Book compiles isolated pdf-fragment without DOCTYPE/CSS leak and full standalone HTML', () => {
+    const { GC } = loadGastroCostApp();
+    const app = new GC();
+    app.db.recipes = {
+      'rec-xss': {
+        id: 'rec-xss',
+        config: { dishName: '<img src=x onerror=alert(1)>Plato', portions: 4, notes: '<b>Paso 1</b>' },
+        ingredients: [{ name: 'Huevo <1>', net: 2, unit: 'ud', waste: 0, gross: 2, allergens: ['egg'] }]
+      }
+    };
+
+    const frag = app._compileRecipeBook(['rec-xss'], 'pdf-fragment');
+    assert(!frag.includes('<!DOCTYPE') && !frag.includes('<body'), 'pdf-fragment must not inject full document shell into active DOM');
+    assert(frag.includes('max-width:715px') && frag.includes('&lt;img') && !frag.includes('<img src=x'), 'pdf-fragment must escape dish names and stay within 715px');
+
+    const fullHtml = app._compileRecipeBook(['rec-xss'], 'html');
+    assert(fullHtml.startsWith('<!DOCTYPE html>') && fullHtml.includes('@media print'), 'html mode must output full printable document');
+    assert(fullHtml.includes('Libro Maestro de Recetas') && fullHtml.includes('Ficha Técnica APPCC') && fullHtml.includes('Temperatura Crítica') && fullHtml.includes('Firma Jefe de Cocina'), 'Book must retain executive cover & APPCC compliance blocks');
+  });
+
+  registerTest('T1.R15.4: Complete audit of APPCC PDF/CSV, 5 thermal sticker formats, Albaranes, Briefing & clean _shareFile fallback', async () => {
+    const { GC, window } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    app._logAppccTemp('ch-veg', 3.2, 'OK');
+    app._createAppccLabel(0, { dishName: 'Caldo Base', prepDate: '2026-11-28', expiryDate: '2026-11-30', supplierLot: 'LOT-99' });
+    const cl = app._commitAppccDailyClosure({ date: '2026-11-28', shift: 'Día Completo' });
+
+    const appccHtml = app._buildAppccAuditHTML();
+    assert(appccHtml.includes('gc-appcc-pdf') && appccHtml.includes('max-width:715px') && appccHtml.includes('border:1px solid #cbd5e1'), 'APPCC daily PDF HTML must include bordered table styles & 715px cap');
+
+    const rangeHtml = app._buildAppccRangeAuditHTML('2026-11-28', '2026-11-28', cl);
+    assert(rangeHtml.includes('gc-appcc-pdf') && rangeHtml.includes('max-width:715px') && rangeHtml.includes(cl.auditHash), 'APPCC consolidated closure PDF HTML must include bordered table styles & seal');
+
+    ['58mm', '60x40', '62x29', '80mm', 'a4'].forEach(fmt => {
+      const st = app._buildThermalStickerHTML(app.db.appcc.labels[0], fmt);
+      assert(st.includes(`data-format="${fmt}"`) && st.includes('<svg') && st.includes('Caldo Base'), `Thermal sticker ${fmt} must render Code-39 SVG & label text`);
+    });
+
+    const alb = app._commitAlbaran({
+      supplier: 'Pescados Sur',
+      number: 'ALB-15',
+      date: '2026-11-28',
+      tempVal: 2.4,
+      lines: [{ name: 'Merluza', qty: 4, unit: 'kg', unitPrice: 14.5, supplierLot: 'M-1' }]
+    });
+    const albPdf = app._buildAlbaranReceiptPDFHTML(alb);
+    assert(albPdf.includes('max-width:715px') && albPdf.includes('ALB-15') && albPdf.includes('Pescados Sur'), 'Albarán PDF must fit 715px and show receipt details');
+
+    const brPdf = app._buildBriefingPDFHTML();
+    assert(brPdf.includes('max-width:715px') && brPdf.includes('COCINA') && brPdf.includes('SALA'), 'Briefing PDF must include both roles cleanly');
+
+    app._downloadBlob = () => {};
+    assert(app._exportAppccTraceabilityCSV().startsWith('\uFEFF'), 'Traceability CSV must use UTF-8 BOM');
+    assert(app._exportAppccClosuresCSV().startsWith('\uFEFF'), 'Closures CSV must use UTF-8 BOM');
+    assert(app._exportAlbaranesCSV().startsWith('\uFEFF'), 'Albaranes CSV must use UTF-8 BOM');
+
+    // _shareFile when canShare is false must NOT trigger redundant text-only navigator.share
+    let textShareCalls = 0;
+    let downloadedFile = null;
+    window.navigator.canShare = () => false;
+    window.navigator.share = () => { textShareCalls++; return Promise.resolve(); };
+    app._downloadBlob = (blob, filename) => { downloadedFile = filename; };
+    const sharedRes = await app._shareFile(new Blob(['test']), 'Test_Ficha.doc', 'application/msword', 'Test');
+    assert.strictEqual(sharedRes, true, '_shareFile fallback must return true');
+    assert.strictEqual(textShareCalls, 0, '_shareFile must NOT invoke text-only navigator.share when file sharing is unsupported');
+    assert.strictEqual(downloadedFile, 'Test_Ficha.doc', '_shareFile fallback must download directly');
   });
 }
 
