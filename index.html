@@ -17,7 +17,7 @@
 /* ═══════════════════════════════════════════════
    1. FONTS
    ═══════════════════════════════════════════════ */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 /* ═══════════════════════════════════════════════
    2. DESIGN TOKENS
@@ -28,7 +28,7 @@
 --gold-dark: #aa8c2c;
 --gold-hover: rgba(212, 175, 55, 0.25);
 --gold-subtle: rgba(212, 175, 55, 0.12);
---font-heading: 'Playfair Display', serif;
+--font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   /* Surfaces */
 --s0: #060911;
@@ -104,190 +104,7 @@
 --kit-row-border: #e2e8f0;
 }
 
-/* ═══════════════════════════════════════════════
-   THEME OVERRIDES
-   ═══════════════════════════════════════════════ */
-body.theme-chef-imperial {
---s0: #fbf9f4;
---s1: #ffffff;
---s2: #f5f2eb;
---s3: #eae5da;
---s4: #dfd9cb;
-
---glass:        rgba(255, 255, 255, .82);
---glass-border: rgba(128, 0, 32, .08);
---glass-hover:  rgba(128, 0, 32, .03);
-
---b1: rgba(128, 0, 32, .08);
---b2: rgba(128, 0, 32, .15);
---b3: rgba(128, 0, 32, .22);
-
---t1: #1e1b18;
---t2: #3c322d;
---t3: #5c4e46;
---t4: #8a776c;
-
---cyan:    #9a223e; /* Burgundy Wine */
---cyanD:   #800020;
---cyanL:   rgba(154,34,62, .08);
---cyanG:   rgba(154,34,62, .04);
-
---green:   #10b981;
---greenD:  #047857;
---greenL:  rgba(16,185,129, .08);
-
---purple:  #b45309; /* Dark Amber / Gold */
---purpleD: #78350f;
---purpleL: rgba(180,83,9, .08);
-
---amber:   #d97706;
---amberD:  #b45309;
---amberL:  rgba(217,119,6, .08);
-
---red:     #dc2626;
---redD:    #991b1b;
---redL:    rgba(220,38,38, .08);
-
-  /* Component specific light overrides */
---kit-bg: #ffffff;
---kit-text: #1e1b18;
---kit-hdr-bg: #800020;
---kit-hdr-text: #ffffff;
---kit-border: #eae5da;
---kit-row-bg: #ffffff;
---kit-row-hover: #fdfbf7;
---kit-row-checked: #eae5da;
---kit-row-border: #eae5da;
-
-background-image:
-radial-gradient(ellipse at 15% 50%, rgba(154,34,62,.025) 0%, transparent 55%),
-radial-gradient(ellipse at 85% 15%, rgba(217,119,6,.02) 0%, transparent 50%),
-radial-gradient(ellipse at 50% 95%, rgba(16,185,129,.015) 0%, transparent 45%);
-}
-
-body.theme-chef-imperial .tab-btn.active {
-color: #ffffff;
-box-shadow: 0 2px 8px rgba(128,0,32,.2);
-}
-
-body.theme-chef-imperial .btn-primary {
-color: #ffffff;
-box-shadow: 0 2px 8px rgba(128,0,32,.2);
-}
-
-body.theme-chef-imperial .btn-green {
-color: #ffffff;
-box-shadow: 0 2px 8px rgba(16,185,129,.2);
-}
-
-body.theme-chef-imperial .consulting-box {
-background: linear-gradient(135deg, rgba(154,34,62,0.04), rgba(217,119,6,0.04));
-}
-
-body.theme-chef-imperial ::selection {
-background: rgba(154,34,62,.15);
-color: #1e1b18;
-}
-
-body.theme-chef-imperial .ac-item:hover {
-background: var(--cyanL);
-color: var(--cyan);
-}
-
-body.theme-chef-imperial .save-ind {
-color: var(--cyanD);
-}
-
-body.theme-chef-imperial .save-dot {
-background: var(--cyanD);
-}
-
-body.theme-chef-imperial .ec:focus {
-background: var(--cyanL);
-border: 1px solid var(--cyan);
-color: var(--t1);
-box-shadow: 0 0 0 2px var(--cyanG);
-}
-
-body.theme-nordic-forest {
---s0: #060e0c;
---s1: #0b1512;
---s2: #11201b;
---s3: #182c26;
---s4: #223c34;
-
---glass:        rgba(11, 21, 18, .76);
---glass-border: rgba(255,255,255, .04);
---glass-hover:  rgba(255,255,255, .02);
-
---b1: rgba(255,255,255, .05);
---b2: rgba(255,255,255, .09);
---b3: rgba(255,255,255, .14);
-
---t1: #ecfdf5;
---t2: #a7f3d0;
---t3: #34d399;
---t4: #059669;
-
---cyan:    #10b981; /* Emerald Green */
---cyanD:   #059669;
---cyanL:   rgba(16,185,129, .12);
---cyanG:   rgba(16,185,129, .06);
-
---green:   #34d399;
---greenD:  #10b981;
---greenL:  rgba(52,211,153, .1);
-
---purple:  #fbbf24; /* Luxury Gold/Amber */
---purpleD: #d97706;
---purpleL: rgba(251,191,36, .1);
-
---amber:   #fbbf24;
---amberD:  #f59e0b;
---amberL:  rgba(251,191,36, .1);
-
---red:     #f87171;
---redD:    #ef4444;
---redL:    rgba(248,113,113, .1);
-
-  /* Component specific dark emerald overrides */
---kit-bg: #11201b;
---kit-text: #ecfdf5;
---kit-hdr-bg: #060e0c;
---kit-hdr-text: #34d399;
---kit-border: #223c34;
---kit-row-bg: #11201b;
---kit-row-hover: #182c26;
---kit-row-checked: #223c34;
---kit-row-border: #182c26;
-
-background-image:
-radial-gradient(ellipse at 15% 50%, rgba(16,185,129,.04) 0%, transparent 55%),
-radial-gradient(ellipse at 85% 15%, rgba(251,191,36,.03) 0%, transparent 50%),
-radial-gradient(ellipse at 50% 95%, rgba(52,211,153,.02) 0%, transparent 45%);
-}
-
-body.theme-nordic-forest .tab-btn.active {
-color: #060e0c;
-box-shadow: 0 2px 8px rgba(16,185,129,.2);
-}
-
-body.theme-nordic-forest .btn-primary {
-color: #060e0c;
-box-shadow: 0 2px 8px rgba(16,185,129,.2);
-}
-
-body.theme-nordic-forest ::selection {
-background: rgba(16,185,129,.25);
-color: #ecfdf5;
-}
-
-body.theme-nordic-forest .ec:focus {
-background: var(--cyanL);
-border: 1px solid var(--cyan);
-color: var(--t1);
-box-shadow: 0 0 0 2px var(--cyanG);
-}
+/* V21.7+ Theme overrides live in the Atelier Gastronómico section below */
 
 /* ═══════════════════════════════════════════════
    3. RESET + BASE
@@ -3011,10 +2828,10 @@ box-shadow: none !important;
 border: 1px solid transparent !important;
 }
 .logo-mark {
-font-family: var(--font-heading, 'Playfair Display', serif) !important;
-font-size: 1.3rem !important;
-font-weight: 700 !important;
-letter-spacing: 0.2px !important;
+font-family: var(--font-heading) !important;
+font-size: 1.24rem !important;
+font-weight: 800 !important;
+letter-spacing: -0.025em !important;
 color: var(--t1) !important;
 text-shadow: none !important;
 display: inline-flex !important;
@@ -3102,11 +2919,11 @@ padding: 2px 7px;
 border-radius: var(--r-pill);
 }
 .cmd-dish-title {
-font-family: var(--font-heading, 'Playfair Display', serif);
-font-size: 1.25rem;
+font-family: var(--font-heading);
+font-size: 1.24rem;
 font-weight: 800;
 color: var(--t1);
-letter-spacing: -0.3px;
+letter-spacing: -0.025em;
 margin: 0;
 line-height: 1.2;
 }
@@ -3729,10 +3546,72 @@ body.printing-appcc-sticker #appcc-sticker-print { display:flex !important; flex
 .appcc-sticker-box { border:2px solid #000; border-radius:4px; padding:8px; font-family:Arial, sans-serif; color:#000; background:#fff; page-break-inside:avoid; break-inside:avoid; box-sizing:border-box; }
 }
 
+/* V21.8 TYPOGRAPHY (PLUS JAKARTA SANS + INTER TABULAR), LUCIDE SVG SPRITE & STATUS PILLS */
+body { font-feature-settings: "cv02", "cv03", "cv04", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, h3, h4, .card-hd, .modal-title, .kitchen-title, .pa-title, .cmd-dish-title { font-family: var(--font-heading); letter-spacing: -0.02em; }
+.kpi-val, .appcc-kpi-val, .pa-metric-val, .pa-gauge-fc, .kpi-sub, table td, input[type="number"], #alb-draft-total, #prod-current-portions, .tag, .status-pill { font-variant-numeric: tabular-nums; }
+.ic { width: 15px; height: 15px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; fill: none; display: inline-block; vertical-align: -2px; }
+.ic-sm { width: 13px; height: 13px; }
+.ic-lg { width: 18px; height: 18px; }
+.bn-icon .ic { width: 20px; height: 20px; stroke-width: 1.8; vertical-align: middle; }
+.btn, .ux-subtab, .cmd-mode-btn, .view-mode-btn, .ux-drawer > summary > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+.ux-drawer > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.status-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.01em; border: 1px solid var(--b2); background: var(--s2); color: var(--t2); line-height: 1.25; white-space: nowrap; }
+.s-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; display: inline-block; }
+.status-ok { background: var(--greenL); color: var(--green); border-color: color-mix(in srgb, var(--green) 34%, transparent); }
+.status-warn { background: var(--amberL); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 36%, transparent); }
+.status-danger { background: var(--redL); color: var(--red); border-color: color-mix(in srgb, var(--red) 36%, transparent); }
+.status-accent { background: var(--cyanL); color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 34%, transparent); }
+.tag { border-radius: 999px; font-weight: 600; letter-spacing: 0.01em; }
+.alert { border-radius: 10px; border-left-width: 3px; }
+.storage-shield-badge { border-radius: 999px !important; padding: 3px 9px !important; background: var(--greenL) !important; border-color: color-mix(in srgb, var(--green) 34%, transparent) !important; }
+.pa-diag-icon { display: inline-flex; align-items: center; justify-content: center; }
+
 </style>
 </head>
 
 <body>
+<svg class="visually-hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="ic-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+<symbol id="ic-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+<symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1Z"/></symbol>
+<symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="ic-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
+<symbol id="ic-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="ic-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+<symbol id="ic-list" viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></symbol>
+<symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/><path d="M8 22h8"/></symbol>
+<symbol id="ic-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="ic-box" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+<symbol id="ic-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+<symbol id="ic-pie" viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10Z"/></symbol>
+<symbol id="ic-radar" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></symbol>
+<symbol id="ic-megaphone" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+<symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+<symbol id="ic-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></symbol>
+<symbol id="ic-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="ic-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h8"/><path d="M8 17h5"/></symbol>
+<symbol id="ic-printer" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+<symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="ic-thermo" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+<symbol id="ic-tag" viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.42 0l8.58-8.58a1 1 0 0 0 0-1.42Z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+<symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8 5.8 1.9-5.8 1.9L12 18.4l-1.9-5.8-5.8-1.9 5.8-1.9Z"/></symbol>
+<symbol id="ic-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="ic-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9Z"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="ic-folder" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"/></symbol>
+<symbol id="ic-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+<symbol id="ic-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+<symbol id="ic-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/></symbol>
+<symbol id="ic-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="ic-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+</defs></svg>
 <div class="shell">
 
   <!-- ═══════ HEADER ═══════ -->
@@ -3740,13 +3619,13 @@ body.printing-appcc-sticker #appcc-sticker-print { display:flex !important; flex
 <div class="hdr-left">
 <div class="logo">
 <span class="logo-mark"><em>Gastro</em>Cost PRO</span>
-<span class="logo-badge" style="font-weight:700;letter-spacing:0.04em;">V21.7 COMMERCIAL SUITE</span>
+<span class="logo-badge" style="font-weight:700;letter-spacing:0.04em;">V21.8 COMMERCIAL SUITE</span>
 </div>
 <span class="save-ind" id="save-ind">
 <span class="save-dot"></span> Guardado
 </span>
-<span class="storage-shield-badge" id="hdr-storage-shield" title="Persistencia Blindada: Guardado dual en IndexedDB + LocalStorage con protección offline" style="display:inline-flex;align-items:center;gap:4px;font-size:0.68rem;color:var(--green);font-weight:700;padding:2px 7px;border-radius:4px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.3);letter-spacing:0.02em;">
-<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+<span class="storage-shield-badge status-pill status-ok" id="hdr-storage-shield" title="Persistencia Blindada: Guardado dual en IndexedDB + LocalStorage con protección offline">
+<span class="s-dot"></span>
 <span class="visually-hidden">Dual-Save IDB</span>
 <span id="hdr-shield-label">Listo Offline</span>
 </span>
@@ -3754,12 +3633,12 @@ body.printing-appcc-sticker #appcc-sticker-print { display:flex !important; flex
 </div>
 <div class="hdr-btns" id="hdr-btns">
 <input type="file" id="fi-import" class="visually-hidden" accept=".json">
-<button class="btn btn-ghost" id="btn-quick-catalog" title="Buscar en Catálogo Maestro (Ctrl+K)" style="display:inline-flex;align-items:center;gap:6px;border-color:rgba(6,182,212,0.3);color:var(--cyan);font-weight:600;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><span>🔍 Catálogo <kbd style="font-size:0.6rem;opacity:0.7;background:rgba(255,255,255,0.1);padding:1px 4px;border-radius:3px;">Ctrl+K</kbd></span></button>
-<button class="btn btn-ghost" id="btn-open-recipe-import" title="Importar Escandallo desde Excel (.xlsx / .csv)" style="display:inline-flex;align-items:center;gap:6px;border-color:rgba(34,197,94,0.3);color:var(--green);font-weight:600;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>📥 Importar Excel</span></button>
-<button class="btn btn-ghost" id="btn-open-settings" title="Ajustes del Sistema, IA y Conectividad" style="display:inline-flex;align-items:center;gap:6px;border-color:rgba(212,175,55,0.3);color:var(--gold);font-weight:600;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>⚙️ Ajustes</span></button>
-<button class="btn btn-ghost" id="btn-hdr-new" onclick="window.gc && window.gc.openNewRecipeModal()" title="Crear Nuevo Plato o Elaboración (Ctrl+N)" style="display:inline-flex;align-items:center;gap:6px;border-color:rgba(6,182,212,0.4);color:var(--cyan);font-weight:700;"><span style="font-size:0.95rem;">➕</span><span>Nuevo Plato</span></button>
-<button class="btn btn-primary" id="btn-hdr-save" onclick="window.gc && window.gc.saveCurrentRecipe()" title="Guardar Plato en Base de Datos (Ctrl+S)" style="display:none;align-items:center;gap:6px;font-weight:700;"><span style="font-size:0.95rem;">💾</span><span>Guardar Plato</span></button>
-<button class="btn btn-primary" id="btn-open-export" title="Exportar o Compartir Receta">📤 Exportar / Compartir</button>
+<button class="btn btn-ghost" id="btn-quick-catalog" title="Buscar en Catálogo Maestro (Ctrl+K)" style="border-color:var(--b2);color:var(--cyan);font-weight:600;"><svg class="ic"><use href="#ic-search"/></svg><span>Catálogo <kbd style="font-size:0.62rem;opacity:0.75;background:var(--s2);border:1px solid var(--b2);padding:1px 5px;border-radius:4px;margin-left:2px;">Ctrl+K</kbd></span></button>
+<button class="btn btn-ghost" id="btn-open-recipe-import" title="Importar Escandallo desde Excel (.xlsx / .csv)" style="border-color:var(--b2);color:var(--green);font-weight:600;"><svg class="ic"><use href="#ic-download"/></svg><span>Importar Excel</span></button>
+<button class="btn btn-ghost" id="btn-open-settings" title="Ajustes del Sistema, IA y Conectividad" style="border-color:var(--b2);color:var(--gold);font-weight:600;"><svg class="ic"><use href="#ic-settings"/></svg><span>Ajustes</span></button>
+<button class="btn btn-ghost" id="btn-hdr-new" onclick="window.gc && window.gc.openNewRecipeModal()" title="Crear Nuevo Plato o Elaboración (Ctrl+N)" style="border-color:var(--b3);color:var(--cyan);font-weight:700;"><svg class="ic"><use href="#ic-plus"/></svg><span>Nuevo Plato</span></button>
+<button class="btn btn-primary" id="btn-hdr-save" onclick="window.gc && window.gc.saveCurrentRecipe()" title="Guardar Plato en Base de Datos (Ctrl+S)" style="display:none;font-weight:700;"><svg class="ic"><use href="#ic-save"/></svg><span>Guardar Plato</span></button>
+<button class="btn btn-primary" id="btn-open-export" title="Exportar o Compartir Receta"><svg class="ic"><use href="#ic-share"/></svg><span>Exportar</span></button>
 </div>
 </header>
 
@@ -3949,52 +3828,52 @@ Configuración
 </div>
 <div class="cmd-status-row">
 <span class="cmd-status-indicator" id="cmd-status-ind">
-<span id="cmd-status-text"><span style="color:var(--green)">🟢</span> Guardado en local</span>
+<span id="cmd-status-text"><span class="s-dot" style="color:var(--green)"></span> Guardado en local</span>
 </span>
 </div>
 </div>
 <div class="cmd-bar-right">
 <div class="cmd-mode-switch" role="group" aria-label="Modo de trabajo">
-<button type="button" class="cmd-mode-btn" id="btn-mode-consult" title="Modo Consulta">👁️ Consulta</button>
-<button type="button" class="cmd-mode-btn active" id="btn-mode-edit" title="Modo Edición">✏️ Edición</button>
+<button type="button" class="cmd-mode-btn" id="btn-mode-consult" title="Modo Consulta"><svg class="ic ic-sm"><use href="#ic-eye"/></svg>Consulta</button>
+<button type="button" class="cmd-mode-btn active" id="btn-mode-edit" title="Modo Edición"><svg class="ic ic-sm"><use href="#ic-edit"/></svg>Edición</button>
 </div>
-<button type="button" class="btn btn-ghost cmd-export-btn" id="btn-cmd-export" onclick="gc.toggleExportModal(true)" style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:700;padding:8px 14px;min-height:44px;border:1.5px solid var(--cyan);color:var(--cyan);background:rgba(6,182,212,0.08);border-radius:var(--r);cursor:pointer;"><span>📤 Exportar</span></button>
-<button type="button" class="btn btn-primary cmd-save-btn" id="btn-cmd-save" title="Guardar Plato (Ctrl+S)"><span id="cmd-save-btn-text">💾 Guardar Ficha</span></button>
+<button type="button" class="btn btn-ghost cmd-export-btn" id="btn-cmd-export" onclick="gc.toggleExportModal(true)" style="font-size:0.84rem;font-weight:700;padding:8px 14px;min-height:44px;border:1px solid var(--b3);color:var(--cyan);background:var(--cyanL);cursor:pointer;"><svg class="ic"><use href="#ic-share"/></svg><span>Exportar</span></button>
+<button type="button" class="btn btn-primary cmd-save-btn" id="btn-cmd-save" title="Guardar Plato (Ctrl+S)"><svg class="ic"><use href="#ic-save"/></svg><span id="cmd-save-btn-text">Guardar Ficha</span></button>
 </div>
 </div>
 
 <div id="sync-prices-banner" class="alert alert-warn" style="display:none;margin-bottom:12px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-<div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.1rem">⚠️</span><span>Hay insumos con precios distintos al <strong>Catálogo Maestro</strong>.</span></div>
+<div style="display:flex;align-items:center;gap:8px"><svg class="ic"><use href="#ic-alert"/></svg><span>Hay insumos con precios distintos al <strong>Catálogo Maestro</strong>.</span></div>
 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-<button type="button" class="btn btn-primary" id="btn-sync-all-to-cat" style="padding:4px 10px;font-size:0.72rem;font-weight:600">⬆️ Guardar en Catálogo</button>
-<button type="button" class="btn btn-ghost" id="btn-sync-all-from-cat" style="padding:4px 10px;font-size:0.72rem;font-weight:600">⬇️ Usar Catálogo</button>
+<button type="button" class="btn btn-primary" id="btn-sync-all-to-cat" style="padding:4px 10px;font-size:0.72rem;font-weight:600"><svg class="ic ic-sm"><use href="#ic-upload"/></svg>Guardar en Catálogo</button>
+<button type="button" class="btn btn-ghost" id="btn-sync-all-from-cat" style="padding:4px 10px;font-size:0.72rem;font-weight:600"><svg class="ic ic-sm"><use href="#ic-download"/></svg>Usar Catálogo</button>
 </div>
 </div>
 
 <div class="ux-subtabs" data-subtab-group="escandallo" role="tablist">
-<button type="button" class="ux-subtab active" data-subtab-group="escandallo" data-subpanel="esc-panel-ings">🥗 Ingredientes</button>
-<button type="button" class="ux-subtab" data-subtab-group="escandallo" data-subpanel="esc-panel-pricing">💰 Rentabilidad y PVP</button>
+<button type="button" class="ux-subtab active" data-subtab-group="escandallo" data-subpanel="esc-panel-ings"><svg class="ic"><use href="#ic-utensils"/></svg>Ingredientes</button>
+<button type="button" class="ux-subtab" data-subtab-group="escandallo" data-subpanel="esc-panel-pricing"><svg class="ic"><use href="#ic-coins"/></svg>Rentabilidad y PVP</button>
 </div>
 
 <div id="esc-panel-ings" class="ux-subpanel active" data-subtab-group="escandallo">
 <div class="card">
 <div class="card-hd" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-<div style="display:flex;align-items:center;gap:6px"><span>🥗</span><span>Insumos de la Ficha</span></div>
+<div style="display:flex;align-items:center;gap:7px"><svg class="ic"><use href="#ic-utensils"/></svg><span>Insumos de la Ficha</span></div>
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-<button type="button" class="btn btn-ghost btn-sm" id="btn-voice-dictation-top" style="border-color:var(--cyan);color:var(--cyan);display:none;align-items:center;gap:6px;font-size:0.75rem;padding:4px 10px;"><span>🎙️</span><span>Dictar</span></button>
+<button type="button" class="btn btn-ghost btn-sm" id="btn-voice-dictation-top" style="border-color:var(--b3);color:var(--cyan);display:none;font-size:0.75rem;padding:4px 10px;"><svg class="ic ic-sm"><use href="#ic-mic"/></svg><span>Dictar</span></button>
 <div class="view-mode-toggle" id="ing-view-mode-toggle" role="group" aria-label="Vista de insumos">
-<button type="button" class="view-mode-btn active" id="btn-view-table" data-mode="table">📋 Tabla</button>
-<button type="button" class="view-mode-btn" id="btn-view-cards" data-mode="cards">📇 Tarjetas</button>
+<button type="button" class="view-mode-btn active" id="btn-view-table" data-mode="table"><svg class="ic ic-sm"><use href="#ic-list"/></svg>Tabla</button>
+<button type="button" class="view-mode-btn" id="btn-view-cards" data-mode="cards"><svg class="ic ic-sm"><use href="#ic-grid"/></svg>Tarjetas</button>
 </div>
 </div>
 <div class="esc-mobile-shortcuts">
-<button type="button" class="btn btn-ghost" onclick="window.gc && window.gc.openQuickCatalog()" style="flex:1;min-height:44px;font-size:0.76rem;border-color:rgba(6,182,212,0.35);color:var(--cyan);">🔍 Catálogo Rápido</button>
-<button type="button" class="btn btn-ghost" onclick="document.getElementById('btn-open-recipe-import') && document.getElementById('btn-open-recipe-import').click()" style="flex:1;min-height:44px;font-size:0.76rem;border-color:rgba(34,197,94,0.35);color:var(--green);">📥 Importar Excel</button>
+<button type="button" class="btn btn-ghost" onclick="window.gc && window.gc.openQuickCatalog()" style="flex:1;min-height:44px;font-size:0.76rem;border-color:var(--b3);color:var(--cyan);"><svg class="ic ic-sm"><use href="#ic-search"/></svg>Catálogo Rápido</button>
+<button type="button" class="btn btn-ghost" onclick="document.getElementById('btn-open-recipe-import') && document.getElementById('btn-open-recipe-import').click()" style="flex:1;min-height:44px;font-size:0.76rem;border-color:var(--b2);color:var(--green);"><svg class="ic ic-sm"><use href="#ic-download"/></svg>Importar Excel</button>
 </div>
 </div>
 
 <details id="esc-add-ing-drawer" class="ux-drawer" style="margin:0 0 12px;">
-<summary style="color:var(--cyan);font-size:0.84rem;"><span>➕ Añadir Insumo a esta Ficha</span><span style="color:var(--t3);font-size:0.74rem;">Desplegar ▾</span></summary>
+<summary style="color:var(--cyan);font-size:0.84rem;"><span><svg class="ic"><use href="#ic-plus"/></svg>Añadir Insumo a esta Ficha</span><span style="color:var(--t3);font-size:0.74rem;">Desplegar ▾</span></summary>
 <form id="form-ing" style="margin-top:10px;">
 <div class="fg ac-wrap">
 <label class="fl">Ingrediente / Material</label>
@@ -4053,8 +3932,8 @@ Configuración
 </details>
 </div>
 <div style="display:flex;gap:8px;margin-top:6px;grid-column:1 / -1;">
-<button type="submit" class="btn btn-primary" style="flex:1;">+ Añadir Insumo</button>
-<button type="button" class="btn btn-ghost" id="btn-voice-dictation" style="border-color:var(--cyan);color:var(--cyan);display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;"><span>🎙️</span><span>Dictar</span></button>
+<button type="submit" class="btn btn-primary" style="flex:1;"><svg class="ic"><use href="#ic-plus"/></svg>Añadir Insumo</button>
+<button type="button" class="btn btn-ghost" id="btn-voice-dictation" style="border-color:var(--b3);color:var(--cyan);padding:0 14px;"><svg class="ic"><use href="#ic-mic"/></svg><span>Dictar</span></button>
 </div>
 </form>
 </details>
@@ -4118,17 +3997,17 @@ Configuración
 </div>
 </div>
 <div class="pa-metrics-section">
-<div class="pa-metric-card"><span class="pa-metric-lbl">💰 Coste Materia Prima</span><div class="pa-metric-val c-cyan" id="pa-cost-unit">0,00 €</div><span class="pa-metric-sub">Por ración neta</span></div>
+<div class="pa-metric-card"><span class="pa-metric-lbl"><svg class="ic ic-sm"><use href="#ic-coins"/></svg> Coste Materia Prima</span><div class="pa-metric-val c-cyan" id="pa-cost-unit">0,00 €</div><span class="pa-metric-sub">Por ración neta</span></div>
 <div class="pa-metric-card pa-metric-card-interactive">
-<div class="pa-metric-lbl-wrap"><span class="pa-metric-lbl">🏷️ PVP Carta</span><span class="pa-tax-tag" id="pa-tax-tag">IVA 10%</span></div>
+<div class="pa-metric-lbl-wrap"><span class="pa-metric-lbl"><svg class="ic ic-sm"><use href="#ic-tag"/></svg> PVP Carta</span><span class="pa-tax-tag" id="pa-tax-tag">IVA 10%</span></div>
 <div class="pa-input-group"><input type="number" step="0.10" min="0" id="pa-input-pvp" inputmode="decimal" class="pa-pvp-input" placeholder="0.00"><span class="pa-curr-sym curr-sym">€</span></div>
 <span class="pa-metric-sub" id="pa-pvp-net-sub">Neto: 0,00 €</span>
 </div>
-<div class="pa-metric-card"><span class="pa-metric-lbl">✨ Ganancia Neta</span><div class="pa-metric-val c-green" id="pa-net-profit">+0,00 €</div><span class="pa-metric-sub" id="pa-margin-sub">Margen sobre PVP</span></div>
+<div class="pa-metric-card"><span class="pa-metric-lbl"><svg class="ic ic-sm"><use href="#ic-sparkles"/></svg> Ganancia Neta</span><div class="pa-metric-val c-green" id="pa-net-profit">+0,00 €</div><span class="pa-metric-sub" id="pa-margin-sub">Margen sobre PVP</span></div>
 </div>
 </div>
 <div class="pa-diagnosis-banner" id="pa-diagnosis-banner">
-<div class="pa-diag-icon" id="pa-diag-icon">🟢</div>
+<div class="pa-diag-icon" id="pa-diag-icon"><span class="s-dot" style="width:9px;height:9px;color:var(--green)"></span></div>
 <div class="pa-diag-text" id="pa-diag-text"><strong>Ganancia neta: +0,00 € / plato</strong> — Margen Excelente (28.0% FC)</div>
 </div>
 </div>
@@ -4174,7 +4053,7 @@ Configuración
 
           <!-- Header Actions -->
 <div class="prod-header-actions" style="display:flex;gap:8px;align-items:center;">
-<button type="button" class="btn btn-ghost" id="btn-reset-mise" style="color:#ffffff;border-color:rgba(255,255,255,0.2);min-height:44px;font-size:0.78rem;" title="Reiniciar Mise en Place">🔄 Reiniciar</button>
+<button type="button" class="btn btn-ghost" id="btn-reset-mise" style="color:#ffffff;border-color:rgba(255,255,255,0.2);min-height:44px;font-size:0.78rem;" title="Reiniciar Mise en Place"><svg class="ic ic-sm"><use href="#ic-refresh"/></svg>Reiniciar</button>
 <button type="button" class="btn btn-ghost" id="btn-fullscreen-prod" style="color:var(--cyan);border-color:var(--cyan);min-height:44px;font-size:0.78rem;" title="Pantalla Completa">⛶ Pantalla Completa</button>
 </div>
 </div>
@@ -4184,7 +4063,7 @@ Configuración
             <!-- Columna 1: Mise en Place de Ingredientes -->
 <div>
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-<div class="kitchen-section-title" style="margin-bottom:0;">🥗 Insumos para Servicio</div>
+<div class="kitchen-section-title" style="margin-bottom:0;display:flex;align-items:center;gap:6px;"><svg class="ic"><use href="#ic-utensils"/></svg>Insumos para Servicio</div>
 <button type="button" class="btn btn-ghost" id="btn-toggle-all-ings" style="font-size:0.7rem;padding:4px 8px;">Marcar todos</button>
 </div>
 <div style="font-size:0.72rem;color:#64748b;margin-bottom:8px;">
@@ -4229,16 +4108,16 @@ Configuración
     <!-- TAB 3: FINANZAS Y ANALISIS DE MARGENES -->
 <div id="tab-finanzas" class="tab-content desktop-opt">
 <div class="ux-subtabs" data-subtab-group="finanzas" role="tablist">
-<button type="button" class="ux-subtab active" data-subtab-group="finanzas" data-subpanel="fin-panel-overview">📊 Resumen</button>
-<button type="button" class="ux-subtab" data-subtab-group="finanzas" data-subpanel="fin-panel-radar">📡 Radar Subidas</button>
-<button type="button" class="ux-subtab" data-subtab-group="finanzas" data-subpanel="fin-panel-briefing">📢 Briefing</button>
-<button type="button" class="ux-subtab" data-subtab-group="finanzas" data-subpanel="fin-panel-bcg">🏆 Matriz BCG</button>
+<button type="button" class="ux-subtab active" data-subtab-group="finanzas" data-subpanel="fin-panel-overview"><svg class="ic"><use href="#ic-chart"/></svg>Resumen</button>
+<button type="button" class="ux-subtab" data-subtab-group="finanzas" data-subpanel="fin-panel-radar"><svg class="ic"><use href="#ic-radar"/></svg>Radar Subidas</button>
+<button type="button" class="ux-subtab" data-subtab-group="finanzas" data-subpanel="fin-panel-briefing"><svg class="ic"><use href="#ic-megaphone"/></svg>Briefing</button>
+<button type="button" class="ux-subtab" data-subtab-group="finanzas" data-subpanel="fin-panel-bcg"><svg class="ic"><use href="#ic-trophy"/></svg>Matriz BCG</button>
 </div>
 
 <div id="fin-panel-overview" class="ux-subpanel active" data-subtab-group="finanzas">
 <div style="display:flex;flex-direction:column;gap:14px">
 <div class="card">
-<div class="card-hd"><span>📊</span><span>Motor Financiero del Plato</span></div>
+<div class="card-hd"><svg class="ic"><use href="#ic-chart"/></svg><span>Motor Financiero del Plato</span></div>
 <div class="kpi-grid">
 <div class="kpi"><div class="kpi-lbl">Costo Lote</div><div class="kpi-val c-cyan" id="k-lote">0,00 €</div><div class="kpi-sub" id="k-scale-lbl">Escala ×1</div></div>
 <div class="kpi"><div class="kpi-lbl">Costo / Ración</div><div class="kpi-val c-dim" id="k-unit">0,00 €</div><div class="kpi-sub" id="k-portions-lbl">— raciones</div></div>
@@ -4251,7 +4130,7 @@ Configuración
 </div>
 
 <div class="card">
-<div class="card-hd"><span>🍩</span><span>Estructura de Costes y Equilibrio</span></div>
+<div class="card-hd"><svg class="ic"><use href="#ic-pie"/></svg><span>Estructura de Costes y Equilibrio</span></div>
 <div class="finance-chart-section">
 <div class="donut-chart-container">
 <svg viewBox="0 0 100 100" class="donut-chart" id="finance-donut-chart">
@@ -4291,17 +4170,17 @@ Configuración
 <div id="fin-panel-radar" class="ux-subpanel" data-subtab-group="finanzas">
 <div class="card" id="weekly-radar-card">
 <div class="card-hd" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span>📡</span><span>Radar de Subidas (Compra a Compra)</span></div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><svg class="ic"><use href="#ic-radar"/></svg><span>Radar de Subidas (Compra a Compra)</span></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button type="button" class="btn btn-ghost appcc-touch-btn" id="btn-rad-toggle-paste" style="border-color:rgba(6,182,212,0.45);color:var(--cyan);">⚡ Pegar Precios</button>
-<button type="button" class="btn btn-ghost appcc-touch-btn" onclick="gc.setTab('tab-albaranes')" style="border-color:rgba(212,175,55,0.45);color:var(--gold);">🧾 Subir Albarán</button>
+<button type="button" class="btn btn-ghost appcc-touch-btn" id="btn-rad-toggle-paste" style="border-color:var(--b3);color:var(--cyan);"><svg class="ic ic-sm"><use href="#ic-zap"/></svg>Pegar Precios</button>
+<button type="button" class="btn btn-ghost appcc-touch-btn" onclick="gc.setTab('tab-albaranes')" style="border-color:var(--b3);color:var(--gold);"><svg class="ic ic-sm"><use href="#ic-receipt"/></svg>Subir Albarán</button>
 </div>
 </div>
 <p class="rad-sub" style="margin:0 0 10px;">Compara cada insumo frente a su compra anterior y calcula el impacto mensual con 3 palancas de acción.</p>
-<div id="rad-quick-paste-wrap" style="display:none;padding:12px;border-radius:10px;border:1px solid rgba(6,182,212,0.35);background:var(--s2);margin-bottom:14px;">
+<div id="rad-quick-paste-wrap" style="display:none;padding:12px;border-radius:10px;border:1px solid var(--b3);background:var(--s2);margin-bottom:14px;">
 <label for="fin-quick-prices-text" style="display:block;margin-bottom:6px;">Pega tu lista semanal / WhatsApp del proveedor (1 producto por línea):</label>
 <textarea id="fin-quick-prices-text" class="fi" rows="3" placeholder="Ej.&#10;Atún rojo 5kg 34.50&#10;Aceite oliva; 10; L; 10.20" style="width:100%;margin-bottom:8px;"></textarea>
-<button type="button" id="btn-fin-apply-weekly-prices" class="btn btn-primary appcc-touch-btn">⚡ Actualizar Precios y Radar</button>
+<button type="button" id="btn-fin-apply-weekly-prices" class="btn btn-primary appcc-touch-btn"><svg class="ic ic-sm"><use href="#ic-zap"/></svg>Actualizar Precios y Radar</button>
 </div>
 <div class="appcc-kpi-strip" style="margin-bottom:14px;">
 <div class="appcc-kpi-card"><span style="font-size:0.74rem;color:var(--t3);text-transform:uppercase;font-weight:700;">Platos Afectados</span><span class="appcc-kpi-val" id="rad-kpi-count">0</span></div>
@@ -4321,24 +4200,24 @@ Configuración
 <div id="fin-panel-briefing" class="ux-subpanel" data-subtab-group="finanzas">
 <div class="card" id="briefing-section">
 <div class="card-hd" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-<div style="display:flex;align-items:center;gap:8px;"><span>📢</span><span>Briefing Semanal (Cocina + Sala)</span></div>
+<div style="display:flex;align-items:center;gap:8px;"><svg class="ic"><use href="#ic-megaphone"/></svg><span>Briefing Semanal (Cocina + Sala)</span></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button type="button" id="btn-briefing-share" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(6,182,212,0.45);color:var(--cyan);">📲 Compartir</button>
-<button type="button" id="btn-briefing-pdf" class="btn btn-primary appcc-touch-btn">📄 PDF Paseo</button>
+<button type="button" id="btn-briefing-share" class="btn btn-ghost appcc-touch-btn" style="border-color:var(--b3);color:var(--cyan);"><svg class="ic ic-sm"><use href="#ic-share"/></svg>Compartir</button>
+<button type="button" id="btn-briefing-pdf" class="btn btn-primary appcc-touch-btn"><svg class="ic ic-sm"><use href="#ic-file"/></svg>PDF Paseo</button>
 </div>
 </div>
 <div class="fg2-resp">
-<div class="brief-card" style="border-color:rgba(245,158,11,0.4);">
+<div class="brief-card" style="border-color:color-mix(in srgb, var(--amber) 35%, transparent);">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-<strong style="color:var(--amber);font-size:0.9rem;">🧑‍🍳 Briefing COCINA</strong>
-<button type="button" id="btn-briefing-copy-kitchen" class="btn btn-ghost" style="min-height:38px;font-size:0.78rem;">📋 WhatsApp Cocina</button>
+<strong style="color:var(--amber);font-size:0.9rem;display:inline-flex;align-items:center;gap:6px;"><span class="s-dot"></span>Briefing COCINA</strong>
+<button type="button" id="btn-briefing-copy-kitchen" class="btn btn-ghost" style="min-height:38px;font-size:0.78rem;"><svg class="ic ic-sm"><use href="#ic-copy"/></svg>WhatsApp Cocina</button>
 </div>
 <div id="briefing-cocina-box" class="brief-body"></div>
 </div>
-<div class="brief-card" style="border-color:rgba(34,197,94,0.4);">
+<div class="brief-card" style="border-color:color-mix(in srgb, var(--green) 35%, transparent);">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-<strong style="color:var(--green);font-size:0.9rem;">🍽️ Briefing SALA</strong>
-<button type="button" id="btn-briefing-copy-sala" class="btn btn-ghost" style="min-height:38px;font-size:0.78rem;">📋 WhatsApp Sala</button>
+<strong style="color:var(--green);font-size:0.9rem;display:inline-flex;align-items:center;gap:6px;"><span class="s-dot"></span>Briefing SALA</strong>
+<button type="button" id="btn-briefing-copy-sala" class="btn btn-ghost" style="min-height:38px;font-size:0.78rem;"><svg class="ic ic-sm"><use href="#ic-copy"/></svg>WhatsApp Sala</button>
 </div>
 <div id="briefing-sala-box" class="brief-body"></div>
 </div>
@@ -4349,7 +4228,7 @@ Configuración
 <div id="fin-panel-bcg" class="ux-subpanel" data-subtab-group="finanzas">
 <div class="card" id="bcg-matrix-card">
 <div class="card-hd" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-<div style="display:flex;align-items:center;gap:8px;"><span>🏆</span><span>Ingeniería de Menú — Matriz BCG</span></div>
+<div style="display:flex;align-items:center;gap:8px;"><svg class="ic"><use href="#ic-trophy"/></svg><span>Ingeniería de Menú — Matriz BCG</span></div>
 <span style="font-size:0.72rem;color:var(--t3);font-weight:500;">Popularidad vs Rentabilidad</span>
 </div>
 <div class="appcc-kpi-strip" style="margin-bottom:14px;">
@@ -4371,23 +4250,23 @@ Configuración
     <!-- TAB 4: CATALOGO MAESTRO (V13) -->
 <div id="tab-catalogo" class="tab-content desktop-opt">
 <div class="ux-subtabs" data-subtab-group="catalogo" role="tablist">
-<button type="button" class="ux-subtab active" data-subtab-group="catalogo" data-subpanel="cat-panel-items">📦 Insumos</button>
-<button type="button" class="ux-subtab" data-subtab-group="catalogo" data-subpanel="cat-panel-recipes">📚 Mis Recetas</button>
+<button type="button" class="ux-subtab active" data-subtab-group="catalogo" data-subpanel="cat-panel-items"><svg class="ic"><use href="#ic-box"/></svg>Insumos</button>
+<button type="button" class="ux-subtab" data-subtab-group="catalogo" data-subpanel="cat-panel-recipes"><svg class="ic"><use href="#ic-book"/></svg>Mis Recetas</button>
 </div>
 
 <div id="cat-panel-items" class="ux-subpanel active" data-subtab-group="catalogo">
 <div class="card">
 <div class="card-hd" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-<div style="display:flex;align-items:center;gap:8px;"><span>📦</span><span>Catálogo Maestro de Insumos</span></div>
+<div style="display:flex;align-items:center;gap:8px;"><svg class="ic"><use href="#ic-box"/></svg><span>Catálogo Maestro de Insumos</span></div>
 <div id="vendor-dropzone" class="vendor-dropzone" style="display:flex;align-items:center;gap:8px;padding:4px 8px;cursor:pointer;" title="Subir tarifa Excel (.xlsx) o CSV">
-<button type="button" class="btn btn-ghost" id="btn-vendor-import" style="display:inline-flex;align-items:center;gap:6px;color:var(--cyan);font-weight:600;font-size:0.76rem;padding:4px 8px;border:none;background:transparent;cursor:pointer;">📥 Importar Tarifa (.xlsx / .csv)</button>
+<button type="button" class="btn btn-ghost" id="btn-vendor-import" style="color:var(--cyan);font-weight:600;font-size:0.76rem;padding:4px 8px;border:none;background:transparent;cursor:pointer;"><svg class="ic ic-sm"><use href="#ic-download"/></svg>Importar Tarifa (.xlsx / .csv)</button>
 <input type="file" id="input-vendor-file" accept=".xlsx, .xls, .csv" style="display:none">
 <input type="file" id="vendor-file-input" accept=".xlsx, .xls, .csv" style="display:none">
 </div>
 </div>
 
 <details id="cat-add-drawer" class="ux-drawer" style="margin:0 0 12px;">
-<summary style="color:var(--cyan);font-size:0.84rem;"><span>➕ Nuevo Insumo Maestro</span><span style="color:var(--t3);font-size:0.74rem;">Desplegar ▾</span></summary>
+<summary style="color:var(--cyan);font-size:0.84rem;"><span><svg class="ic"><use href="#ic-plus"/></svg>Nuevo Insumo Maestro</span><span style="color:var(--t3);font-size:0.74rem;">Desplegar ▾</span></summary>
 <form id="form-cat-add" style="margin-top:10px;">
 <div class="fg"><label class="fl">Nombre del Insumo</label><input class="fi" id="cat-add-name" type="text" required placeholder="Ej. Trufa Negra Fresca"></div>
 <div class="fg"><label class="fl">Categoría</label><select class="fi" id="cat-add-cat"><option value="protein">🥩 Proteínas</option><option value="vegetable">🥬 Vegetales</option><option value="dairy">🧀 Lácteos</option><option value="spice">🌶️ Especias</option><option value="oil">🫒 Aceites</option><option value="other" selected>📦 Otros</option></select></div>
@@ -4446,10 +4325,10 @@ Configuración
 <div id="cat-panel-recipes" class="ux-subpanel" data-subtab-group="catalogo">
 <div class="card" id="card-cat-recipes">
 <div class="card-hd" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-<div style="display:flex;align-items:center;gap:8px;"><span>📚</span><span style="font-weight:700;">Fichas Técnicas Guardadas</span></div>
+<div style="display:flex;align-items:center;gap:8px;"><svg class="ic"><use href="#ic-book"/></svg><span style="font-weight:700;">Fichas Técnicas Guardadas</span></div>
 <div style="display:flex;align-items:center;gap:8px;">
-<span class="tag" id="cat-recipes-badge" style="background:var(--gold-subtle);color:var(--gold);border:1px solid var(--gold);font-weight:700;padding:3px 8px;font-size:0.7rem;">0 FICHAS</span>
-<button type="button" class="btn btn-primary" onclick="gc.openNewRecipeModal()" style="font-size:0.74rem;padding:6px 12px;display:inline-flex;align-items:center;gap:4px;"><span>➕ Nueva Ficha</span></button>
+<span class="status-pill status-accent" id="cat-recipes-badge">0 FICHAS</span>
+<button type="button" class="btn btn-primary" onclick="gc.openNewRecipeModal()" style="font-size:0.74rem;padding:6px 12px;"><svg class="ic ic-sm"><use href="#ic-plus"/></svg><span>Nueva Ficha</span></button>
 </div>
 </div>
 <div style="margin-bottom:10px;"><input class="lib-search" id="cat-recipes-search" type="text" placeholder="🔍 Buscar ficha técnica por nombre..." style="margin-bottom:0;display:block;"></div>
@@ -4469,9 +4348,9 @@ Configuración
 <div class="appcc-header-bar">
 <div>
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-<span style="font-size:1.25rem;">🧾</span>
-<h2 style="margin:0;font-size:1.1rem;font-weight:800;color:var(--t1);">Recepción de Albaranes</h2>
-<span style="font-size:0.65rem;padding:3px 8px;border-radius:4px;background:rgba(6,182,212,0.15);color:var(--cyan);border:1px solid rgba(6,182,212,0.35);font-weight:700;">CE 178/2002 · PCC-1</span>
+<svg class="ic ic-lg" style="color:var(--gold);"><use href="#ic-receipt"/></svg>
+<h2 style="margin:0;font-size:1.12rem;font-weight:800;color:var(--t1);">Recepción de Albaranes</h2>
+<span class="status-pill status-accent"><span class="s-dot"></span>CE 178/2002 · PCC-1</span>
 </div>
 <p style="margin:0;font-size:0.78rem;color:var(--t3);">Haz foto o sube el PDF/Excel del albarán. Si prefieres escribir o pegar la lista, despliega el modo manual.</p>
 </div>
@@ -4485,29 +4364,29 @@ Configuración
 </div>
 
 <div class="ux-subtabs" data-subtab-group="albaranes" role="tablist">
-<button type="button" class="ux-subtab active" data-subtab-group="albaranes" data-subpanel="alb-panel-new">🧾 Nuevo Albarán</button>
-<button type="button" class="ux-subtab" data-subtab-group="albaranes" data-subpanel="alb-panel-history">📚 Histórico</button>
+<button type="button" class="ux-subtab active" data-subtab-group="albaranes" data-subpanel="alb-panel-new"><svg class="ic"><use href="#ic-receipt"/></svg>Nuevo Albarán</button>
+<button type="button" class="ux-subtab" data-subtab-group="albaranes" data-subpanel="alb-panel-history"><svg class="ic"><use href="#ic-book"/></svg>Histórico</button>
 </div>
 
 <div id="alb-panel-new" class="ux-subpanel active" data-subtab-group="albaranes">
 <section class="appcc-section-card" id="alb-capture-card" aria-label="Captura de Albarán">
-<h3 style="margin:0 0 10px;font-size:0.95rem;color:var(--t1);font-weight:800;">📸 Captura Rápida</h3>
+<h3 style="margin:0 0 10px;font-size:0.95rem;color:var(--t1);font-weight:800;display:flex;align-items:center;gap:7px;"><svg class="ic"><use href="#ic-camera"/></svg>Captura Rápida</h3>
 <div class="alb-dropzone">
 <input type="file" id="alb-camera-input" class="visually-hidden" accept="image/*" capture="environment">
 <input type="file" id="alb-file-input" class="visually-hidden" accept="image/*,application/pdf,.csv,.xlsx,.xls">
 <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:10px;width:100%;">
-<button type="button" id="btn-alb-take-photo" class="btn btn-primary appcc-touch-btn">📷 Hacer Foto</button>
-<button type="button" id="btn-alb-upload-file" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(6,182,212,0.45);color:var(--cyan);">📎 Subir PDF / Excel</button>
+<button type="button" id="btn-alb-take-photo" class="btn btn-primary appcc-touch-btn"><svg class="ic"><use href="#ic-camera"/></svg>Hacer Foto</button>
+<button type="button" id="btn-alb-upload-file" class="btn btn-ghost appcc-touch-btn" style="border-color:var(--b3);color:var(--cyan);"><svg class="ic"><use href="#ic-upload"/></svg>Subir PDF / Excel</button>
 </div>
 <div id="alb-ocr-action-wrap" style="display:none;flex-wrap:wrap;gap:10px;align-items:center;padding-top:6px;">
 <div id="alb-doc-preview" style="display:none;align-items:center;gap:10px;flex-wrap:wrap;flex:1;"></div>
-<button type="button" id="btn-alb-ocr-ai" class="btn btn-primary appcc-touch-btn">🤖 Leer con IA</button>
+<button type="button" id="btn-alb-ocr-ai" class="btn btn-primary appcc-touch-btn"><svg class="ic"><use href="#ic-sparkles"/></svg>Leer con IA</button>
 </div>
 </div>
 
 <details id="alb-manual-drawer" class="ux-drawer">
 <summary>
-<span>✍️ Introducir Manualmente / Pegar Lista <span id="alb-drawer-badge" style="color:var(--gold);font-size:0.76rem;margin-left:6px;">(Vacío)</span></span>
+<span><svg class="ic"><use href="#ic-edit"/></svg>Introducir Manualmente / Pegar Lista <span id="alb-drawer-badge" style="color:var(--gold);font-size:0.76rem;margin-left:4px;">(Vacío)</span></span>
 <span style="color:var(--t3);font-size:0.74rem;">Desplegar ▾</span>
 </summary>
 <div style="margin-top:12px;">
@@ -4603,8 +4482,8 @@ Configuración
 </details>
 
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
-<button type="button" id="btn-alb-commit" class="btn btn-success-solid appcc-touch-btn" style="flex:1;min-width:min(240px,100%);">✅ Guardar Albarán y Actualizar Escandallos</button>
-<button type="button" id="btn-alb-reset-draft" class="btn btn-ghost appcc-touch-btn">↺ Limpiar</button>
+<button type="button" id="btn-alb-commit" class="btn btn-success-solid appcc-touch-btn" style="flex:1;min-width:min(240px,100%);"><svg class="ic"><use href="#ic-check"/></svg>Guardar Albarán y Actualizar Escandallos</button>
+<button type="button" id="btn-alb-reset-draft" class="btn btn-ghost appcc-touch-btn"><svg class="ic ic-sm"><use href="#ic-refresh"/></svg>Limpiar</button>
 </div>
 </div>
 </details>
@@ -4614,10 +4493,10 @@ Configuración
 <div id="alb-panel-history" class="ux-subpanel" data-subtab-group="albaranes">
 <section class="appcc-section-card" aria-label="Histórico de Albaranes">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-<h3 style="margin:0;font-size:0.95rem;color:var(--t1);font-weight:800;">📚 Archivo Digital de Albaranes</h3>
+<h3 style="margin:0;font-size:0.95rem;color:var(--t1);font-weight:800;display:flex;align-items:center;gap:7px;"><svg class="ic"><use href="#ic-book"/></svg>Archivo Digital de Albaranes</h3>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button type="button" id="btn-alb-export-csv" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(34,197,94,0.45);color:var(--green);">📊 Exportar CSV</button>
-<button type="button" id="btn-alb-prune-photos" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(245,158,11,0.45);color:var(--amber);">🧹 Limpiar Fotos</button>
+<button type="button" id="btn-alb-export-csv" class="btn btn-ghost appcc-touch-btn" style="border-color:color-mix(in srgb, var(--green) 40%, transparent);color:var(--green);"><svg class="ic ic-sm"><use href="#ic-download"/></svg>Exportar CSV</button>
+<button type="button" id="btn-alb-prune-photos" class="btn btn-ghost appcc-touch-btn" style="border-color:color-mix(in srgb, var(--amber) 40%, transparent);color:var(--amber);"><svg class="ic ic-sm"><use href="#ic-trash"/></svg>Limpiar Fotos</button>
 </div>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
@@ -4655,9 +4534,9 @@ Configuración
 <div class="appcc-header-bar">
 <div>
 <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px;">
-<span style="font-size:1.25rem;">🛡️</span>
-<h2 style="margin:0;font-size:1.1rem;font-weight:800;color:var(--t1);">Control Oficial APPCC</h2>
-<span style="font-size:0.65rem;padding:3px 8px;border-radius:4px;background:rgba(34,197,94,0.15);color:var(--green);border:1px solid rgba(34,197,94,0.35);font-weight:700;">Reg. CE 852/2004</span>
+<svg class="ic ic-lg" style="color:var(--green);"><use href="#ic-shield"/></svg>
+<h2 style="margin:0;font-size:1.12rem;font-weight:800;color:var(--t1);">Control Oficial APPCC</h2>
+<span class="status-pill status-ok"><span class="s-dot"></span>Reg. CE 852/2004</span>
 </div>
 <p style="margin:0;font-size:0.78rem;color:var(--t3);">Registros diarios en 1 toque por bloque: Frío, Etiquetas, Limpieza y Cierre.</p>
 </div>
@@ -4666,7 +4545,7 @@ Configuración
 <label for="appcc-responsible" style="font-size:0.68rem;color:var(--t3);font-weight:700;text-transform:uppercase;display:block;margin-bottom:3px;">Responsable</label>
 <input type="text" id="appcc-responsible" class="fi" placeholder="Ej. Chef / Turno Tarde" style="min-width:min(190px,100%);min-height:48px;font-size:0.82rem;">
 </div>
-<button type="button" id="btn-appcc-export-pdf" class="btn btn-primary appcc-touch-btn">📄 Acta Oficial PDF</button>
+<button type="button" id="btn-appcc-export-pdf" class="btn btn-primary appcc-touch-btn"><svg class="ic"><use href="#ic-file"/></svg>Acta Oficial PDF</button>
 </div>
 </div>
 
@@ -4677,20 +4556,20 @@ Configuración
 </div>
 
 <div class="ux-subtabs" data-subtab-group="appcc" role="tablist">
-<button type="button" class="ux-subtab active" data-subtab-group="appcc" data-subpanel="appcc-panel-temps">🌡️ Frío</button>
-<button type="button" class="ux-subtab" data-subtab-group="appcc" data-subpanel="appcc-panel-labels">🏷️ Etiquetas</button>
-<button type="button" class="ux-subtab" data-subtab-group="appcc" data-subpanel="appcc-panel-ld">🧼 Limpieza</button>
-<button type="button" class="ux-subtab" data-subtab-group="appcc" data-subpanel="appcc-panel-closures">🔒 Cierre y Archivo</button>
+<button type="button" class="ux-subtab active" data-subtab-group="appcc" data-subpanel="appcc-panel-temps"><svg class="ic"><use href="#ic-thermo"/></svg>Frío</button>
+<button type="button" class="ux-subtab" data-subtab-group="appcc" data-subpanel="appcc-panel-labels"><svg class="ic"><use href="#ic-tag"/></svg>Etiquetas</button>
+<button type="button" class="ux-subtab" data-subtab-group="appcc" data-subpanel="appcc-panel-ld"><svg class="ic"><use href="#ic-sparkles"/></svg>Limpieza</button>
+<button type="button" class="ux-subtab" data-subtab-group="appcc" data-subpanel="appcc-panel-closures"><svg class="ic"><use href="#ic-lock"/></svg>Cierre y Archivo</button>
 </div>
 
 <div id="appcc-panel-temps" class="ux-subpanel active" data-subtab-group="appcc">
 <section class="appcc-section-card" aria-label="Control de Temperaturas PCC">
 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
 <div>
-<h3 style="margin:0;font-size:0.95rem;color:var(--t1);font-weight:800;">🌡️ Control de Cámaras y Equipos de Frío</h3>
+<h3 style="margin:0;font-size:0.95rem;color:var(--t1);font-weight:800;display:flex;align-items:center;gap:7px;"><svg class="ic"><use href="#ic-thermo"/></svg>Control de Cámaras y Equipos de Frío</h3>
 <p style="margin:3px 0 0;font-size:0.75rem;color:var(--t3);">Registra todas las óptimas en 1 toque o anota la lectura individual.</p>
 </div>
-<button type="button" id="btn-appcc-log-all-optimal" class="btn btn-success-solid appcc-touch-btn">✓ Registrar Todas Óptimas</button>
+<button type="button" id="btn-appcc-log-all-optimal" class="btn btn-success-solid appcc-touch-btn"><svg class="ic"><use href="#ic-check"/></svg>Registrar Todas Óptimas</button>
 </div>
 <div id="appcc-chambers-grid" class="appcc-chambers-grid"></div>
 <details class="ux-drawer">
@@ -4762,8 +4641,8 @@ Configuración
 <div id="appcc-label-allergens" style="display:flex;flex-wrap:wrap;gap:6px;font-size:0.76rem;color:var(--t2);">Sin alérgenos declarados</div>
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button type="button" id="btn-appcc-save-label" class="btn btn-primary appcc-touch-btn">🏷️ Guardar Lote</button>
-<button type="button" id="btn-appcc-print-pack" class="btn btn-primary appcc-touch-btn">🖨️ Imprimir Pack</button>
+<button type="button" id="btn-appcc-save-label" class="btn btn-primary appcc-touch-btn"><svg class="ic"><use href="#ic-tag"/></svg>Guardar Lote</button>
+<button type="button" id="btn-appcc-print-pack" class="btn btn-primary appcc-touch-btn"><svg class="ic"><use href="#ic-printer"/></svg>Imprimir Pack</button>
 </div>
 </div>
 <details class="ux-drawer">
@@ -4844,30 +4723,30 @@ Configuración
 <section class="appcc-section-card" id="appcc-closures-card" aria-label="Cierres Diarios APPCC y Auto-Archivo">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
 <div>
-<h3 style="margin:0 0 4px;font-size:0.95rem;color:var(--t1);font-weight:800;">🔒 Cierre de Turno y Archivo</h3>
+<h3 style="margin:0 0 4px;font-size:0.95rem;color:var(--t1);font-weight:800;display:flex;align-items:center;gap:7px;"><svg class="ic"><use href="#ic-lock"/></svg>Cierre de Turno y Archivo</h3>
 <p style="margin:0;font-size:0.75rem;color:var(--t3);">Sella el cierre en 1 toque y elige dónde se guarda si lo deseas.</p>
 </div>
-<span id="appcc-outbox-badge" style="font-size:0.72rem;padding:4px 9px;border-radius:999px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);color:var(--green);font-weight:700;">Cola Nube: 0 pendientes</span>
+<span id="appcc-outbox-badge" class="status-pill status-ok"><span class="s-dot"></span>Cola Nube: 0 pendientes</span>
 </div>
 
-<div style="padding:12px;border-radius:8px;border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.05);margin-bottom:12px;">
+<div style="padding:12px;border-radius:8px;border:1px solid color-mix(in srgb, var(--green) 30%, transparent);background:var(--greenL);margin-bottom:12px;">
 <div class="alb-grid" style="margin-bottom:8px;">
 <div><label for="appcc-closure-shift" style="font-size:0.72rem;color:var(--t3);display:block;margin-bottom:4px;">Turno</label><select id="appcc-closure-shift" class="fi" style="min-height:48px;width:100%;"><option value="Día Completo">Día Completo (Cierre Total)</option><option value="Mañana / Comida">Turno Mañana / Comida</option><option value="Tarde / Cena">Turno Tarde / Cena</option></select></div>
 <div><label for="appcc-closure-notes" style="font-size:0.72rem;color:var(--t3);display:block;margin-bottom:4px;">Observaciones</label><input type="text" id="appcc-closure-notes" class="fi" placeholder="Ej. Cámaras OK, limpieza verificada" style="min-height:48px;width:100%;"></div>
 </div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-<button type="button" id="btn-appcc-close-day" class="btn btn-success-solid appcc-touch-btn" style="flex:1;min-width:min(240px,100%);">🔒 Cerrar y Archivar Turno APPCC</button>
+<button type="button" id="btn-appcc-close-day" class="btn btn-success-solid appcc-touch-btn" style="flex:1;min-width:min(240px,100%);"><svg class="ic"><use href="#ic-lock"/></svg>Cerrar y Archivar Turno APPCC</button>
 <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;color:var(--t2);cursor:pointer;min-height:36px;"><input type="checkbox" id="appcc-closure-reset-ld"> Reiniciar L+D tras cerrar</label>
 </div>
 </div>
 
 <details id="appcc-dest-drawer" class="ux-drawer" style="margin-bottom:12px;">
-<summary style="font-size:0.82rem;color:var(--cyan);">💾 Dónde guardar tus cierres (Dispositivo / Google Drive / Carpeta Local) <span>Elegir ▾</span></summary>
+<summary style="font-size:0.82rem;color:var(--cyan);"><span><svg class="ic"><use href="#ic-cloud"/></svg>Dónde guardar tus cierres (Dispositivo / Google Drive / Carpeta PC)</span><span>Elegir ▾</span></summary>
 <div style="margin-top:10px;">
 <div class="ux-subtabs" data-subtab-group="appcc-dest" style="margin-bottom:10px;">
-<button type="button" class="ux-subtab active" data-subtab-group="appcc-dest" data-subpanel="appcc-dest-device">📱 Dispositivo</button>
-<button type="button" class="ux-subtab" data-subtab-group="appcc-dest" data-subpanel="appcc-dest-drive">☁️ Google Drive</button>
-<button type="button" class="ux-subtab" data-subtab-group="appcc-dest" data-subpanel="appcc-dest-local">📂 Carpeta PC</button>
+<button type="button" class="ux-subtab active" data-subtab-group="appcc-dest" data-subpanel="appcc-dest-device"><svg class="ic ic-sm"><use href="#ic-shield"/></svg>Dispositivo</button>
+<button type="button" class="ux-subtab" data-subtab-group="appcc-dest" data-subpanel="appcc-dest-drive"><svg class="ic ic-sm"><use href="#ic-cloud"/></svg>Google Drive</button>
+<button type="button" class="ux-subtab" data-subtab-group="appcc-dest" data-subpanel="appcc-dest-local"><svg class="ic ic-sm"><use href="#ic-folder"/></svg>Carpeta PC</button>
 </div>
 <div id="appcc-dest-device" class="ux-subpanel active" data-subtab-group="appcc-dest" style="font-size:0.78rem;color:var(--t2);padding:8px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--b1);">
 ✔ Todos los cierres se archivan automáticamente en este dispositivo (IndexedDB offline) aunque no configures Drive ni carpeta.
@@ -4898,8 +4777,8 @@ Configuración
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
 <div><label for="appcc-closure-from" style="font-size:0.7rem;color:var(--t3);display:block;margin-bottom:3px;">Desde</label><input type="date" id="appcc-closure-from" class="fi" style="min-height:44px;"></div>
 <div><label for="appcc-closure-to" style="font-size:0.7rem;color:var(--t3);display:block;margin-bottom:3px;">Hasta</label><input type="date" id="appcc-closure-to" class="fi" style="min-height:44px;"></div>
-<button type="button" id="btn-appcc-export-range-pdf" class="btn btn-primary appcc-touch-btn">📄 PDF Consolidado</button>
-<button type="button" id="btn-appcc-export-closures-csv" class="btn btn-ghost appcc-touch-btn" style="border-color:rgba(34,197,94,0.45);color:var(--green);">📊 CSV Cierres</button>
+<button type="button" id="btn-appcc-export-range-pdf" class="btn btn-primary appcc-touch-btn"><svg class="ic"><use href="#ic-file"/></svg>PDF Consolidado</button>
+<button type="button" id="btn-appcc-export-closures-csv" class="btn btn-ghost appcc-touch-btn" style="border-color:color-mix(in srgb, var(--green) 40%, transparent);color:var(--green);"><svg class="ic ic-sm"><use href="#ic-download"/></svg>CSV Cierres</button>
 </div>
 <div class="appcc-table-scroll">
 <table class="appcc-ld-table" style="table-layout:auto;">
@@ -4920,16 +4799,16 @@ Configuración
 <!-- Mobile bottom nav -->
 <nav class="bottom-nav" id="bottom-nav">
 <button id="btn-bottom-save" onclick="window.gc && window.gc.saveCurrentRecipe()" title="Guardar plato actual" style="color:var(--cyan);font-weight:700;">
-<span class="bn-icon" style="filter:drop-shadow(0 0 6px rgba(6,182,212,0.45));">💾</span><span>Guardar</span>
+<span class="bn-icon"><svg class="ic"><use href="#ic-save"/></svg></span><span>Guardar</span>
 </button>
 <button id="btn-bottom-new" onclick="window.gc && window.gc.openNewRecipeModal()" title="Crear nuevo plato" style="font-weight:600;">
-<span class="bn-icon">➕</span><span>Nuevo</span>
+<span class="bn-icon"><svg class="ic"><use href="#ic-plus"/></svg></span><span>Nuevo</span>
 </button>
 <button onclick="window.gc && window.gc.toggleExportModal(true)">
-<span class="bn-icon">📤</span><span>Exportar</span>
+<span class="bn-icon"><svg class="ic"><use href="#ic-share"/></svg></span><span>Exportar</span>
 </button>
 <button id="bn-menu">
-<span class="bn-icon">☰</span><span>Menú</span>
+<span class="bn-icon"><svg class="ic"><use href="#ic-menu"/></svg></span><span>Menú</span>
 </button>
 </nav>
 
@@ -4939,7 +4818,7 @@ Configuración
 <div class="export-modal-card" style="max-width:620px;width:95%;max-height:90vh;display:flex;flex-direction:column;overflow-y:auto;padding:26px;">
 <button class="modal-close" id="btn-close-settings-modal" title="Cerrar modal">✕</button>
 <div class="modal-title" style="display:flex;align-items:center;gap:10px;">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+<svg class="ic ic-lg" style="color:var(--gold);"><use href="#ic-settings"/></svg>
 <span>Ajustes del Sistema & Conectividad</span>
 </div>
 <div class="modal-subtitle" style="margin-bottom:18px;">
@@ -4969,9 +4848,9 @@ Configuración centralizada de Inteligencia Artificial, Sincronización en la Nu
 <div style="border:1px solid var(--b1);border-radius:var(--r2);padding:14px;background:rgba(255,255,255,0.02);">
 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-<span style="font-size:1.1rem;">🤖</span>
+<svg class="ic" style="color:var(--gold);"><use href="#ic-sparkles"/></svg>
 <strong style="color:var(--t1);font-size:0.88rem;">Motor de Inteligencia Artificial</strong>
-<span id="ai-key-status-badge" style="font-size:0.7rem;padding:2px 8px;border-radius:999px;background:rgba(148,163,184,0.14);border:1px solid var(--b2);color:var(--t3);font-weight:700;">⚪ Sin clave</span>
+<span id="ai-key-status-badge" class="status-pill"><span class="s-dot"></span>Sin clave</span>
 </div>
 <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="font-size:0.74rem;color:var(--cyan);text-decoration:none;font-weight:700;">Obtener clave gratis ↗</a>
 </div>
@@ -4982,8 +4861,8 @@ Activa el OCR de fotos/PDF de Albaranes, el Asistente Culinario IA y la redacci�
 <label class="fl" for="cfg-apikey">Google Gemini API Key</label>
 <div style="display:flex;gap:6px;flex-wrap:wrap;">
 <input class="fi" id="cfg-apikey" type="password" placeholder="AIzaSy..." style="flex:1;min-width:min(180px,100%);min-height:44px;margin-bottom:0;font-family:var(--mono);" autocomplete="off">
-<button type="button" class="btn btn-ghost" id="btn-toggle-apikey-vis" title="Mostrar u ocultar clave" style="min-height:44px;padding:0 12px;">👁️</button>
-<button type="button" class="btn btn-primary" id="btn-test-ai-key" style="min-height:44px;padding:6px 14px;">⚡ Probar Conexión IA</button>
+<button type="button" class="btn btn-ghost" id="btn-toggle-apikey-vis" title="Mostrar u ocultar clave" style="min-height:44px;padding:0 12px;"><svg class="ic"><use href="#ic-eye"/></svg></button>
+<button type="button" class="btn btn-primary" id="btn-test-ai-key" style="min-height:44px;padding:6px 14px;"><svg class="ic ic-sm"><use href="#ic-zap"/></svg>Probar Conexión IA</button>
 </div>
 </div>
 <div id="ai-test-feedback" style="font-size:0.78rem;color:var(--t3);min-height:18px;"></div>
@@ -4993,29 +4872,29 @@ Activa el OCR de fotos/PDF de Albaranes, el Asistente Culinario IA y la redacci�
 <div style="border:1px solid var(--b1);border-radius:var(--r2);padding:14px;background:rgba(255,255,255,0.02);">
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
 <div style="display:flex;align-items:center;gap:8px;">
-<span style="font-size:1.1rem;">🛡️</span>
+<svg class="ic" style="color:var(--green);"><use href="#ic-shield"/></svg>
 <strong style="color:var(--t1);font-size:0.85rem;">Motor de Persistencia Multi-Nivel</strong>
 </div>
-<span id="settings-storage-badge" style="font-size:0.68rem;padding:3px 8px;border-radius:4px;background:rgba(34,197,94,0.15);color:var(--green);border:1px solid rgba(34,197,94,0.4);font-weight:600;">IndexedDB + LocalStorage</span>
+<span id="settings-storage-badge" class="status-pill status-ok"><span class="s-dot"></span>IndexedDB + LocalStorage</span>
 </div>
 <div style="font-size:0.72rem;color:var(--t3);margin-bottom:10px;line-height:1.4;">
 Tus recetas y registros APPCC se guardan simultáneamente en <strong>LocalStorage</strong> y en <strong>IndexedDB</strong> de alta capacidad directamente en este equipo.
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-<button type="button" class="btn btn-ghost" id="btn-force-persist-sync" style="font-size:0.72rem;padding:6px 12px;border-color:rgba(34,197,94,0.4);color:var(--green);">
-🔄 Verificar y Sincronizar Almacenamiento
+<button type="button" class="btn btn-ghost" id="btn-force-persist-sync" style="font-size:0.72rem;padding:6px 12px;border-color:color-mix(in srgb, var(--green) 40%, transparent);color:var(--green);">
+<svg class="ic ic-sm"><use href="#ic-refresh"/></svg>Verificar Almacenamiento
 </button>
-<button type="button" class="btn btn-ghost" id="btn-force-sw-update" style="font-size:0.72rem;padding:6px 12px;border-color:rgba(6,182,212,0.45);color:var(--cyan);">
-🔄 Forzar Actualización App
+<button type="button" class="btn btn-ghost" id="btn-force-sw-update" style="font-size:0.72rem;padding:6px 12px;border-color:var(--b3);color:var(--cyan);">
+<svg class="ic ic-sm"><use href="#ic-refresh"/></svg>Forzar Actualización App
 </button>
-<button type="button" class="btn btn-ghost" id="btn-settings-export-backup" style="font-size:0.72rem;padding:6px 12px;border-color:rgba(212,175,55,0.4);color:var(--gold);">
-📥 Exportar Copia JSON
+<button type="button" class="btn btn-ghost" id="btn-settings-export-backup" style="font-size:0.72rem;padding:6px 12px;border-color:var(--b3);color:var(--gold);">
+<svg class="ic ic-sm"><use href="#ic-download"/></svg>Exportar Copia JSON
 </button>
-<button type="button" class="btn btn-ghost" id="btn-settings-restore-backup" style="font-size:0.72rem;padding:6px 12px;border-color:rgba(6,182,212,0.4);color:var(--cyan);">
-📂 Restaurar Copia JSON
+<button type="button" class="btn btn-ghost" id="btn-settings-restore-backup" style="font-size:0.72rem;padding:6px 12px;border-color:var(--b3);color:var(--cyan);">
+<svg class="ic ic-sm"><use href="#ic-folder"/></svg>Restaurar Copia JSON
 </button>
-<button type="button" class="btn btn-ghost" id="btn-settings-clear-demos" style="font-size:0.72rem;padding:6px 12px;border-color:rgba(245,158,11,0.4);color:var(--amber);">
-🧹 Vaciar Recetas de Ejemplo
+<button type="button" class="btn btn-ghost" id="btn-settings-clear-demos" style="font-size:0.72rem;padding:6px 12px;border-color:color-mix(in srgb, var(--amber) 40%, transparent);color:var(--amber);">
+<svg class="ic ic-sm"><use href="#ic-trash"/></svg>Vaciar Recetas de Ejemplo
 </button>
 </div>
 </div>
