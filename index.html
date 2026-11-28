@@ -4348,8 +4348,9 @@ Configuración
 <div class="card" id="card-cat-recipes">
 <div class="card-hd" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
 <div style="display:flex;align-items:center;gap:8px;"><svg class="ic"><use href="#ic-book"/></svg><span style="font-weight:700;">Fichas Técnicas Guardadas</span></div>
-<div style="display:flex;align-items:center;gap:8px;">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
 <span class="status-pill status-accent" id="cat-recipes-badge">0 FICHAS</span>
+<button type="button" class="btn btn-ghost" id="btn-cat-open-book" onclick="gc.openRecipeBookModal()" style="font-size:0.74rem;padding:6px 12px;display:inline-flex;align-items:center;gap:5px;"><svg class="ic ic-sm"><use href="#ic-book"/></svg><span>Libro Digital</span></button>
 <button type="button" class="btn btn-primary" onclick="gc.openNewRecipeModal()" style="font-size:0.74rem;padding:6px 12px;"><svg class="ic ic-sm"><use href="#ic-plus"/></svg><span>Nueva Ficha</span></button>
 </div>
 </div>
@@ -5641,44 +5642,59 @@ Escandallos con impacto: <strong id="vstat-recipes" style="color:var(--green);fo
 </div>
 
 <!-- V15.0 Modal Compilador del Libro Digital de Recetas (R5) -->
+<!-- V22.2 Modal Compilador de Libro Digital de Fichas Técnicas -->
 <div class="modal-overlay" id="recipe-book-modal">
-<div class="export-modal-card" style="max-width:880px;width:95%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;padding:24px;">
+<div class="export-modal-card has-scroll-body" style="max-width:760px;width:95%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;padding:22px;">
 <button class="modal-close" id="btn-close-book-modal" title="Cerrar modal">✕</button>
-<div class="modal-title" style="display:flex;align-items:center;gap:8px;">
-<span>📖 Libro Digital de Recetas & Manual APPCC</span>
+<div class="modal-title" style="display:flex;align-items:center;gap:8px;padding-right:34px;">
+<svg class="ic"><use href="#ic-book"/></svg> <span>Libro Digital de Fichas Técnicas</span>
 </div>
 <div class="modal-subtitle" style="margin-bottom:12px;">
-Selecciona las recetas para compilar un recetario unificado con portada ejecutiva, índice interactivo y fichas técnicas estandarizadas.
+Elige tus fichas y compila un libro editorial con portada, índice, fotos, alérgenos UE y control APPCC.
 </div>
 
-    <!-- Controls bar: Search + Select/Deselect All -->
-<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px;background:rgba(255,255,255,0.02);padding:10px 14px;border:1px solid var(--b1);border-radius:var(--r2);">
-<div style="flex:1;min-width:200px;">
-<input class="lib-search" id="book-recipe-search" type="text" placeholder="Filtrar recetas por nombre o categoría..." style="margin-bottom:0;display:block;">
+    <!-- Selector de edición (2 modos limpios) -->
+<div id="book-edition-bar" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;background:var(--s2);padding:4px;border:1px solid var(--b1);border-radius:var(--r2);">
+<button type="button" class="btn btn-primary" id="btn-book-ed-kitchen" data-book-edition="kitchen" style="font-size:0.75rem;min-height:36px;padding:6px 10px;font-weight:700;">Edición Cocina (Sin Precios)</button>
+<button type="button" class="btn btn-ghost" id="btn-book-ed-full" data-book-edition="full" style="font-size:0.75rem;min-height:36px;padding:6px 10px;font-weight:600;border-color:transparent;">Edición Dirección (Con Escandallo)</button>
 </div>
-<div style="display:flex;gap:8px;align-items:center;">
-<button type="button" class="btn btn-ghost" id="btn-book-select-all" style="font-size:0.72rem;padding:6px 10px;">✓ Seleccionar Todas</button>
-<button type="button" class="btn btn-ghost" id="btn-book-deselect-all" style="font-size:0.72rem;padding:6px 10px;">✕ Deseleccionar Todas</button>
+
+    <!-- Barra de búsqueda y selección rápida -->
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px;">
+<div style="flex:1;min-width:190px;">
+<input class="lib-search" id="book-recipe-search" type="text" placeholder="Filtrar fichas por nombre..." style="margin-bottom:0;display:block;">
+</div>
+<div style="display:flex;gap:6px;align-items:center;">
+<button type="button" class="btn btn-ghost" id="btn-book-select-all" style="font-size:0.72rem;padding:6px 10px;min-height:34px;">Todas</button>
+<button type="button" class="btn btn-ghost" id="btn-book-deselect-all" style="font-size:0.72rem;padding:6px 10px;min-height:34px;">Ninguna</button>
 </div>
 </div>
 
-    <!-- Recipe list with checkboxes -->
-<div style="flex:1;overflow-y:auto;border:1px solid var(--b1);border-radius:var(--r2);margin-bottom:14px;background:rgba(0,0,0,0.15);max-height:360px;">
+    <!-- Lista de fichas con checkboxes -->
+<div style="flex:1;overflow-y:auto;border:1px solid var(--b1);border-radius:var(--r2);margin-bottom:12px;background:var(--s0);max-height:320px;">
 <div id="book-recipe-list" style="display:flex;flex-direction:column;gap:1px;">
-        <!-- Javascript populated -->
 </div>
 </div>
 
-    <!-- Summary and Export Buttons -->
-<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--b1);padding-top:14px;">
+    <!-- Resumen y acciones (2 botones principales + cajón discreto) -->
+<div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--b1);padding-top:12px;">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
 <div id="book-selection-summary" style="font-size:0.78rem;color:var(--t2);font-family:var(--mono);">
-Compilando <strong id="book-sel-count" style="color:var(--cyan);">0</strong> de <strong id="book-total-count">0</strong> recetas
+<strong id="book-sel-count" style="color:var(--gold);">0</strong> de <strong id="book-total-count">0</strong> fichas seleccionadas
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px;">
-<button type="button" class="btn btn-primary" id="btn-book-print" style="font-size:0.75rem;">🖨️ Imprimir / Vista Previa</button>
-<button type="button" class="btn btn-ghost" id="btn-book-download-html" style="color:var(--cyan);border-color:var(--cyan);font-size:0.75rem;">🌐 Descargar HTML (.html)</button>
-<button type="button" class="btn btn-ghost" id="btn-book-export-pdf" style="color:var(--green);border-color:var(--green);font-size:0.75rem;">📄 Exportar PDF (html2pdf)</button>
+<button type="button" class="btn btn-primary" id="btn-book-export-pdf" style="font-size:0.78rem;font-weight:700;min-height:42px;display:inline-flex;align-items:center;gap:6px;"><svg class="ic ic-sm"><use href="#ic-file"/></svg><span>Descargar Libro PDF</span></button>
+<button type="button" class="btn btn-ghost" id="btn-book-download-html" style="font-size:0.78rem;font-weight:600;min-height:42px;display:inline-flex;align-items:center;gap:6px;"><svg class="ic ic-sm"><use href="#ic-book"/></svg><span>Libro Interactivo (.html)</span></button>
 </div>
+</div>
+<details id="book-more-formats">
+<summary style="cursor:pointer;font-size:0.74rem;color:var(--t3);font-weight:600;padding:2px 0;">▸ Más formatos (Word/Docs, Excel de selección o Imprimir)</summary>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:8px;margin-top:8px;">
+<button type="button" class="btn btn-ghost" id="btn-book-download-doc" style="font-size:0.74rem;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:5px;"><svg class="ic ic-sm"><use href="#ic-edit"/></svg><span>Word / Docs (.doc)</span></button>
+<button type="button" class="btn btn-ghost" id="btn-book-export-excel" style="font-size:0.74rem;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:5px;"><svg class="ic ic-sm"><use href="#ic-download"/></svg><span>Excel Selección (.xlsx)</span></button>
+<button type="button" class="btn btn-ghost" id="btn-book-print" style="font-size:0.74rem;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:5px;"><svg class="ic ic-sm"><use href="#ic-printer"/></svg><span>Imprimir / Encuadernar</span></button>
+</div>
+</details>
 </div>
 </div>
 </div>
@@ -7534,6 +7550,13 @@ class GC {
     const btnBookPrint = document.getElementById('btn-book-print');
     const btnBookDownloadHtml = document.getElementById('btn-book-download-html');
     const btnBookExportPdf = document.getElementById('btn-book-export-pdf');
+    const btnBookDownloadDoc = document.getElementById('btn-book-download-doc');
+    const btnBookExportExcel = document.getElementById('btn-book-export-excel');
+    const btnBookEdKitchen = document.getElementById('btn-book-ed-kitchen');
+    const btnBookEdFull = document.getElementById('btn-book-ed-full');
+
+    if (btnBookEdKitchen) btnBookEdKitchen.addEventListener('click', () => this.setRecipeBookEdition('kitchen'));
+    if (btnBookEdFull) btnBookEdFull.addEventListener('click', () => this.setRecipeBookEdition('full'));
 
     if (btnCloseBookModal) btnCloseBookModal.addEventListener('click', () => this.closeRecipeBookModal());
     if (recipeBookModal) {
@@ -7581,6 +7604,22 @@ class GC {
         const ids = Array.from(this.bookSelectedIds);
         if (!ids.length) { toast('Selecciona al menos una receta para compilar el libro', 'e'); return; }
         this._exportRecipeBookPDF(ids);
+      });
+    }
+
+    if (btnBookDownloadDoc) {
+      btnBookDownloadDoc.addEventListener('click', () => {
+        const ids = Array.from(this.bookSelectedIds);
+        if (!ids.length) { toast('Selecciona al menos una receta para compilar el libro', 'e'); return; }
+        this._downloadRecipeBookDoc(ids);
+      });
+    }
+
+    if (btnBookExportExcel) {
+      btnBookExportExcel.addEventListener('click', () => {
+        const ids = Array.from(this.bookSelectedIds);
+        if (!ids.length) { toast('Selecciona al menos una receta para exportar', 'e'); return; }
+        this._exportRecipeBookExcel(ids);
       });
     }
 
@@ -11400,18 +11439,38 @@ class GC {
   }
 
   /* ═══════════════════════════════════════════════
-     V15.0 CONSOLIDATED RECIPE BOOK GENERATOR (R5)
+     V22.2 EDITORIAL DIGITAL RECIPE BOOK GENERATOR
      ═══════════════════════════════════════════════ */
+  setRecipeBookEdition(edition = 'kitchen') {
+    this.bookEdition = edition === 'full' ? 'full' : 'kitchen';
+    const bK = document.getElementById('btn-book-ed-kitchen');
+    const bF = document.getElementById('btn-book-ed-full');
+    if (bK && bF) {
+      const isFull = this.bookEdition === 'full';
+      bK.className = isFull ? 'btn btn-ghost' : 'btn btn-primary';
+      bF.className = isFull ? 'btn btn-primary' : 'btn btn-ghost';
+      bK.style.borderColor = isFull ? 'transparent' : '';
+      bF.style.borderColor = isFull ? '' : 'transparent';
+    }
+  }
+
   openRecipeBookModal() {
     this.bookSelectedIds = new Set(Object.keys(this.db.recipes || {}));
+    this.setRecipeBookEdition(this.bookEdition || 'kitchen');
     this._renderRecipeBookSelectionList();
     const modal = document.getElementById('recipe-book-modal');
-    if (modal) modal.classList.add('open');
+    if (modal) {
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+    }
   }
 
   closeRecipeBookModal() {
     const modal = document.getElementById('recipe-book-modal');
-    if (modal) modal.classList.remove('open');
+    if (modal) {
+      modal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+    }
   }
 
   _renderRecipeBookSelectionList() {
@@ -11425,40 +11484,39 @@ class GC {
       : allRecipes;
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--t4);font-size:0.85rem;">No se encontraron recetas que coincidan con la búsqueda.</div>`;
+      listEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--t4);font-size:0.85rem;">No se encontraron fichas que coincidan con la búsqueda.</div>`;
       this._updateBookSelectionSummary();
       return;
     }
 
     listEl.innerHTML = filtered.map(r => {
+      const cfg = r.config || {};
       const isSelected = this.bookSelectedIds.has(r.id);
-      const isSub = !!(r.config && r.config.isSubRecipe);
-      const subBadge = isSub ? `<span style="font-size:0.65rem;background:#8b5cf620;color:#8b5cf6;border:1px solid #8b5cf640;border-radius:4px;padding:1px 5px;font-weight:700;margin-left:6px;">🥘 Base</span>` : '';
-      const yieldStr = isSub ? `Rdto: ${r.config.yieldQty || 1000} ${r.config.yieldUnit || 'g'}` : `${r.config.portions || 1} pax`;
-      const allergens = this._getRecipeAllergens(r);
+      const isSub = !!cfg.isSubRecipe;
+      const subBadge = isSub ? `<span class="tag" style="font-size:0.65rem;padding:1px 6px;margin-left:6px;">Base</span>` : '';
+      const photoBadge = cfg.image ? `<span style="font-size:0.65rem;color:var(--gold);margin-left:6px;">· Foto</span>` : '';
+      const yieldStr = isSub ? `Rdto: ${cfg.yieldQty || 1000} ${escHtml(cfg.yieldUnit || 'g')}` : `${cfg.portions || 1} pax`;
+      const allergens = this._collectRecipeAllergens(r);
       const allergenIcons = allergens.map(a => ALLERGENS[a] ? ALLERGENS[a].emoji : a).join(' ');
 
       return `
-        <label class="book-recipe-item" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--s3); cursor: pointer; user-select: none;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <input type="checkbox" class="book-item-chk" data-id="${r.id}" ${isSelected ? 'checked' : ''} style="width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent);">
-            <div>
-              <div style="font-weight: 600; font-size: 0.85rem; color: var(--t1);">${r.config?.dishName || 'Sin nombre'}${subBadge}</div>
-              <div style="font-size: 0.72rem; color: var(--t3);">${yieldStr} · ${r.ingredients?.length || 0} insumos ${allergenIcons ? ` · <span style="letter-spacing:1px">${allergenIcons}</span>` : ''}</div>
+        <label class="book-recipe-item" style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--b1);cursor:pointer;user-select:none;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <input type="checkbox" class="book-item-chk" data-id="${escHtml(r.id)}" ${isSelected ? 'checked' : ''} style="width:18px;height:18px;cursor:pointer;accent-color:var(--gold);flex-shrink:0;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:0.84rem;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(cfg.dishName || 'Sin nombre')}${subBadge}${photoBadge}</div>
+              <div style="font-size:0.72rem;color:var(--t3);">${yieldStr} · ${r.ingredients?.length || 0} insumos${allergenIcons ? ` · <span style="letter-spacing:1px;">${allergenIcons}</span>` : ''}</div>
             </div>
           </div>
-          <span style="font-size: 0.75rem; color: var(--t4);">${r.config?.currency || 'EUR'}</span>
+          <span style="font-size:0.72rem;color:var(--t3);font-family:var(--mono);flex-shrink:0;">${escHtml(cfg.currency || 'EUR')}</span>
         </label>`;
     }).join('');
 
     listEl.querySelectorAll('.book-item-chk').forEach(cb => {
       cb.addEventListener('change', () => {
         const id = cb.dataset.id;
-        if (cb.checked) {
-          this.bookSelectedIds.add(id);
-        } else {
-          this.bookSelectedIds.delete(id);
-        }
+        if (cb.checked) this.bookSelectedIds.add(id);
+        else this.bookSelectedIds.delete(id);
         this._updateBookSelectionSummary();
       });
     });
@@ -11470,165 +11528,265 @@ class GC {
     const total = Object.keys(this.db.recipes || {}).length;
     const selected = this.bookSelectedIds ? this.bookSelectedIds.size : 0;
     const countEl = document.getElementById('book-selection-count');
-    if (countEl) {
-      countEl.textContent = `${selected} de ${total} recetas seleccionadas`;
-    }
+    if (countEl) countEl.textContent = `${selected} de ${total} recetas seleccionadas`;
     const selEl = document.getElementById('book-sel-count');
     if (selEl) selEl.textContent = selected;
     const totEl = document.getElementById('book-total-count');
     if (totEl) totEl.textContent = total;
   }
 
-  _compileRecipeBook(recipeIds, format = 'html') {
+  _compileRecipeBook(recipeIds, format = 'html', editionOverride = null) {
     const ids = Array.isArray(recipeIds) && recipeIds.length ? recipeIds : Object.keys(this.db.recipes || {});
-    const recipes = ids.map(id => this.db.recipes[id]).filter(Boolean);
+    const rawRecipes = ids.map(id => this.db.recipes[id]).filter(Boolean);
+    const mains = rawRecipes.filter(r => !(r.config && r.config.isSubRecipe));
+    const bases = rawRecipes.filter(r => !!(r.config && r.config.isSubRecipe));
+    const recipes = [...mains, ...bases];
+    const edition = (editionOverride || this.bookEdition || 'kitchen') === 'full' ? 'full' : 'kitchen';
+    const includeFinance = edition === 'full';
+    const tk = this._getDocStyleTokens();
     const compilationDate = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
-    const brandName = (this.db.brand && this.db.brand.restaurantName) ? this.db.brand.restaurantName.trim() : 'GastroCost PRO';
-    const chefName = (this.db.brand && this.db.brand.chefName) ? this.db.brand.chefName.trim() : 'Chef Ejecutivo';
     const isPdfFragment = format === 'pdf-fragment';
-    const coverHeight = isPdfFragment ? '920px' : '90vh';
+    const isDocFragment = format === 'doc-body';
+    const coverHeight = isPdfFragment ? '920px' : (isDocFragment ? 'auto' : '82vh');
+    const editionLabel = includeFinance ? 'Edición Dirección · Escandallos y Rentabilidad' : 'Edición Operativa de Cocina · Sin Costes';
 
-    // 1. Executive Cover Page (Atelier 2026)
+    // 1. Editorial Cover Page
     const coverHtml = `
-      <div class="recipe-book-cover" style="page-break-after: always; min-height: ${coverHeight}; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: 56px 36px; box-sizing: border-box; border: 1.5px solid #d6d3cd; border-top: 6px solid #8a5315; border-radius: 10px; margin-bottom: 32px; background: #fbfaf7;">
-        <div style="margin-top: 36px;">
-          <div style="font-size: 0.8rem; font-weight: 800; color: #8a5315; letter-spacing: 2px; text-transform: uppercase;">${escHtml(brandName)} · Manual Operativo &amp; APPCC</div>
-          <h1 style="font-size: 2.4rem; margin: 20px 0 10px 0; color: #181a1f; font-weight: 800; line-height: 1.15;">Libro Maestro de Recetas &amp; Escandallos</h1>
-          <h3 style="font-size: 1.25rem; color: #5c5f66; font-weight: 600; margin: 0;">${escHtml(chefName)}</h3>
+      <div class="recipe-book-cover" style="page-break-after:always;min-height:${coverHeight};display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:52px 36px;box-sizing:border-box;border:1.5px solid ${tk.border};border-top:6px solid ${tk.accent};border-radius:10px;margin-bottom:28px;background:${tk.surface};">
+        <div style="margin-top:28px;">
+          <div style="font-size:0.78rem;font-weight:800;color:${tk.accent};letter-spacing:2px;text-transform:uppercase;">${escHtml(tk.brandName)} · Manual Operativo &amp; APPCC</div>
+          <h1 style="font-size:2.3rem;margin:18px 0 10px 0;color:${tk.ink};font-weight:800;line-height:1.15;letter-spacing:-0.4px;">Libro Maestro de Recetas &amp; Escandallos</h1>
+          <div style="display:inline-block;padding:5px 14px;border-radius:999px;background:${tk.headerBg};border:1px solid ${tk.border};font-size:0.8rem;font-weight:700;color:${tk.accent};margin-bottom:14px;">${escHtml(editionLabel)}</div>
+          <h3 style="font-size:1.15rem;color:${tk.muted};font-weight:600;margin:0;">${escHtml(tk.chefName)}</h3>
         </div>
-        <div style="margin-bottom: 32px; border-top: 1px solid #d6d3cd; padding-top: 20px; width: 100%; max-width: 480px;">
-          <p style="font-size: 0.95rem; color: #181a1f; margin: 6px 0;">Compilación Ejecutiva: <strong>${escHtml(compilationDate)}</strong></p>
-          <p style="font-size: 0.95rem; color: #181a1f; margin: 6px 0;">Total Recetas Compiladas: <strong>${recipes.length}</strong></p>
-          <p style="font-size: 0.8rem; color: #5c5f66; margin: 12px 0 0 0;">Certificación de Fichas Técnicas Oficiales de Cocina · Reg. (UE) 1169/2011</p>
+        <div style="margin-bottom:24px;border-top:1px solid ${tk.border};padding-top:18px;width:100%;max-width:480px;">
+          <p style="font-size:0.95rem;color:${tk.ink};margin:5px 0;">Compilación Ejecutiva: <strong>${escHtml(compilationDate)}</strong></p>
+          <p style="font-size:0.95rem;color:${tk.ink};margin:5px 0;">Contenido: <strong>${mains.length} Platos de Carta</strong>${bases.length ? ` · <strong>${bases.length} Elaboraciones Base</strong>` : ''} (${recipes.length} fichas)</p>
+          <p style="font-size:0.78rem;color:${tk.muted};margin:12px 0 0 0;">Fichas Técnicas Normalizadas · Reglamento (UE) 1169/2011 &amp; CE 852/2004</p>
         </div>
       </div>`;
 
-    // 2. Dynamic Table of Contents (TOC) with Internal Anchors
-    const tocHtml = `
-      <div class="recipe-book-toc" style="page-break-after: always; padding: 28px; box-sizing: border-box; margin-bottom: 32px;">
-        <h2 style="font-size: 1.55rem; font-weight: 800; color: #181a1f; border-bottom: 2.5px solid #8a5315; padding-bottom: 10px; margin-bottom: 20px;">Índice General de Recetario</h2>
-        <ul style="list-style: none; padding: 0; margin: 0;">
-          ${recipes.map((r, idx) => {
+    // 2. Categorized Table of Contents (TOC)
+    const renderTocGroup = (title, list, offset) => {
+      if (!list.length) return '';
+      return `
+        <div style="font-size:0.75rem;font-weight:800;color:${tk.accent};text-transform:uppercase;letter-spacing:1px;margin:14px 0 6px;">${title}</div>
+        <ul style="list-style:none;padding:0;margin:0;">
+          ${list.map((r, i) => {
             const cfg = r.config || {};
             const isSub = !!cfg.isSubRecipe;
-            const subBadge = isSub ? '<span class="badge-subrecipe" style="display:inline-block;background:#f4f1ea;color:#8a5315;border:1px solid #d6d3cd;font-size:0.72rem;padding:2px 6px;border-radius:4px;font-weight:700;margin-left:6px;">[Elaboración Base]</span>' : '';
+            const num = String(offset + i + 1).padStart(2, '0');
             const yieldStr = isSub ? `Rdto: ${cfg.yieldQty || 1000} ${cfg.yieldUnit || 'g'}` : `${cfg.portions || 1} pax`;
             const allergens = this._collectRecipeAllergens(r);
-            const allergenBadges = allergens.length ? allergens.map(a => ALLERGENS[a] ? `${ALLERGENS[a].emoji} ${ALLERGENS[a].name}` : a).join(', ') : '';
+            const algStr = allergens.length ? allergens.map(a => ALLERGENS[a] ? ALLERGENS[a].emoji : a).join(' ') : '';
+            const finBit = includeFinance ? (() => {
+              const p = this._getEffectivePricing(r, 1);
+              return ` · <strong style="color:${tk.ink};">${EUR.format(p.pvpT)}</strong> <span style="color:${tk.muted};">(FC ${F1(p.fcReal)}%)</span>`;
+            })() : '';
             return `
-              <li style="display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px dashed #d6d3cd; font-size: 0.95rem; gap: 12px;">
+              <li style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px dashed ${tk.border};font-size:0.9rem;gap:12px;">
                 <span>
-                  <strong style="color: #8a5315; font-family: monospace; margin-right: 8px;">${String(idx + 1).padStart(2, '0')}.</strong>
-                  <a href="#doc-${escHtml(r.id)}" style="color: #181a1f; text-decoration: none; font-weight: 700;">${escHtml(cfg.dishName || 'Sin nombre')}</a>
+                  <strong style="color:${tk.accent};font-family:monospace;margin-right:8px;">${num}.</strong>
+                  <a href="#doc-${escHtml(r.id)}" style="color:${tk.ink};text-decoration:none;font-weight:700;">${escHtml(cfg.dishName || 'Sin nombre')}</a>
                   <a href="#book-recipe-${escHtml(r.id)}" style="display:none;"></a>
-                  ${subBadge}
-                  ${allergenBadges ? `<span style="margin-left: 8px; font-size: 0.78rem; color: #5c5f66;">(${escHtml(allergenBadges)})</span>` : ''}
+                  ${algStr ? `<span style="margin-left:7px;font-size:0.82rem;">${algStr}</span>` : ''}
                 </span>
-                <em style="color: #5c5f66; font-style: italic; white-space: nowrap;">${escHtml(yieldStr)}</em>
+                <span style="color:${tk.muted};font-size:0.82rem;white-space:nowrap;">${escHtml(yieldStr)}${finBit}</span>
               </li>`;
           }).join('')}
-        </ul>
+        </ul>`;
+    };
+
+    const summaryFinanceTable = includeFinance ? `
+      <div style="margin-top:20px;page-break-inside:avoid;">
+        <div style="font-size:0.78rem;font-weight:800;color:${tk.ink};text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;border-bottom:2px solid ${tk.accent};padding-bottom:4px;">Cuadro Resumen Económico de Carta</div>
+        <table style="width:100%;border-collapse:collapse;font-size:0.78rem;font-variant-numeric:tabular-nums;">
+          <thead>
+            <tr style="background:${tk.headerBg};color:${tk.ink};">
+              <th style="padding:6px;border:1px solid ${tk.border};text-align:left;">Ficha</th>
+              <th style="padding:6px;border:1px solid ${tk.border};text-align:right;">Raciones</th>
+              <th style="padding:6px;border:1px solid ${tk.border};text-align:right;">Coste/Rac.</th>
+              <th style="padding:6px;border:1px solid ${tk.border};text-align:right;">PVP Carta</th>
+              <th style="padding:6px;border:1px solid ${tk.border};text-align:right;">FC Real</th>
+              <th style="padding:6px;border:1px solid ${tk.border};text-align:right;">Margen</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${recipes.map((r, idx) => {
+              const p = this._getEffectivePricing(r, 1);
+              const bg = idx % 2 === 1 ? tk.surface : '#ffffff';
+              return `<tr style="background:${bg};"><td style="padding:5px 6px;border:1px solid #e5e7eb;font-weight:600;">${escHtml(r.config?.dishName || 'Sin nombre')}</td><td style="padding:5px 6px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;">${p.port}</td><td style="padding:5px 6px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;">${EUR.format(p.unit)}</td><td style="padding:5px 6px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;font-weight:700;">${EUR.format(p.pvpT)}</td><td style="padding:5px 6px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;">${F1(p.fcReal)}%</td><td style="padding:5px 6px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;color:#15803d;font-weight:700;">${EUR.format(p.marg)}</td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>` : '';
+
+    const tocHtml = `
+      <div class="recipe-book-toc" style="page-break-after:always;padding:24px;box-sizing:border-box;margin-bottom:28px;border:1px solid ${tk.border};border-radius:8px;background:#ffffff;">
+        <h2 style="font-size:1.45rem;font-weight:800;color:${tk.ink};border-bottom:2.5px solid ${tk.accent};padding-bottom:8px;margin:0 0 12px;">Índice General de Recetario</h2>
+        ${renderTocGroup('I. Platos de Carta', mains, 0)}
+        ${renderTocGroup('II. Elaboraciones Base (Sub-recetas)', bases, mains.length)}
+        ${summaryFinanceTable}
       </div>`;
 
-    // 3. Standardized APPCC Technical Sheets
-    const sheetsHtml = recipes.map(r => {
+    // 3. Editorial 1-Page-Per-Dish Technical Sheets
+    const sheetsHtml = recipes.map((r, idx) => {
       const cfg = r.config || {};
+      const ings = r.ingredients || [];
       const isSub = !!cfg.isSubRecipe;
+      const num = String(idx + 1).padStart(2, '0');
       const allergens = this._collectRecipeAllergens(r);
-      const allergenNames = allergens.map(a => ALLERGENS[a] ? `${ALLERGENS[a].emoji} ${ALLERGENS[a].name}` : a);
+      const allergenPills = allergens.length
+        ? allergens.map(a => {
+            const item = ALLERGENS[a] || { emoji: '⚠️', name: a };
+            return `<span style="display:inline-block;background:#fef3c7;color:#78350f;border:1px solid #fcd34d;padding:2px 6px;border-radius:4px;font-size:0.72rem;font-weight:700;margin:0 4px 4px 0;">${item.emoji} ${escHtml(item.name)}</span>`;
+          }).join('')
+        : 'Libre de los 14 alérgenos de declaración obligatoria.';
+      const p = includeFinance ? this._getEffectivePricing(r, 1) : null;
+      const cur = cfg.currency || 'EUR';
+      const curSym = this._getCurrencySymbol(cur);
+
+      const financeStrip = includeFinance ? `
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;page-break-inside:avoid;">
+          ${[
+            ['Coste / Ración', EUR.format(p.unit), tk.ink],
+            [p.isManual ? 'PVP Manual' : 'PVP Objetivo', EUR.format(p.pvpT), tk.accent],
+            ['Food Cost Real', `${F1(p.fcReal)}%`, p.fcReal <= (Number(cfg.fcGoal) || 28) ? '#15803d' : '#b45309'],
+            ['Margen / Rac.', `${EUR.format(p.marg)} (${F1(p.mPct)}%)`, '#15803d']
+          ].map(([l, v, c]) => `<div style="background:${tk.surface};border:1px solid ${tk.border};border-top:3px solid ${c};border-radius:6px;padding:7px 6px;text-align:center;"><div style="font-size:0.65rem;font-weight:700;color:${tk.muted};text-transform:uppercase;">${l}</div><div style="font-size:0.95rem;font-weight:800;color:${c};margin-top:2px;">${v}</div></div>`).join('')}
+        </div>` : '';
+
+      const heroBlock = cfg.image ? `
+        <div style="display:flex;gap:14px;align-items:stretch;margin-bottom:14px;page-break-inside:avoid;">
+          <div style="width:44%;flex-shrink:0;">
+            <img src="${cfg.image}" alt="${escHtml(cfg.dishName || 'Plato')}" style="width:100%;height:175px;object-fit:cover;border-radius:8px;border:1px solid ${tk.border};display:block;">
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;background:${tk.surface};border:1px solid ${tk.border};border-radius:8px;padding:12px;">
+            <div>
+              <div style="font-size:0.68rem;font-weight:800;color:${tk.accent};text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">Ficha de Servicio</div>
+              <div style="font-size:0.82rem;color:${tk.ink};line-height:1.6;">
+                <div><strong>Tipo:</strong> ${isSub ? 'Elaboración Base (Sub-receta)' : 'Plato de Carta'}</div>
+                <div><strong>Rendimiento:</strong> ${isSub ? `${cfg.yieldQty || 1000} ${escHtml(cfg.yieldUnit || 'g')}` : `${cfg.portions || 1} raciones`}</div>
+                <div><strong>Ingredientes:</strong> ${ings.length} insumos estandarizados</div>
+                <div><strong>Alérgenos activos:</strong> ${allergens.length}</div>
+              </div>
+            </div>
+            <div style="font-size:0.72rem;color:${tk.muted};border-top:1px dashed ${tk.border};padding-top:6px;margin-top:8px;">
+              Actualización: ${escHtml(compilationDate)}
+            </div>
+          </div>
+        </div>` : '';
+
+      const ingHeaders = includeFinance
+        ? `<th style="padding:7px 7px;border:1px solid ${tk.border};text-align:left;">Insumo</th><th style="padding:7px 7px;border:1px solid ${tk.border};text-align:right;">Neto</th><th style="padding:7px 7px;border:1px solid ${tk.border};text-align:right;">Merma</th><th style="padding:7px 7px;border:1px solid ${tk.border};text-align:right;">Bruto</th><th style="padding:7px 7px;border:1px solid ${tk.border};text-align:right;">Precio Ref.</th><th style="padding:7px 7px;border:1px solid ${tk.border};text-align:right;">Coste</th>`
+        : `<th style="padding:7px 8px;border:1px solid ${tk.border};text-align:left;">Insumo / Ingrediente</th><th style="padding:7px 8px;border:1px solid ${tk.border};text-align:right;">Neto</th><th style="padding:7px 8px;border:1px solid ${tk.border};text-align:right;">Merma %</th><th style="padding:7px 8px;border:1px solid ${tk.border};text-align:right;">Bruto</th><th style="padding:7px 8px;border:1px solid ${tk.border};text-align:left;">Alérgenos</th>`;
+
+      const ingRows = ings.length ? ings.map((ing, iIdx) => {
+        const unitLbl = ing.unit === 'ud' ? 'ud' : (ing.unit || 'g');
+        const waste = Number(ing.waste) || 0;
+        const netV = Number(ing.net) || 0;
+        const grossV = waste >= 100 ? netV : (netV / (1 - waste / 100));
+        const subTag = (ing.isSubRecipe || ing.subRecipeId) ? ' [Base]' : '';
+        const bg = iIdx % 2 === 1 ? tk.surface : '#ffffff';
+        if (includeFinance) {
+          const priceV = Number(ing.originalPrice ?? ing.price) || 0;
+          const costV = Number(ing.cost) || 0;
+          return `<tr style="background:${bg};"><td style="padding:6px 7px;border:1px solid #e5e7eb;font-weight:600;color:${tk.ink};">${escHtml(ing.name || '')}${subTag}</td><td style="padding:6px 7px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;">${F1(netV)} ${escHtml(unitLbl)}</td><td style="padding:6px 7px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;">${waste}%</td><td style="padding:6px 7px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;color:${tk.muted};">${F1(grossV)} ${escHtml(unitLbl)}</td><td style="padding:6px 7px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;">${F2(priceV)} ${curSym}</td><td style="padding:6px 7px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;font-weight:700;">${EUR.format(costV)}</td></tr>`;
+        }
+        const ingAlg = this._formatAllergenListEs(ing.allergens).join(', ');
+        return `<tr style="background:${bg};"><td style="padding:6px 8px;border:1px solid #e5e7eb;font-weight:600;color:${tk.ink};">${escHtml(ing.name || '')}${subTag}</td><td style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;font-weight:700;">${F1(netV)} ${escHtml(unitLbl)}</td><td style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;">${waste}%</td><td style="padding:6px 8px;border:1px solid #e5e7eb;text-align:right;font-family:monospace;color:${tk.muted};">${F1(grossV)} ${escHtml(unitLbl)}</td><td style="padding:6px 8px;border:1px solid #e5e7eb;color:#78350f;font-size:0.76rem;">${ingAlg ? escHtml(ingAlg) : '—'}</td></tr>`;
+      }).join('') : `<tr><td colspan="${includeFinance ? 6 : 5}" style="padding:10px;border:1px solid #e5e7eb;text-align:center;color:${tk.muted};">Sin ingredientes registrados.</td></tr>`;
 
       return `
-        <section id="doc-${escHtml(r.id)}" class="appcc-tech-sheet" style="page-break-inside: avoid; page-break-before: always; padding: 22px; box-sizing: border-box; border: 1px solid #d6d3cd; border-radius: 8px; margin-bottom: 30px; background: #ffffff;">
+        <section id="doc-${escHtml(r.id)}" class="appcc-tech-sheet" data-book-title="${escHtml((cfg.dishName || '').toLowerCase())}" style="page-break-inside:avoid;page-break-before:always;padding:22px;box-sizing:border-box;border:1px solid ${tk.border};border-radius:8px;margin-bottom:28px;background:#ffffff;font-variant-numeric:tabular-nums;">
           <a id="book-recipe-${escHtml(r.id)}"></a>
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #8a5315; padding-bottom: 10px; margin-bottom: 14px; gap: 12px;">
-            <div>
-              <div style="font-size: 0.7rem; font-weight: 700; color: #8a5315; text-transform: uppercase; letter-spacing: 1px;">Documento Técnico Normalizado · ${escHtml(brandName)}</div>
-              <h3 style="font-size: 1.4rem; font-weight: 800; color: #181a1f; margin: 4px 0 0 0;">${escHtml(cfg.dishName || 'Sin nombre')} (Ficha Técnica APPCC)</h3>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid ${tk.accent};padding-bottom:10px;margin-bottom:14px;gap:12px;">
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <div style="background:${tk.accent};color:#ffffff;font-family:monospace;font-weight:800;font-size:0.85rem;padding:4px 8px;border-radius:5px;margin-top:2px;">${num}</div>
+              <div>
+                <div style="font-size:0.68rem;font-weight:800;color:${tk.accent};text-transform:uppercase;letter-spacing:1px;">${escHtml(tk.brandName)} · Ficha ${num} de ${recipes.length}</div>
+                <h3 style="font-size:1.35rem;font-weight:800;color:${tk.ink};margin:2px 0 0 0;">${escHtml(cfg.dishName || 'Sin nombre')} (Ficha Técnica APPCC)</h3>
+              </div>
             </div>
-            <div style="text-align: right; flex-shrink: 0;">
-              <span style="display: inline-block; background: #f4f1ea; color: #181a1f; border: 1px solid #d6d3cd; font-weight: 700; padding: 5px 10px; border-radius: 6px; font-size: 0.84rem;">
-                ${isSub ? `Elaboración Base · Rdto: ${cfg.yieldQty || 1000} ${escHtml(cfg.yieldUnit || 'g')}` : `Raciones Base: ${cfg.portions || 1} pax`}
+            <div style="text-align:right;flex-shrink:0;">
+              <span style="display:inline-block;background:${tk.headerBg};color:${tk.ink};border:1px solid ${tk.border};font-weight:700;padding:5px 10px;border-radius:6px;font-size:0.8rem;">
+                ${isSub ? `Base · Rdto: ${cfg.yieldQty || 1000} ${escHtml(cfg.yieldUnit || 'g')}` : `${cfg.portions || 1} raciones`}
               </span>
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-            <div class="critical-control-point" style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 6px; padding: 10px 12px;">
-              <div style="font-size: 0.72rem; font-weight: 800; color: #991b1b; text-transform: uppercase; margin-bottom: 4px;">Puntos de Control Crítico (PCC)</div>
-              <div style="font-size: 0.8rem; color: #7f1d1d; line-height: 1.4;">
-                <strong>Temperatura Crítica:</strong> Conservar &lt; 4°C (0-4°C refrigeración). Regeneración y servicio &gt; 65°C en centro de producto. Congelación &lt; -18°C.
-              </div>
-            </div>
-            <div class="allergen-box" style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 6px; padding: 10px 12px;">
-              <div style="font-size: 0.72rem; font-weight: 800; color: #92400e; text-transform: uppercase; margin-bottom: 4px;">Declaración de Alérgenos (Reg. UE 1169/2011)</div>
-              <div style="font-size: 0.8rem; color: #78350f; line-height: 1.4;">
-                Alérgenos: ${allergenNames.length ? escHtml(allergenNames.join(', ')) : 'Libre de alérgenos de declaración obligatoria'}
-              </div>
-            </div>
-          </div>
+          ${heroBlock}
+          ${financeStrip}
 
-          ${cfg.image ? `
-            <div style="margin-bottom: 14px; text-align: center;">
-              <img src="${cfg.image}" alt="${escHtml(cfg.dishName || 'Plato')}" style="max-height: 200px; max-width: 100%; border-radius: 6px; object-fit: cover; border: 1px solid #d6d3cd;">
-            </div>` : ''}
-
-          <div style="margin-bottom: 14px;">
-            <div style="font-size: 0.76rem; font-weight: 800; color: #181a1f; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">Mise en Place e Insumos Estandarizados</div>
-            <table style="width: 100%; border-collapse: collapse; font-size: 0.82rem; font-variant-numeric: tabular-nums;">
-              <thead>
-                <tr style="background: #f4f1ea; border-bottom: 2px solid #cbd5e1; text-align: left;">
-                  <th style="padding: 7px 8px; border: 1px solid #d6d3cd;">Insumo / Ingrediente</th>
-                  <th style="padding: 7px 8px; border: 1px solid #d6d3cd; text-align: right;">Neto</th>
-                  <th style="padding: 7px 8px; border: 1px solid #d6d3cd; text-align: right;">Merma %</th>
-                  <th style="padding: 7px 8px; border: 1px solid #d6d3cd; text-align: right;">Bruto</th>
-                  <th style="padding: 7px 8px; border: 1px solid #d6d3cd;">Categoría</th>
-                  <th style="padding: 7px 8px; border: 1px solid #d6d3cd;">Alérgenos</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${(r.ingredients || []).map((ing, idx) => {
-                  const ingAllergens = (ing.allergens || []).map(a => ALLERGENS[a] ? `${ALLERGENS[a].emoji} ${ALLERGENS[a].name}` : a).join(', ');
-                  const subTag = (ing.isSubRecipe || ing.subRecipeId) ? ' [Base]' : '';
-                  const bg = idx % 2 === 1 ? '#faf9f5' : '#ffffff';
-                  return `
-                    <tr style="background:${bg};">
-                      <td style="padding: 6px 8px; border: 1px solid #e5e7eb; font-weight: 600; color: #181a1f;">${escHtml(ing.name)}${subTag}</td>
-                      <td style="padding: 6px 8px; border: 1px solid #e5e7eb; text-align: right; font-family: monospace;">${F1(ing.net)} ${escHtml(ing.unit || 'g')}</td>
-                      <td style="padding: 6px 8px; border: 1px solid #e5e7eb; text-align: right; font-family: monospace;">${ing.waste || 0}%</td>
-                      <td style="padding: 6px 8px; border: 1px solid #e5e7eb; text-align: right; font-family: monospace; color: #5c5f66;">${F1(ing.gross || ing.net)} ${escHtml(ing.unit || 'g')}</td>
-                      <td style="padding: 6px 8px; border: 1px solid #e5e7eb; color: #5c5f66;">${escHtml(ing.category || 'other')}</td>
-                      <td style="padding: 6px 8px; border: 1px solid #e5e7eb; color: #78350f;">${ingAllergens ? escHtml(ingAllergens) : '—'}</td>
-                    </tr>`;
-                }).join('')}
-              </tbody>
+          <div style="margin-bottom:14px;">
+            <div style="font-size:0.75rem;font-weight:800;color:${tk.ink};text-transform:uppercase;margin-bottom:6px;letter-spacing:0.6px;">Mise en Place e Insumos Estandarizados</div>
+            <table style="width:100%;border-collapse:collapse;font-size:0.8rem;">
+              <thead><tr style="background:${tk.headerBg};color:${tk.ink};">${ingHeaders}</tr></thead>
+              <tbody>${ingRows}</tbody>
+              ${includeFinance ? `<tfoot><tr style="background:${tk.headerBg};"><td colspan="5" style="padding:6px 7px;border:1px solid ${tk.border};text-align:right;font-weight:800;">COSTE TOTAL LOTE:</td><td style="padding:6px 7px;border:1px solid ${tk.border};text-align:right;font-weight:900;color:${tk.accent};font-family:monospace;">${EUR.format(p.lote)}</td></tr></tfoot>` : ''}
             </table>
           </div>
 
-          <div style="margin-bottom: 18px;">
-            <div style="font-size: 0.76rem; font-weight: 800; color: #181a1f; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;">Protocolo de Preparación y Servicio</div>
-            <div class="prep-method" style="background: #fbfaf7; border: 1px solid #d6d3cd; border-radius: 6px; padding: 10px 14px; font-size: 0.85rem; line-height: 1.5; color: #2b2d33; white-space: pre-wrap;">${cfg.notes && cfg.notes.trim() ? escHtml(cfg.notes) : 'Sin instrucciones de preparación registradas.'}</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;page-break-inside:avoid;">
+            <div class="critical-control-point" style="background:#fef2f2;border:1px solid #fecaca;border-radius:6px;padding:9px 11px;">
+              <div style="font-size:0.7rem;font-weight:800;color:#991b1b;text-transform:uppercase;margin-bottom:4px;">Puntos de Control Crítico (PCC)</div>
+              <div style="font-size:0.78rem;color:#7f1d1d;line-height:1.4;">
+                <strong>Temperatura Crítica:</strong> Conservar &lt; 4°C (0-4°C refrigeración). Regeneración y servicio &gt; 65°C en centro de producto. Congelación &lt; -18°C.
+              </div>
+            </div>
+            <div class="allergen-box" style="background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:9px 11px;">
+              <div style="font-size:0.7rem;font-weight:800;color:#92400e;text-transform:uppercase;margin-bottom:4px;">Declaración de Alérgenos (Reg. UE 1169/2011)</div>
+              <div style="font-size:0.78rem;color:#78350f;line-height:1.4;">Alérgenos: ${allergenPills}</div>
+            </div>
           </div>
 
-          <div class="sign-off" style="display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 22px; padding-top: 14px; border-top: 1px solid #cbd5e1; font-size: 0.82rem; color: #475569;">
+          <div style="margin-bottom:16px;page-break-inside:avoid;">
+            <div style="font-size:0.75rem;font-weight:800;color:${tk.ink};text-transform:uppercase;margin-bottom:6px;letter-spacing:0.6px;">Protocolo de Elaboración y Emplatado</div>
+            <div class="prep-method" style="background:${tk.surface};border:1px solid ${tk.border};border-radius:6px;padding:10px 14px;font-size:0.84rem;line-height:1.55;color:#2b2d33;white-space:pre-wrap;">${cfg.notes && cfg.notes.trim() ? escHtml(cfg.notes) : 'Sin instrucciones de preparación registradas.'}</div>
+          </div>
+
+          <div class="sign-off" style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:16px;padding-top:12px;border-top:1px solid ${tk.border};font-size:0.8rem;color:${tk.muted};page-break-inside:avoid;">
             <div>Firma Jefe de Cocina: __________________</div>
-            <div style="text-align: right;">Firma Director F&amp;B: __________________</div>
+            <div style="text-align:right;">Firma Director F&amp;B: __________________</div>
           </div>
         </section>`;
     }).join('');
 
     if (isPdfFragment) {
-      return `<div class="gc-book-root" style="max-width:715px;width:100%;margin:0 auto;box-sizing:border-box;font-family:'Plus Jakarta Sans','Inter',Arial,sans-serif;color:#181a1f;background:#ffffff;padding:8px;">${coverHtml}${tocHtml}${sheetsHtml}</div>`;
+      return `<div class="gc-book-root" style="max-width:715px;width:100%;margin:0 auto;box-sizing:border-box;font-family:${tk.fontSans};color:${tk.ink};background:#ffffff;padding:8px;">${coverHtml}${tocHtml}${sheetsHtml}</div>`;
     }
+
+    if (isDocFragment) {
+      return `${coverHtml}${tocHtml}${sheetsHtml}`;
+    }
+
+    // Interactive Digital Book HTML (topbar with search + quick sidebar index, hidden on print)
+    const navLinks = recipes.map((r, i) => `<a href="#doc-${escHtml(r.id)}" class="gc-nav-link" data-title="${escHtml((r.config?.dishName || '').toLowerCase())}"><span>${String(i + 1).padStart(2, '0')}</span> ${escHtml(r.config?.dishName || 'Sin nombre')}</a>`).join('');
 
     const fullHtml = `<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Libro Digital de Recetas — ${escHtml(brandName)}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Libro Digital de Recetas — ${escHtml(tk.brandName)}</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 20px; color: #181a1f; background: #ffffff; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; color: #181a1f; background: #f5f2eb; }
+    .gc-book-topbar { position: sticky; top: 0; z-index: 50; background: #181a1f; color: #f4f2ec; padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid #8a5315; }
+    .gc-book-topbar input { background: #262930; color: #f4f2ec; border: 1px solid #3f434d; border-radius: 6px; padding: 7px 12px; font-size: 0.85rem; min-width: 210px; }
+    .gc-book-topbar button { background: #d4b059; color: #111215; border: none; border-radius: 6px; padding: 7px 14px; font-weight: 700; cursor: pointer; font-size: 0.82rem; }
+    .gc-book-shell { display: flex; max-width: 1120px; margin: 0 auto; gap: 20px; padding: 20px 16px 48px; }
+    .gc-book-sidebar { width: 240px; flex-shrink: 0; position: sticky; top: 68px; align-self: flex-start; max-height: calc(100vh - 88px); overflow-y: auto; background: #ffffff; border: 1px solid #d6d3cd; border-radius: 8px; padding: 12px; }
+    .gc-nav-link { display: block; padding: 6px 8px; border-radius: 5px; color: #181a1f; text-decoration: none; font-size: 0.8rem; font-weight: 600; margin-bottom: 2px; }
+    .gc-nav-link:hover { background: #f4f1ea; color: #8a5315; }
+    .gc-nav-link span { color: #8a5315; font-family: monospace; margin-right: 4px; }
+    .gc-book-pages { flex: 1; min-width: 0; max-width: 780px; margin: 0 auto; }
+    @media (max-width: 860px) { .gc-book-sidebar { display: none; } }
     @media print {
       body { padding: 0 !important; background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .gc-book-topbar, .gc-book-sidebar { display: none !important; }
+      .gc-book-shell { display: block !important; padding: 0 !important; max-width: 100% !important; }
+      .gc-book-pages { max-width: 100% !important; }
       .recipe-book-cover { page-break-after: always !important; }
       .recipe-book-toc { page-break-after: always !important; }
       .appcc-tech-sheet { page-break-inside: avoid !important; page-break-before: always !important; margin-bottom: 0 !important; border: none !important; }
@@ -11637,16 +11795,31 @@ class GC {
   </style>
 </head>
 <body>
-  ${coverHtml}
-  ${tocHtml}
-  ${sheetsHtml}
+  <header class="gc-book-topbar">
+    <div><strong>${escHtml(tk.brandName)}</strong> · <span style="color:#d4b059;font-size:0.82rem;">${escHtml(editionLabel)}</span></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input type="search" id="gc-book-filter" placeholder="Buscar ficha en el libro..." oninput="var q=this.value.toLowerCase();document.querySelectorAll('.appcc-tech-sheet').forEach(function(s){s.style.display=!q||s.dataset.bookTitle.indexOf(q)!==-1?'':'none';});document.querySelectorAll('.gc-nav-link').forEach(function(a){a.style.display=!q||a.dataset.title.indexOf(q)!==-1?'':'none';});">
+      <button type="button" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </header>
+  <div class="gc-book-shell">
+    <aside class="gc-book-sidebar">
+      <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:#8a5315;letter-spacing:0.8px;margin-bottom:8px;">Índice Rápido (${recipes.length})</div>
+      ${navLinks}
+    </aside>
+    <main class="gc-book-pages">
+      ${coverHtml}
+      ${tocHtml}
+      ${sheetsHtml}
+    </main>
+  </div>
 </body>
 </html>`;
 
     if (format === 'print') {
       const renderTarget = document.getElementById('recipe-book-render-target');
       if (renderTarget) {
-        renderTarget.innerHTML = `<div class="gc-book-root" style="max-width:715px;width:100%;margin:0 auto;background:#fff;color:#181a1f;">${coverHtml}${tocHtml}${sheetsHtml}</div>`;
+        renderTarget.innerHTML = `<div class="gc-book-root" style="max-width:715px;width:100%;margin:0 auto;background:#fff;color:${tk.ink};">${coverHtml}${tocHtml}${sheetsHtml}</div>`;
         renderTarget.style.display = 'block';
         window.print();
         const cleanup = () => {
@@ -11666,17 +11839,48 @@ class GC {
 
   _downloadRecipeBookHtml(recipeIds) {
     const fullHtml = this._compileRecipeBook(recipeIds, 'html');
-    const filename = `Libro_Digital_Recetas_${new Date().toISOString().slice(0, 10)}.html`;
+    const suffix = (this.bookEdition === 'full') ? 'Direccion' : 'Cocina';
+    const filename = `Libro_Digital_${suffix}_${new Date().toISOString().slice(0, 10)}.html`;
     this._downloadBlob(fullHtml, filename, 'text/html;charset=utf-8');
-    toast('Libro digital HTML descargado ✓');
+    toast('Libro Digital Interactivo (.html) descargado ✓');
+  }
+
+  _downloadRecipeBookDoc(recipeIds) {
+    const tk = this._getDocStyleTokens();
+    const bodyHtml = this._compileRecipeBook(recipeIds, 'doc-body');
+    const suffix = (this.bookEdition === 'full') ? 'Direccion' : 'Cocina';
+    const doc = this._buildWordMHTML(bodyHtml, '', tk.fontDoc, tk.accent, `Libro Digital ${tk.brandName}`);
+    const filename = `Libro_Recetas_${suffix}_${new Date().toISOString().slice(0, 10)}.doc`;
+    this._downloadBlob(doc, filename, 'application/msword;charset=utf-8');
+    toast('Libro editable Word / Docs (.doc) descargado ✓');
+    return doc;
+  }
+
+  async _exportRecipeBookExcel(recipeIds) {
+    const ids = Array.isArray(recipeIds) && recipeIds.length ? recipeIds : Object.keys(this.db.recipes || {});
+    const recipes = ids.map(id => this.db.recipes[id]).filter(Boolean);
+    if (!recipes.length) { toast('Selecciona al menos una ficha', 'e'); return; }
+    const loaded = await this._ensureXLSX();
+    const xlsxLib = (typeof XLSX !== 'undefined') ? XLSX : ((typeof window !== 'undefined' && window.XLSX) ? window.XLSX : null);
+    if (!loaded && !xlsxLib) {
+      this._exportExcelOfflineCSV(recipes);
+      return;
+    }
+    const wb = xlsxLib.utils.book_new();
+    const usedNames = new Set();
+    recipes.forEach(r => this._buildSheet(wb, r, usedNames));
+    if (recipes.length > 1) this._buildComparSheet(wb, recipes, usedNames);
+    xlsxLib.writeFile(wb, `Libro_Escandallos_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    toast(`Excel de ${recipes.length} fichas exportado ✓`);
   }
 
   async _exportRecipeBookPDF(recipeIds) {
-    toast('⏳ Preparando compilación PDF del libro...');
+    toast('⏳ Preparando Libro Digital PDF...');
+    const suffix = (this.bookEdition === 'full') ? 'Direccion' : 'Cocina';
     return this._renderHtmlToPdf(
       this._compileRecipeBook(recipeIds, 'pdf-fragment'),
-      `Libro_Maestro_Recetas_${new Date().toISOString().slice(0, 10)}.pdf`,
-      'PDF del Libro Digital generado ✓',
+      `Libro_Maestro_${suffix}_${new Date().toISOString().slice(0, 10)}.pdf`,
+      'Libro Digital PDF generado ✓',
       { scale: 1.8, onFallback: () => this._compileRecipeBook(recipeIds, 'print') }
     );
   }

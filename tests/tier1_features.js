@@ -1697,7 +1697,7 @@ function runTier1Tests(registerTest) {
     assert(html.includes('id="legal-modal"') && html.includes('id="btn-arsopol-wipe"'), 'Must include RGPD/ARSOPOL legal tools');
     assert(fs.existsSync(path.join(rootDir, 'icon.svg')), 'icon.svg must exist');
     assert.strictEqual(manifest.display, 'standalone', 'manifest.json must configure standalone PWA mode');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.1-cache'"), 'sw.js must bump cache version to v22.1');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.2-cache'"), 'sw.js must bump cache version to v22.2');
   });
 
   registerTest('T1.R10.6: Mobile & Tablet scroll architecture unblocks end-of-strip buttons and modals', () => {
@@ -1808,7 +1808,7 @@ function runTier1Tests(registerTest) {
 
     const sw = getServiceWorkerJs();
     assert(sw.includes("const CACHE_NAME = 'gastrocost-v16.8-cache'"), 'sw.js baseline comment must remain intact');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.1-cache'"), 'sw.js cache version must be v22.1');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.2-cache'"), 'sw.js cache version must be v22.2');
   });
 
   registerTest('T1.R11.1: Albaranes Parser handles natural Spanish delivery notes, CSV & sanitary lots', () => {
@@ -2009,7 +2009,7 @@ function runTier1Tests(registerTest) {
     const indexStat = fs.statSync(path.join(rootDir, 'index.html'));
     assert(indexStat.size < 1100 * 1024, `index.html size (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.1-cache'"), 'sw.js must run v22.1 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.2-cache'"), 'sw.js must run v22.2 cache');
   });
 
   registerTest('T1.R11.6: Full-Viewport Responsive & Anti-Overflow Engine adapts from 360px mobile to desktop', () => {
@@ -2157,7 +2157,7 @@ function runTier1Tests(registerTest) {
     assert.strictEqual(cl.archivedLocal, true, 'Closure must mark archivedLocal = true after folder write');
 
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.1-cache'"), 'sw.js must run v22.1 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.2-cache'"), 'sw.js must run v22.2 cache');
   });
 
   registerTest('T1.R13.1: Quick Weekly Price Paste records purchase-to-purchase history & cascades recipes', () => {
@@ -2278,7 +2278,7 @@ function runTier1Tests(registerTest) {
     assert(indexStat.size < 1100 * 1024, `index.html (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
     assert(sw.includes('networkResponse.clone()') && sw.includes("event.request.mode === 'navigate'"), 'sw.js must use Network-First for HTML navigation with response cloning');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.1-cache'"), 'sw.js must run v22.1 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.2-cache'"), 'sw.js must run v22.2 cache');
   });
 
   registerTest('T1.R14.1: Chef Copiloto context snapshot injects live brand, catalog, recipes, albaranes & APPCC within char cap', () => {
@@ -2620,6 +2620,58 @@ function runTier1Tests(registerTest) {
     assert.strictEqual(sharedRes, true, '_shareFile fallback must return true');
     assert.strictEqual(textShareCalls, 0, '_shareFile must NOT invoke text-only navigator.share when file sharing is unsupported');
     assert.strictEqual(downloadedFile, 'Test_Ficha.doc', '_shareFile fallback must download directly');
+  });
+
+  registerTest('T1.R15.5: Editorial Digital Recipe Book trigger in Catalogo, Kitchen vs Director editions, Interactive HTML & Word/Excel book exports', async () => {
+    const html = getIndexHtml();
+    assert(html.includes('id="btn-cat-open-book"'), 'Catalogo recipes panel must expose direct Libro Digital button');
+    assert(html.includes('id="btn-book-ed-kitchen"') && html.includes('id="btn-book-ed-full"') && html.includes('id="book-more-formats"'), 'Recipe Book modal must provide edition toggle and progressive-disclosure drawer');
+
+    const { GC, window } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+    app.db.brand = { restaurantName: 'Restaurante Editorial', chefName: 'Chef Lucas' };
+
+    app.db.recipes = {
+      'sub-fondo': {
+        id: 'sub-fondo',
+        config: { dishName: 'Fondo Oscuro', portions: 1, isSubRecipe: true, yieldQty: 2, yieldUnit: 'L', notes: 'Reducir 4h' },
+        ingredients: [{ id: 'f1', name: 'Huesos', net: 1000, waste: 0, gross: 1000, originalPrice: 4, cost: 4, unit: 'g', allergens: ['celery'] }]
+      },
+      'dish-main': {
+        id: 'dish-main',
+        config: { dishName: 'Carrillera Glaseada', portions: 2, fcGoal: 28, taxRate: 10, customPVP: 27.5, image: 'data:image/png;base64,iVBORw0KGgo=', notes: 'Cocción lenta 12h' },
+        ingredients: [
+          { id: 'm1', name: 'Carrillera Ibérica', net: 500, waste: 10, gross: 555.6, originalPrice: 14, cost: 7.78, unit: 'g', allergens: [] },
+          { id: 'm2', name: 'Fondo Oscuro', isSubRecipe: true, subRecipeId: 'sub-fondo', net: 200, waste: 0, gross: 200, originalPrice: 2, cost: 0.4, unit: 'g', allergens: [] }
+        ]
+      }
+    };
+
+    // Kitchen edition: separates Mains & Bases, hides financial prices, includes interactive search & sidebar
+    app.setRecipeBookEdition('kitchen');
+    const kitHtml = app._compileRecipeBook(['sub-fondo', 'dish-main'], 'html');
+    assert(kitHtml.includes('I. Platos de Carta') && kitHtml.includes('II. Elaboraciones Base (Sub-recetas)'), 'TOC must separate mains and base sub-recipes');
+    assert(kitHtml.includes('id="gc-book-filter"') && kitHtml.includes('gc-book-sidebar'), 'Interactive HTML book must include search filter and quick sidebar index');
+    assert(kitHtml.includes('Apio') && !kitHtml.includes('Cuadro Resumen Económico de Carta'), 'Kitchen edition must inherit sub-recipe allergen celery and omit financial summary');
+
+    // Director / Full edition: includes executive financial summary + per-dish customPVP KPIs
+    app.setRecipeBookEdition('full');
+    const fullFrag = app._compileRecipeBook(['sub-fondo', 'dish-main'], 'pdf-fragment');
+    assert(fullFrag.includes('Cuadro Resumen Económico de Carta') && fullFrag.includes('PVP Manual') && fullFrag.includes('COSTE TOTAL LOTE'), 'Director edition must render financial summary table and per-dish KPIs');
+
+    // Word/Docs book export
+    const downloads = [];
+    app._downloadBlob = (content, filename) => downloads.push({ content, filename });
+    const docTxt = app._downloadRecipeBookDoc(['dish-main']);
+    assert(docTxt.includes('urn:schemas-microsoft-com:office:word') && !docTxt.includes('multipart/related') && downloads[0].filename.endsWith('.doc'), 'Book Word/Docs export must emit clean universal .doc');
+
+    // Selected-recipes Excel export (offline fallback verified cleanly)
+    delete window.XLSX;
+    delete global.XLSX;
+    app._ensureXLSX = async () => false;
+    await app._exportRecipeBookExcel(['dish-main']);
+    assert(downloads.some(d => d.filename.endsWith('.csv')), 'Book Excel export must fall back cleanly when SheetJS is offline');
   });
 }
 
