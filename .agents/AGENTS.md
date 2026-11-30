@@ -38,3 +38,10 @@ Antes de diseñar, planificar o codificar cualquier nueva funcionalidad, módulo
   4. ¿Cuál es nuestra Propuesta de Valor Única (UVP) y qué valor añadido diferencial aportamos?
 - **Prohibición Estricta:** Está terminantemente prohibido programar o añadir complejidad técnica a ciegas sin este análisis comparativo previo para no malgastar tiempo en herramientas redundantes.
 
+## 6. Presupuesto de Bundle, Suite E2E y Despliegue Limpio en Producción
+Antes de confirmar un commit o desplegar a producción en Netlify (`https://gastrocost-pro.netlify.app`):
+- **Suite E2E Obligatoria:** Ejecuta `node tests/run_tests.js` y confirma el **100% de tests aprobados** (`0` fallos) junto con `test_syntax.js`.
+- **Límite de Tamaño (`< 1.1 MB`):** `index.html` debe mantenerse estrictamente por debajo de `1,126,400` bytes (`1100 * 1024`). Si nuevas funcionalidades acercan el archivo al límite, optimiza assets embebidos o elimina código duplicado antes de publicar.
+- **Caché PWA Sincronizada:** Incrementa `CACHE_NAME` en `sw.js` en cada release y actualiza las aserciones correspondientes en `tests/tier1_features.js`.
+- **Despliegue Limpio en Netlify:** Prepara un directorio temporal de publicación únicamente con `index.html`, `sw.js`, `manifest.json` e `icon.svg` (nunca incluir `hotel-turnos-pro/`, `brigade-sync/`, tests ni archivos scratch) y verifica HTTP `200` tanto en `/` como en `/sw.js` confirmando el nuevo `CACHE_NAME`.
+
