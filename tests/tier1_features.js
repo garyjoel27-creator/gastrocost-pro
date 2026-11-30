@@ -1697,7 +1697,7 @@ function runTier1Tests(registerTest) {
     assert(html.includes('id="legal-modal"') && html.includes('id="btn-arsopol-wipe"'), 'Must include RGPD/ARSOPOL legal tools');
     assert(fs.existsSync(path.join(rootDir, 'icon.svg')), 'icon.svg must exist');
     assert.strictEqual(manifest.display, 'standalone', 'manifest.json must configure standalone PWA mode');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.2-cache'"), 'sw.js must bump cache version to v22.2');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.3-cache'"), 'sw.js must bump cache version to v22.3');
   });
 
   registerTest('T1.R10.6: Mobile & Tablet scroll architecture unblocks end-of-strip buttons and modals', () => {
@@ -1808,7 +1808,7 @@ function runTier1Tests(registerTest) {
 
     const sw = getServiceWorkerJs();
     assert(sw.includes("const CACHE_NAME = 'gastrocost-v16.8-cache'"), 'sw.js baseline comment must remain intact');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.2-cache'"), 'sw.js cache version must be v22.2');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.3-cache'"), 'sw.js cache version must be v22.3');
   });
 
   registerTest('T1.R11.1: Albaranes Parser handles natural Spanish delivery notes, CSV & sanitary lots', () => {
@@ -2009,7 +2009,7 @@ function runTier1Tests(registerTest) {
     const indexStat = fs.statSync(path.join(rootDir, 'index.html'));
     assert(indexStat.size < 1100 * 1024, `index.html size (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.2-cache'"), 'sw.js must run v22.2 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.3-cache'"), 'sw.js must run v22.3 cache');
   });
 
   registerTest('T1.R11.6: Full-Viewport Responsive & Anti-Overflow Engine adapts from 360px mobile to desktop', () => {
@@ -2157,7 +2157,7 @@ function runTier1Tests(registerTest) {
     assert.strictEqual(cl.archivedLocal, true, 'Closure must mark archivedLocal = true after folder write');
 
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.2-cache'"), 'sw.js must run v22.2 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.3-cache'"), 'sw.js must run v22.3 cache');
   });
 
   registerTest('T1.R13.1: Quick Weekly Price Paste records purchase-to-purchase history & cascades recipes', () => {
@@ -2278,7 +2278,7 @@ function runTier1Tests(registerTest) {
     assert(indexStat.size < 1100 * 1024, `index.html (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
     assert(sw.includes('networkResponse.clone()') && sw.includes("event.request.mode === 'navigate'"), 'sw.js must use Network-First for HTML navigation with response cloning');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.2-cache'"), 'sw.js must run v22.2 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.3-cache'"), 'sw.js must run v22.3 cache');
   });
 
   registerTest('T1.R14.1: Chef Copiloto context snapshot injects live brand, catalog, recipes, albaranes & APPCC within char cap', () => {
@@ -2672,6 +2672,106 @@ function runTier1Tests(registerTest) {
     app._ensureXLSX = async () => false;
     await app._exportRecipeBookExcel(['dish-main']);
     assert(downloads.some(d => d.filename.endsWith('.csv')), 'Book Excel export must fall back cleanly when SheetJS is offline');
+  });
+
+  /* ══════════════════════════════════════════════════════════════
+     REQUIREMENT R16: V22.3 Universal Importer, APPCC Fast Audit & Contrast
+     ══════════════════════════════════════════════════════════════ */
+
+  registerTest('T1.R16.1: Universal Importer accurately reads GastroCost Excel unit prices without junk rows, parses AI/Text & Word, and merges into active dish', () => {
+    const { GC, window, document } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    // 1. Round-trip GastroCost exported Excel AOA ("PRECIO (€/kg o ud)" + "BRUTO REAL (g/ud)" + Financial Summary + Notes)
+    const gcExcelAoa = [
+      ['ESCANDALLO — TATAKI DE ATÚN ROJO (Atelier Test)'],
+      ['Generado: 30/11/2026 · Escala: ×1 · FC Obj: 26% · IGIC/IVA: 10% · Divisa: EUR'],
+      [],
+      ['INGREDIENTE', 'NETO PLAN. (g/ud)', 'MERMA (%)', 'BRUTO REAL (g/ud)', 'PRECIO (€/kg o ud)', 'COSTO LOTE (€)', 'ALÉRGENOS'],
+      ['Atún Rojo Balfegó', 600, 12, 681.8, '28,50 €', 19.43, 'PESCADO'],
+      ['Sésamo Tostado', 40, 0, 40, '12,00 €', 0.48, 'SÉSAMO'],
+      ['TOTAL LOTE', 640, '', 721.8, '', 19.91, ''],
+      [],
+      ['ANÁLISIS FINANCIERO', 'VALOR'],
+      ['Raciones Base', 4],
+      ['Costo Lote (€)', 19.91],
+      ['Food Cost Objetivo (%)', 26],
+      ['PVP Manual Carta con imp. (€)', 29.50],
+      [],
+      ['NOTAS DE ELABORACIÓN'],
+      ['Sellar 20s por cara y cortar en láminas de 1 cm.']
+    ];
+    const parsedGc = app._parseRecipeExcelData(gcExcelAoa, 'GastroCost.xlsx');
+    assert.strictEqual(parsedGc.ingredients.length, 2, `Must extract strictly 2 ingredients without junk summary rows, got ${parsedGc.ingredients.length}`);
+    assert.strictEqual(parsedGc.ingredients[0].price, 28.5, 'Unit price column "PRECIO (€/kg o ud)" must NOT be stolen by unit regex');
+    assert.strictEqual(parsedGc.ingredients[1].price, 12.0, 'Second ingredient price must parse European comma currency');
+    assert(parsedGc.ingredients[0].allergens.includes('fish') && parsedGc.ingredients[1].allergens.includes('sesame'), 'Spanish allergen names must map accurately');
+    assert.strictEqual(parsedGc.portions, 4, 'Portions must be extracted from summary block');
+    assert.strictEqual(parsedGc.customPVP, 29.5, 'Manual customPVP must be extracted');
+    assert(parsedGc.notes.includes('Sellar 20s'), 'Trailing elaboration notes must be captured as notes, not ingredients');
+
+    // 2. ChatGPT / Gemini Markdown table & free-text paste parsing
+    const aiText = `Plato: Solomillo Rossini\nRaciones: 2\n- 400 g solomillo de ternera (merma 10%, 26,50 €/kg)\n- 2 ud huevos camperos @ 0,40€\nElaboración:\nSellar el solomillo 2 min por lado.`;
+    const parsedTxt = app._parseRecipeTextData(aiText);
+    assert.strictEqual(parsedTxt.dishName, 'Solomillo Rossini');
+    assert.strictEqual(parsedTxt.portions, 2);
+    assert.strictEqual(parsedTxt.ingredients.length, 2);
+    assert.strictEqual(parsedTxt.ingredients[0].net, 400);
+    assert.strictEqual(parsedTxt.ingredients[0].waste, 10);
+    assert.strictEqual(parsedTxt.ingredients[0].price, 26.5);
+    assert.strictEqual(parsedTxt.ingredients[1].unit, 'ud');
+    assert.strictEqual(parsedTxt.ingredients[1].price, 0.4);
+    assert(parsedTxt.notes.includes('Sellar el solomillo'), 'Free-text elaboration must populate notes');
+
+    // 3. Direct import into ACTIVE dish (append ingredients without creating a new recipe)
+    const activeIdBefore = app.R.id;
+    const ingCountBefore = app.R.ingredients.length;
+    app.openRecipeImportModal('active');
+    app._openRecipeReconcileModal(parsedTxt);
+    const targetSel = document.getElementById('reconcile-target-mode');
+    assert.strictEqual(targetSel.value, 'active', 'Reconcile target mode must preselect active dish');
+    app._commitReconciledRecipe();
+    assert.strictEqual(app.R.id, activeIdBefore, 'Active mode must keep current dish active instead of creating new recipe');
+    assert.strictEqual(app.R.ingredients.length, ingCountBefore + 2, 'Active mode must append both imported ingredients into current dish');
+  });
+
+  registerTest('T1.R16.2: APPCC Quick Mark L+D (daily/periodic), Executive Quick-Analysis blind-spot detector & expired lot retirement', () => {
+    const { GC, window, document } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+    app.setTab('tab-appcc');
+
+    // Seed an expired active lot and verify blind-spot detector catches everything
+    app._createAppccLabel(0, { dishName: 'Salsa Caducada', prepDate: '2025-01-01', expiryDate: '2025-01-03' });
+    app._renderAppccTab();
+    const sumEl = document.getElementById('appcc-audit-summary');
+    assert(sumEl && sumEl.innerHTML.includes('cámara(s) sin lectura') && sumEl.innerHTML.includes('L+D diarios pendientes') && sumEl.innerHTML.includes('caducado(s)'), 'Executive Quick-Analysis must surface all pending shift blind spots');
+
+    // Quick-mark daily L+D only (periodic remains untouched)
+    const dailyMarked = app._markCleaningGroupDone('daily');
+    assert(dailyMarked > 0, 'Quick-mark daily must check all pending daily tasks');
+    assert(app.db.appcc.cleaningTasks.filter(t => t.frequencyGroup === 'daily').every(t => t.done && t.verifiedAt), 'All daily L+D tasks must be marked done with timestamp');
+    assert(app.db.appcc.cleaningTasks.some(t => t.frequencyGroup !== 'daily' && !t.done), 'Periodic L+D tasks must remain untouched when marking daily');
+
+    // Quick-mark periodic, log all optimal temps, set responsible & retire expired lots
+    app._markCleaningGroupDone('periodic');
+    assert(app.db.appcc.cleaningTasks.every(t => t.done), 'All L+D tasks must be done after periodic mark');
+    const retired = app._retireExpiredAppccLabels();
+    assert.strictEqual(retired, 1, 'Expired lot must be retired cleanly');
+    app.db.appcc.responsible = 'Chef Auditor';
+    app._logAllOptimalTemps();
+    app._renderAppccTab();
+    assert(sumEl.innerHTML.includes('100% conforme'), 'Quick-Analysis strip must turn green when all blind spots are cleared');
+  });
+
+  registerTest('T1.R16.3: Theme contrast guard ensures zero invisible numbers/text in Kitchen Mode, Light Theme & subpanels', () => {
+    const html = getIndexHtml();
+    assert(html.includes('color: var(--kit-text, var(--t1));'), '.kitchen-ing-qty must use adaptive --kit-text instead of dark #0f172a');
+    assert(!html.includes('var(--bg2)'), 'Undefined var(--bg2) must be replaced with var(--s2)');
+    assert(html.includes('body.theme-pearl-bronze .tab-btn.active'), 'Light theme active tab must enforce high-contrast white text');
+    assert(!html.includes('color:#f87171;') && !html.includes('color:#4ade80;') && !html.includes('color:#fbbf24;'), 'Dynamic UI panels must use adaptive theme variables instead of dark-only neon hexes');
+    assert(html.includes('id="btn-esc-import-to-active"') && html.includes('id="btn-appcc-mark-all-ld"') && html.includes('id="appcc-audit-summary"'), 'V22.3 progressive UX controls must exist');
   });
 }
 
