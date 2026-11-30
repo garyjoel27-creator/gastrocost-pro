@@ -1697,7 +1697,7 @@ function runTier1Tests(registerTest) {
     assert(html.includes('id="legal-modal"') && html.includes('id="btn-arsopol-wipe"'), 'Must include RGPD/ARSOPOL legal tools');
     assert(fs.existsSync(path.join(rootDir, 'icon.svg')), 'icon.svg must exist');
     assert.strictEqual(manifest.display, 'standalone', 'manifest.json must configure standalone PWA mode');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.3-cache'"), 'sw.js must bump cache version to v22.3');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.4-cache'"), 'sw.js must bump cache version to v22.4');
   });
 
   registerTest('T1.R10.6: Mobile & Tablet scroll architecture unblocks end-of-strip buttons and modals', () => {
@@ -1808,7 +1808,7 @@ function runTier1Tests(registerTest) {
 
     const sw = getServiceWorkerJs();
     assert(sw.includes("const CACHE_NAME = 'gastrocost-v16.8-cache'"), 'sw.js baseline comment must remain intact');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.3-cache'"), 'sw.js cache version must be v22.3');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.4-cache'"), 'sw.js cache version must be v22.4');
   });
 
   registerTest('T1.R11.1: Albaranes Parser handles natural Spanish delivery notes, CSV & sanitary lots', () => {
@@ -2009,7 +2009,7 @@ function runTier1Tests(registerTest) {
     const indexStat = fs.statSync(path.join(rootDir, 'index.html'));
     assert(indexStat.size < 1100 * 1024, `index.html size (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.3-cache'"), 'sw.js must run v22.3 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.4-cache'"), 'sw.js must run v22.4 cache');
   });
 
   registerTest('T1.R11.6: Full-Viewport Responsive & Anti-Overflow Engine adapts from 360px mobile to desktop', () => {
@@ -2157,7 +2157,7 @@ function runTier1Tests(registerTest) {
     assert.strictEqual(cl.archivedLocal, true, 'Closure must mark archivedLocal = true after folder write');
 
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.3-cache'"), 'sw.js must run v22.3 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.4-cache'"), 'sw.js must run v22.4 cache');
   });
 
   registerTest('T1.R13.1: Quick Weekly Price Paste records purchase-to-purchase history & cascades recipes', () => {
@@ -2278,7 +2278,7 @@ function runTier1Tests(registerTest) {
     assert(indexStat.size < 1100 * 1024, `index.html (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
     assert(sw.includes('networkResponse.clone()') && sw.includes("event.request.mode === 'navigate'"), 'sw.js must use Network-First for HTML navigation with response cloning');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.3-cache'"), 'sw.js must run v22.3 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.4-cache'"), 'sw.js must run v22.4 cache');
   });
 
   registerTest('T1.R14.1: Chef Copiloto context snapshot injects live brand, catalog, recipes, albaranes & APPCC within char cap', () => {
@@ -2772,6 +2772,119 @@ function runTier1Tests(registerTest) {
     assert(html.includes('body.theme-pearl-bronze .tab-btn.active'), 'Light theme active tab must enforce high-contrast white text');
     assert(!html.includes('color:#f87171;') && !html.includes('color:#4ade80;') && !html.includes('color:#fbbf24;'), 'Dynamic UI panels must use adaptive theme variables instead of dark-only neon hexes');
     assert(html.includes('id="btn-esc-import-to-active"') && html.includes('id="btn-appcc-mark-all-ld"') && html.includes('id="appcc-audit-summary"'), 'V22.3 progressive UX controls must exist');
+  });
+
+  registerTest('T1.R17.1: Unified Master Folder archiving, Drive Webhook URL validation, upgraded Code.gs & mobile book share', async () => {
+    const { GC, window, document } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    // 1. Drive webhook URL validation rejects raw Google Drive folder links & /dev URLs, accepts /exec
+    const badFolder = app._validateDriveWebhookUrl('https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOp');
+    assert.strictEqual(badFolder.ok, false, 'Raw Google Drive folder URL must be rejected');
+    assert.strictEqual(badFolder.code, 'DRIVE_FOLDER_URL');
+    const badDev = app._validateDriveWebhookUrl('https://script.google.com/macros/s/AKfycb123/dev');
+    assert.strictEqual(badDev.ok, false, 'Apps Script /dev draft URL must be rejected');
+    assert.strictEqual(badDev.code, 'APPS_SCRIPT_DEV');
+    const goodExec = app._validateDriveWebhookUrl('https://script.google.com/macros/s/AKfycb123/exec');
+    assert.strictEqual(goodExec.ok, true, 'Apps Script /exec Web App URL must pass validation');
+
+    // 2. Upgraded Code.gs supports ping, save_document and APPCC Shadow_Log
+    const gas = app._getGoogleAppsScriptCode();
+    assert(gas.includes("action === 'ping'") && gas.includes("action === 'save_document'") && gas.includes('LockService.getScriptLock') && gas.includes('Shadow_Log'), 'Upgraded Code.gs must support ping, save_document and APPCC Shadow_Log');
+
+    // 3. Master Folder auto-archives Libro Digital, Fichas Tecnicas, Copias Seguridad and APPCC
+    const written = {};
+    app._masterDirHandle = {
+      name: 'GastroCost_Restaurante',
+      async getDirectoryHandle(sub) {
+        return {
+          async getFileHandle(fname) {
+            return {
+              async createWritable() {
+                return {
+                  async write(content) { written[`${sub}/${fname}`] = content; },
+                  async close() {}
+                };
+              }
+            };
+          }
+        };
+      }
+    };
+    const ids = Object.keys(app.db.recipes).slice(0, 1);
+    app._downloadRecipeBookHtml(ids);
+    app._exportDOCKitchen();
+    app._exportBackup();
+    app._commitAppccDailyClosure({ date: '2026-11-30', shift: 'Día Completo' });
+    await new Promise(r => setTimeout(r, 30));
+    const keys = Object.keys(written);
+    assert(keys.some(k => k.startsWith('Libro_Digital/') && k.endsWith('.html')), `Master Folder must archive Libro Digital HTML, got: ${keys.join(', ')}`);
+    assert(keys.some(k => k.startsWith('Fichas_Tecnicas/') && k.endsWith('.doc')), `Master Folder must archive Ficha Tecnica DOC, got: ${keys.join(', ')}`);
+    assert(keys.some(k => k.startsWith('APPCC_2026-11/') && k.endsWith('.json')), `Master Folder must archive APPCC closure, got: ${keys.join(', ')}`);
+
+    // 4. Mobile share button lives discreetly inside #book-more-formats and Settings has Master Folder button
+    const html = getIndexHtml();
+    assert(html.includes('id="btn-book-share-drive"') && html.includes('id="btn-settings-link-master-folder"') && html.includes('id="btn-appcc-test-webhook"'), 'V22.4 unified storage controls must exist in HTML');
+  });
+
+  registerTest('T1.R17.2: Albaranes AI OCR resilience (429 model fallback, MIME handling, EU decimals & offline PDF fallback)', async () => {
+    const { GC, window, document } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    window.localStorage.setItem('gastrocost_gemini_api_key', 'AIzaSyTestKey123456');
+    const calledUrls = [];
+    const capturedBodies = [];
+    window.fetch = async (url, opts) => {
+      calledUrls.push(url);
+      if (opts && opts.body) capturedBodies.push(JSON.parse(opts.body));
+      // Simulate free-tier 429 quota exceeded on gemini-2.5-flash -> fallback to gemini-2.5-flash-lite
+      if (url.includes('gemini-2.5-flash:')) {
+        return { ok: false, status: 429, clone() { return this; }, json: async () => ({ error: { message: 'Quota exceeded for gemini-2.5-flash' } }) };
+      }
+      if (url.includes('gemini-2.5-flash-lite:')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            candidates: [{
+              content: {
+                parts: [{
+                  text: '```json\n{"supplier":"Pescados Sur S.L.","supplierCif":"B99887766","number":"ALB-901","date":"2026-11-30","lines":[{"name":"Lubina Salvaje","qty":"4,5","unit":"kg","unitPrice":"18,40 €","supplierLot":"LUB-26",},]}\n```'
+                }]
+              }
+            }]
+          })
+        };
+      }
+      return { ok: false, status: 404, clone() { return this; }, json: async () => ({}) };
+    };
+
+    const draft = app._ensureAlbaranDraft();
+    // Simulate octet-stream + charset header from mobile browser
+    draft.attachmentRawForOcr = 'data:application/octet-stream;charset=utf-8;base64,JVBERi0xLjQK';
+    draft.attachmentMime = 'application/pdf';
+    draft.attachmentName = 'albaran_pescado.pdf';
+
+    const res = await app._scanAlbaranWithAI();
+    assert(res && res.supplier === 'Pescados Sur S.L.', 'OCR must succeed via automatic 429 fallback to gemini-2.5-flash-lite');
+    assert(calledUrls.some(u => u.includes('gemini-2.5-flash:')) && calledUrls.some(u => u.includes('gemini-2.5-flash-lite:')), 'Auto-model must retry next model on HTTP 429');
+    assert.strictEqual(capturedBodies[0].contents[0].parts[1].inlineData.mimeType, 'application/pdf', 'application/octet-stream must be normalized using fallbackMime');
+    assert.strictEqual(draft.lines.length, 1, 'Trailing commas and EU decimals in OCR JSON must parse cleanly');
+    assert.strictEqual(draft.lines[0].qty, 4.5, 'Spanish comma qty "4,5" must parse to 4.5');
+    assert.strictEqual(draft.lines[0].unitPrice, 18.4, 'Spanish comma price "18,40 €" must parse to 18.4');
+
+    // Test offline PDF fallback when ALL Gemini models hit 429 quota
+    draft.lines = [];
+    app._activeGeminiModel = null;
+    window.fetch = async () => ({ ok: false, status: 429, clone() { return this; }, json: async () => ({ error: { message: 'Resource exhausted' } }) });
+    app._extractPdfText = async () => 'ALBARAN: ALB-OFF-77\nCIF B12345678\nSolomillo Ternera; 3; kg; 24.50; Lote SOL-1';
+    const offRes = await app._scanAlbaranWithAI();
+    assert(offRes && offRes.fallback === 'offline_pdf', 'Digital PDF must automatically fall back to offline text extraction when Gemini hits 429');
+    assert.strictEqual(draft.lines.length, 1, 'Offline PDF fallback must populate albaran lines');
+    assert.strictEqual(draft.lines[0].unitPrice, 24.5, 'Offline PDF fallback must preserve exact unit price');
+    assert.strictEqual(document.getElementById('alb-ocr-status').style.display, 'block', 'Inline OCR status banner must display feedback');
   });
 }
 
