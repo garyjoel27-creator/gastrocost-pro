@@ -20953,12 +20953,15 @@ function doPost(e) {
 
   _getSupabaseConfig() {
     const cleanUrl = (u) => String(u || '').trim().replace(/\/+$/, '');
+    const isHttpsProd = typeof window !== 'undefined' && window.location && window.location.protocol === 'https:';
+    const defUrl = isHttpsProd ? 'https://hfevtpmbepqfifsxoeum.supabase.co' : '';
+    const defAnon = isHttpsProd ? 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhmZXZ0cG1iZXBxZmlmc3hvZXVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjczMzAsImV4cCI6MjExMTkwMzMzMH0.2lg2M_DwFq44wgFB817v2YOx9Yl23fcD1uqQyGg6Zg8' : '';
     try {
       const ls = typeof localStorage !== 'undefined' ? localStorage : null;
-      const url = cleanUrl((ls && ls.getItem('gc_sb_url')) || '');
-      const anonKey = String((ls && ls.getItem('gc_sb_anon')) || '').trim();
+      const url = cleanUrl((ls && ls.getItem('gc_sb_url')) || defUrl);
+      const anonKey = String((ls && ls.getItem('gc_sb_anon')) || defAnon).trim();
       return { url, anonKey };
-    } catch { return { url: '', anonKey: '' }; }
+    } catch { return { url: defUrl, anonKey: defAnon }; }
   }
 
   _getEffectiveCommercialPlan() {
