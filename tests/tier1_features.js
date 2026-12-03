@@ -1697,7 +1697,7 @@ function runTier1Tests(registerTest) {
     assert(html.includes('id="legal-modal"') && html.includes('id="btn-arsopol-wipe"'), 'Must include RGPD/ARSOPOL legal tools');
     assert(fs.existsSync(path.join(rootDir, 'icon.svg')), 'icon.svg must exist');
     assert.strictEqual(manifest.display, 'standalone', 'manifest.json must configure standalone PWA mode');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.4-cache'"), 'sw.js must bump cache version to v22.4');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.0-cache'"), 'sw.js must bump cache version to v23.0');
   });
 
   registerTest('T1.R10.6: Mobile & Tablet scroll architecture unblocks end-of-strip buttons and modals', () => {
@@ -1808,7 +1808,7 @@ function runTier1Tests(registerTest) {
 
     const sw = getServiceWorkerJs();
     assert(sw.includes("const CACHE_NAME = 'gastrocost-v16.8-cache'"), 'sw.js baseline comment must remain intact');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.4-cache'"), 'sw.js cache version must be v22.4');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.0-cache'"), 'sw.js cache version must be v23.0');
   });
 
   registerTest('T1.R11.1: Albaranes Parser handles natural Spanish delivery notes, CSV & sanitary lots', () => {
@@ -2009,7 +2009,7 @@ function runTier1Tests(registerTest) {
     const indexStat = fs.statSync(path.join(rootDir, 'index.html'));
     assert(indexStat.size < 1100 * 1024, `index.html size (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.4-cache'"), 'sw.js must run v22.4 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.0-cache'"), 'sw.js must run v23.0 cache');
   });
 
   registerTest('T1.R11.6: Full-Viewport Responsive & Anti-Overflow Engine adapts from 360px mobile to desktop', () => {
@@ -2157,7 +2157,7 @@ function runTier1Tests(registerTest) {
     assert.strictEqual(cl.archivedLocal, true, 'Closure must mark archivedLocal = true after folder write');
 
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.4-cache'"), 'sw.js must run v22.4 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.0-cache'"), 'sw.js must run v23.0 cache');
   });
 
   registerTest('T1.R13.1: Quick Weekly Price Paste records purchase-to-purchase history & cascades recipes', () => {
@@ -2267,7 +2267,7 @@ function runTier1Tests(registerTest) {
     assert(html.includes('V21.0 Visual Legibility'), 'Visual legibility floor stylesheet must be present');
     assert(html.includes('.appcc-section-card { background:var(--s1)'), 'APPCC cards must use theme surface var(--s1) to avoid dark-on-dark in light themes');
     assert(html.includes('id="btn-test-ai-key"') && html.includes('_testGeminiConnection'), 'Settings must provide 1-click Gemini AI connection tester & status badge');
-    assert(html.includes("updateViaCache: 'none'") && html.includes('V22.0 COMMERCIAL SUITE'), 'SW registration must disable HTTP SW cache & display V22.0 badge');
+    assert(html.includes("updateViaCache: 'none'") && html.includes('V23.0 COMMERCIAL SUITE'), 'SW registration must disable HTTP SW cache & display V23.0 badge');
     assert(html.includes('V21.7 ATELIER GASTRONÓMICO') && html.includes('.btn-success-solid') && !html.includes('@keyframes metallicShimmer'), 'V21.7 Atelier flat layered palette must be active without metallic shimmer bloat');
     assert(html.includes('Plus Jakarta Sans') && html.includes('tabular-nums') && html.includes('id="ic-receipt"') && html.includes('.status-pill'), 'V21.8 Plus Jakarta Sans + tabular-nums, Lucide SVG sprite & status pills must be present');
     assert(html.includes('_renderHtmlToPdf') && html.includes('scrollX: 0, scrollY: 0'), 'APPCC PDF renderer must reset scroll coordinates via _renderHtmlToPdf');
@@ -2278,7 +2278,7 @@ function runTier1Tests(registerTest) {
     assert(indexStat.size < 1100 * 1024, `index.html (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
     assert(sw.includes('networkResponse.clone()') && sw.includes("event.request.mode === 'navigate'"), 'sw.js must use Network-First for HTML navigation with response cloning');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v22.4-cache'"), 'sw.js must run v22.4 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.0-cache'"), 'sw.js must run v23.0 cache');
   });
 
   registerTest('T1.R14.1: Chef Copiloto context snapshot injects live brand, catalog, recipes, albaranes & APPCC within char cap', () => {
@@ -2885,6 +2885,161 @@ function runTier1Tests(registerTest) {
     assert.strictEqual(draft.lines.length, 1, 'Offline PDF fallback must populate albaran lines');
     assert.strictEqual(draft.lines[0].unitPrice, 24.5, 'Offline PDF fallback must preserve exact unit price');
     assert.strictEqual(document.getElementById('alb-ocr-status').style.display, 'block', 'Inline OCR status banner must display feedback');
+  });
+
+  registerTest('T1.R18.1: Brigade Mode PIN Lock protects Finance, Settings & Recipe Deletion with 5-attempt anti-brute-force lockout', async () => {
+    const { GC, window, document } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    const pinSet = await app._setDirectorPin('4829');
+    assert.strictEqual(pinSet.ok, true, '4-digit Director PIN must be accepted');
+    assert(app.db.security.pinHash && app.db.security.pinHash !== '4829', 'PIN must be stored hashed, never plaintext');
+
+    app.setTab('tab-finanzas');
+    const lockedOk = app._lockBrigadeMode();
+    assert.strictEqual(lockedOk, true);
+    assert.strictEqual(app._isBrigadeLocked(), true);
+    assert(document.body.classList.contains('brigade-locked'), 'Body must receive brigade-locked class');
+
+    // Attempt blocked actions while locked
+    app.setTab('tab-finanzas');
+    assert(document.getElementById('brigade-pin-modal').classList.contains('open'), 'Accessing Finanzas while locked must prompt PIN modal');
+    app.setRecipeBookEdition('full');
+    assert.strictEqual(app.bookEdition, 'kitchen', 'Recipe book must stay locked on kitchen edition in Brigade Mode');
+    const recipeCountBefore = Object.keys(app.db.recipes).length;
+    app._delRecipe();
+    assert.strictEqual(Object.keys(app.db.recipes).length, recipeCountBefore, 'Recipe deletion must be blocked while Brigade Mode is locked');
+
+    // 5 wrong PIN attempts trigger 5-minute lockout (RGPD Art. 32)
+    for (let i = 1; i <= 5; i++) {
+      const bad = await app._unlockBrigadeMode('0000');
+      assert.strictEqual(bad.ok, false);
+      if (i === 5) assert.strictEqual(bad.lockedOut, true, '5th wrong attempt must activate lockout');
+    }
+    const blockedEvenIfValid = await app._unlockBrigadeMode('4829');
+    assert.strictEqual(blockedEvenIfValid.ok, false);
+    assert.strictEqual(blockedEvenIfValid.lockedOut, true, 'Valid PIN must still be rejected during cooldown lockout');
+
+    // Clear cooldown window and unlock cleanly
+    app.db.security.lockUntil = Date.now() - 1000;
+    const good = await app._unlockBrigadeMode('4829');
+    assert.strictEqual(good.ok, true, 'Valid PIN must unlock after cooldown expires');
+    assert.strictEqual(app._isBrigadeLocked(), false);
+    assert(!document.body.classList.contains('brigade-locked'), 'brigade-locked class must be removed on unlock');
+  });
+
+  registerTest('T1.R18.2: License Gate enforces active, 5-day grace banner, and Day 6+ lock while keeping GDPR JSON export', () => {
+    const { GC, window, document } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    const baseNow = Date.parse('2026-12-10T12:00:00Z');
+    const activeEval = app._evaluateLicenseState({ role: 'tenant', status: 'active', paid_until: '2026-12-15' }, baseNow);
+    assert.strictEqual(activeEval.state, 'active');
+
+    const graceEval = app._evaluateLicenseState({ role: 'tenant', status: 'active', paid_until: '2026-12-07' }, baseNow);
+    assert.strictEqual(graceEval.state, 'grace', '3 days overdue must be inside 5-day grace window');
+    assert.strictEqual(graceEval.daysLeftGrace, 2);
+
+    const lockedEval = app._evaluateLicenseState({ role: 'tenant', status: 'active', paid_until: '2026-12-01' }, baseNow);
+    assert.strictEqual(lockedEval.state, 'locked', '9 days overdue must trigger full lock (>5 days grace)');
+
+    const suspendedEval = app._evaluateLicenseState({ role: 'tenant', status: 'suspended', paid_until: '2099-01-01' }, baseNow);
+    assert.strictEqual(suspendedEval.state, 'locked', 'Manually suspended tenant must lock immediately');
+
+    // UI verification for grace vs lock & GDPR export still callable
+    app._tenantProfile = { role: 'tenant', status: 'active', paid_until: '2026-12-01', plan: 'essential' };
+    // Evaluate relative to current date in UI helper
+    const pastDate = new Date(Date.now() - 8 * 86400000).toISOString().slice(0, 10);
+    app._tenantProfile.paid_until = pastDate;
+    const uiRes = app._applyLicenseUi(app._tenantProfile);
+    assert.strictEqual(uiRes.state, 'locked');
+    assert(document.getElementById('saas-locked-overlay').classList.contains('open'), 'Locked overlay must open on >5d overdue');
+    assert.doesNotThrow(() => app._exportBackup(), 'GDPR JSON export must remain functional even when locked');
+  });
+
+  registerTest('T1.R18.3: Plan isolation separates Essential (no AI chat/OCR) from Pro (Serverless Netlify Proxy with quota)', async () => {
+    const { GC, window, document } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    // Essential Plan blocks AI OCR & toggles plan-essential class
+    app._tenantProfile = { role: 'tenant', status: 'active', paid_until: '2099-01-01', plan: 'essential' };
+    app._applyLicenseUi(app._tenantProfile);
+    assert(document.body.classList.contains('plan-essential'), 'Essential plan must apply plan-essential CSS guard');
+
+    const draft = app._ensureAlbaranDraft();
+    draft.attachmentRawForOcr = 'data:image/jpeg;base64,/9j/4AAQ';
+    draft.attachmentMime = 'image/jpeg';
+    const essRes = await app._scanAlbaranWithAI();
+    assert(essRes && essRes.blockedByPlan === true, 'Essential plan must block paid AI image OCR cleanly');
+
+    // Pro Plan routes through /api/ai-albaran with Bearer JWT
+    app._tenantProfile.plan = 'pro';
+    app._sbSession = { access_token: 'jwt-pro-token', user: { id: 'tenant-123' } };
+    app._applyLicenseUi(app._tenantProfile);
+    assert(document.body.classList.contains('plan-pro'), 'Pro plan must apply plan-pro class');
+
+    let proxyCall = null;
+    window.fetch = async (url, opts) => {
+      proxyCall = { url, headers: opts.headers, body: JSON.parse(opts.body) };
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          ok: true,
+          model: 'gemini-2.5-flash',
+          quota: { used: 1, limit: 60, remaining: 59 },
+          parsed: {
+            supplier: 'Carnes Norte S.L.',
+            number: 'ALB-PRO-1',
+            date: '2026-12-03',
+            lines: [{ name: 'Chuletón Vaca', qty: 4, unit: 'kg', unitPrice: 28.5, supplierLot: 'CH-1' }]
+          }
+        })
+      };
+    };
+
+    const proRes = await app._scanAlbaranWithAI();
+    assert(proxyCall && proxyCall.url === '/api/ai-albaran', 'Pro plan with session must call /api/ai-albaran proxy');
+    assert.strictEqual(proxyCall.headers.Authorization, 'Bearer jwt-pro-token', 'Proxy call must forward Bearer token');
+    assert(proRes && proRes.supplier === 'Carnes Norte S.L.' && draft.lines.length === 1, 'Pro proxy response must populate albaran');
+  });
+
+  registerTest('T1.R18.4: Clean 30s Onboarding, IGIC/IVA tax preset, DPA Art.28 contract & SaaS backend/asset artifacts', async () => {
+    const fs = require('fs');
+    const path = require('path');
+    const root = path.join(__dirname, '..');
+    const { GC, window } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    // Must reject if DPA checkbox not accepted
+    const noDpa = await app._completeOnboarding({ restaurantName: 'Bar Atlántico', chefName: 'Ana', taxRate: 7, pin: '2468', loadDemos: false, dpaAccepted: false });
+    assert.strictEqual(noDpa.ok, false);
+    assert.strictEqual(noDpa.error, 'DPA_REQUIRED');
+
+    // Clean start in Canarias (IGIC 7%) strips template-* demo recipes
+    const okOnb = await app._completeOnboarding({ restaurantName: 'Bar Atlántico', chefName: 'Ana', taxRate: 7, pin: '2468', loadDemos: false, dpaAccepted: true });
+    assert.strictEqual(okOnb.ok, true);
+    assert.strictEqual(app.db.brand.restaurantName, 'Bar Atlántico');
+    assert.strictEqual(app.db.defaultTaxRate, 7);
+    assert(app.db.legal && app.db.legal.dpaAccepted && app.db.legal.dpaAcceptedAt, 'Onboarding must record DPA acceptance timestamp');
+    assert(!Object.keys(app.db.recipes).some(id => id.startsWith('template-')), 'Clean onboarding must remove template-* demo recipes');
+    const dpaHtml = app._downloadDpaDocument();
+    assert(dpaHtml.includes('ART. 28 RGPD') && dpaHtml.includes('Bar Atlántico'), 'DPA export must include Art. 28 RGPD terms and restaurant name');
+
+    // Verify Supabase RLS migration, Netlify AI proxy, netlify.toml, PNG icons & setup guide
+    const sql = fs.readFileSync(path.join(root, 'supabase', 'migrations', '001_gastrocost_saas.sql'), 'utf8');
+    assert(sql.includes('ENABLE ROW LEVEL SECURITY') || sql.includes('enable row level security'), 'SQL must enable RLS');
+    assert(sql.includes('is_superadmin()') && sql.includes('check_and_increment_ai_quota') && sql.includes('tenant_snapshots'), 'SQL must include RLS helper, quota RPC and tenant_snapshots');
+    const fn = fs.readFileSync(path.join(root, 'netlify', 'functions', 'ai-albaran.js'), 'utf8');
+    assert(fn.includes('check_and_increment_ai_quota') && fn.includes('GEMINI_API_KEY'), 'Netlify function must enforce Supabase quota before Gemini');
+    assert(fs.existsSync(path.join(root, 'netlify.toml')), 'netlify.toml must exist');
+    assert(fs.existsSync(path.join(root, 'icon-180.png')) && fs.statSync(path.join(root, 'icon-180.png')).size > 1000, 'icon-180.png must exist for iOS');
+    assert(fs.existsSync(path.join(root, 'icon-512.png')) && fs.statSync(path.join(root, 'icon-512.png')).size > 2000, 'icon-512.png must exist for PWA');
+    assert(fs.existsSync(path.join(root, 'GUIA_PUESTA_EN_MARCHA_SUPABASE.md')), 'Spanish Supabase setup guide must exist');
   });
 }
 

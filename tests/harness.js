@@ -232,7 +232,14 @@ function createSandbox(initialStorage = {}, initialIdb = null) {
     'weekly-radar-card', 'rad-quick-paste-wrap', 'fin-quick-prices-text', 'rad-kpi-count',
     'rad-kpi-monthly-loss', 'rad-kpi-top-ing', 'rad-kpi-health', 'rad-dishes-body',
     'briefing-section', 'briefing-cocina-box', 'briefing-sala-box',
-    'cfg-brand-restaurant', 'cfg-brand-chef', 'legal-modal', 'hdr-shield-label'
+    'cfg-brand-restaurant', 'cfg-brand-chef', 'legal-modal', 'hdr-shield-label',
+    'saas-grace-banner', 'saas-grace-text', 'btn-grace-renew-wa', 'btn-brigade-lock', 'btn-open-superadmin',
+    'settings-ai-section', 'settings-saas-section', 'settings-plan-badge', 'btn-settings-logout',
+    'saas-login-overlay', 'saas-login-email', 'saas-login-pass', 'btn-saas-login', 'saas-login-feedback',
+    'saas-locked-overlay', 'saas-locked-reason', 'btn-saas-renew-wa', 'btn-saas-locked-export',
+    'brigade-pin-modal', 'brigade-pin-input', 'pin-modal-feedback',
+    'saas-onboarding-modal', 'onb-restaurant', 'onb-chef', 'onb-tax-preset', 'onb-pin', 'onb-load-demos', 'onb-accept-dpa',
+    'superadmin-modal', 'sa-tenants-list', 'legal-lssi-box', 'legal-dpa-status', 'btn-download-dpa'
   ];
   standardIds.forEach(id => getOrCreateElement(id));
 
