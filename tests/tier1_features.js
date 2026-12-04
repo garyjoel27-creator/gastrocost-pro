@@ -1697,7 +1697,7 @@ function runTier1Tests(registerTest) {
     assert(html.includes('id="legal-modal"') && html.includes('id="btn-arsopol-wipe"'), 'Must include RGPD/ARSOPOL legal tools');
     assert(fs.existsSync(path.join(rootDir, 'icon.svg')), 'icon.svg must exist');
     assert.strictEqual(manifest.display, 'standalone', 'manifest.json must configure standalone PWA mode');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.1-cache'"), 'sw.js must bump cache version to v23.1');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.2-cache'"), 'sw.js must bump cache version to v23.2');
   });
 
   registerTest('T1.R10.6: Mobile & Tablet scroll architecture unblocks end-of-strip buttons and modals', () => {
@@ -1808,7 +1808,7 @@ function runTier1Tests(registerTest) {
 
     const sw = getServiceWorkerJs();
     assert(sw.includes("const CACHE_NAME = 'gastrocost-v16.8-cache'"), 'sw.js baseline comment must remain intact');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.1-cache'"), 'sw.js cache version must be v23.1');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.2-cache'"), 'sw.js cache version must be v23.2');
   });
 
   registerTest('T1.R11.1: Albaranes Parser handles natural Spanish delivery notes, CSV & sanitary lots', () => {
@@ -2009,7 +2009,7 @@ function runTier1Tests(registerTest) {
     const indexStat = fs.statSync(path.join(rootDir, 'index.html'));
     assert(indexStat.size < 1100 * 1024, `index.html size (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.1-cache'"), 'sw.js must run v23.1 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.2-cache'"), 'sw.js must run v23.2 cache');
   });
 
   registerTest('T1.R11.6: Full-Viewport Responsive & Anti-Overflow Engine adapts from 360px mobile to desktop', () => {
@@ -2157,7 +2157,7 @@ function runTier1Tests(registerTest) {
     assert.strictEqual(cl.archivedLocal, true, 'Closure must mark archivedLocal = true after folder write');
 
     const sw = getServiceWorkerJs();
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.1-cache'"), 'sw.js must run v23.1 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.2-cache'"), 'sw.js must run v23.2 cache');
   });
 
   registerTest('T1.R13.1: Quick Weekly Price Paste records purchase-to-purchase history & cascades recipes', () => {
@@ -2278,7 +2278,7 @@ function runTier1Tests(registerTest) {
     assert(indexStat.size < 1100 * 1024, `index.html (${indexStat.size} B) must stay under 1.1 MB`);
     const sw = getServiceWorkerJs();
     assert(sw.includes('networkResponse.clone()') && sw.includes("event.request.mode === 'navigate'"), 'sw.js must use Network-First for HTML navigation with response cloning');
-    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.1-cache'"), 'sw.js must run v23.1 cache');
+    assert(sw.includes("const CACHE_NAME = 'gastrocost-v23.2-cache'"), 'sw.js must run v23.2 cache');
   });
 
   registerTest('T1.R14.1: Chef Copiloto context snapshot injects live brand, catalog, recipes, albaranes & APPCC within char cap', () => {
@@ -3040,6 +3040,41 @@ function runTier1Tests(registerTest) {
     assert(fs.existsSync(path.join(root, 'icon-180.png')) && fs.statSync(path.join(root, 'icon-180.png')).size > 1000, 'icon-180.png must exist for iOS');
     assert(fs.existsSync(path.join(root, 'icon-512.png')) && fs.statSync(path.join(root, 'icon-512.png')).size > 2000, 'icon-512.png must exist for PWA');
     assert(fs.existsSync(path.join(root, 'GUIA_PUESTA_EN_MARCHA_SUPABASE.md')), 'Spanish Supabase setup guide must exist');
+  });
+
+  registerTest('T1.R18.5: V23.2 Executive Today Strip, Brigade hiding of financial KPIs & in-app password change', async () => {
+    const { GC, window, document } = loadGastroCostApp();
+    const app = new GC();
+    window.gc = app;
+
+    // 1. Executive strip renders live FC, Alerts, Albaran spend & APPCC %
+    app._renderExecSummaryStrip();
+    const fcTxt = document.getElementById('exec-kpi-fc').textContent;
+    const apTxt = document.getElementById('exec-kpi-appcc').textContent;
+    assert(fcTxt.includes('%'), `Executive FC KPI must display percentage, got ${fcTxt}`);
+    assert(apTxt.includes('L+D'), `Executive APPCC KPI must display L+D status, got ${apTxt}`);
+
+    // 2. Clean UI labels & Brigade Mode CSS hiding financial cards
+    const html = getIndexHtml();
+    assert(html.includes('id="exec-today-strip"') && html.includes('body.brigade-locked #exec-card-fc'), 'Executive strip must hide financial cards in Brigade Mode');
+    assert(html.includes('Guardado Seguro') && html.includes('Copias de Seguridad y Carpeta del Local'), 'V23.2 must use clear hospitality language');
+
+    // 3. In-app password change validates min length & calls Supabase /auth/v1/user
+    const shortRes = await app._sbChangePassword('123');
+    assert.strictEqual(shortRes.ok, false);
+    assert.strictEqual(shortRes.error, 'MIN_LENGTH');
+
+    window.localStorage.setItem('gc_sb_url', 'https://example.supabase.co');
+    window.localStorage.setItem('gc_sb_anon', 'anon-key');
+    app._sbSession = { access_token: 'jwt-user', user: { id: 'u-1' } };
+    let putCalled = null;
+    window.fetch = async (url, opts) => {
+      putCalled = { url, method: opts.method, body: JSON.parse(opts.body) };
+      return { ok: true, status: 200, json: async () => ({ id: 'u-1' }) };
+    };
+    const okRes = await app._sbChangePassword('NuevaClave2026!');
+    assert.strictEqual(okRes.ok, true);
+    assert(putCalled && putCalled.url.endsWith('/auth/v1/user') && putCalled.method === 'PUT' && putCalled.body.password === 'NuevaClave2026!', 'Password change must PUT to /auth/v1/user');
   });
 }
 

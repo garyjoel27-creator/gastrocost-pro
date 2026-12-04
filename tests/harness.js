@@ -239,7 +239,9 @@ function createSandbox(initialStorage = {}, initialIdb = null) {
     'saas-locked-overlay', 'saas-locked-reason', 'btn-saas-renew-wa', 'btn-saas-locked-export',
     'brigade-pin-modal', 'brigade-pin-input', 'pin-modal-feedback',
     'saas-onboarding-modal', 'onb-restaurant', 'onb-chef', 'onb-tax-preset', 'onb-pin', 'onb-load-demos', 'onb-accept-dpa',
-    'superadmin-modal', 'sa-tenants-list', 'legal-lssi-box', 'legal-dpa-status', 'btn-download-dpa'
+    'superadmin-modal', 'sa-tenants-list', 'legal-lssi-box', 'legal-dpa-status', 'btn-download-dpa',
+    'exec-today-strip', 'exec-card-fc', 'exec-kpi-fc', 'exec-kpi-fc-sub', 'exec-card-alerts', 'exec-kpi-alerts', 'exec-kpi-spend', 'exec-kpi-appcc', 'exec-kpi-appcc-sub',
+    'settings-change-pass-wrap', 'cfg-new-password', 'btn-settings-change-pass'
   ];
   standardIds.forEach(id => getOrCreateElement(id));
 

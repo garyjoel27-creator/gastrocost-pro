@@ -3610,6 +3610,13 @@ body.brigade-locked .brigade-hide-cost { display: none !important; }
 .saas-gate-overlay.open { display: flex; }
 .saas-gate-card { width: 100%; max-width: 440px; background: var(--s1); border: 1px solid var(--b2); border-top: 3px solid var(--gold); border-radius: var(--r2); padding: 24px; box-shadow: var(--sh3); color: var(--t1); }
 .saas-admin-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px; border: 1px solid var(--b1); border-radius: 8px; background: var(--s2); font-size: 0.76rem; }
+.exec-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.exec-card { background: var(--s1); border: 1px solid var(--b1); border-top: 2px solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius: var(--r2); padding: 10px 13px; display: flex; flex-direction: column; gap: 3px; cursor: pointer; transition: border-color 0.16s ease, transform 0.16s ease; text-align: left; }
+.exec-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+.exec-lbl { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--t3); font-weight: 700; }
+.exec-val { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; color: var(--t1); font-variant-numeric: tabular-nums; }
+.exec-sub { font-size: 0.7rem; color: var(--t3); }
+body.brigade-locked #exec-card-fc, body.brigade-locked #exec-card-alerts, body.brigade-locked #exec-card-spend { display: none !important; }
 
 </style>
 </head>
@@ -3670,23 +3677,23 @@ body.brigade-locked .brigade-hide-cost { display: none !important; }
 <span class="save-ind" id="save-ind">
 <span class="save-dot"></span> Guardado
 </span>
-<span class="storage-shield-badge status-pill status-ok" id="hdr-storage-shield" title="Persistencia Blindada: Guardado dual en IndexedDB + LocalStorage con protección offline">
+<span class="storage-shield-badge status-pill status-ok" id="hdr-storage-shield" title="Guardado automático local y sincronización en la nube">
 <span class="s-dot"></span>
 <span class="visually-hidden">Dual-Save IDB</span>
-<span id="hdr-shield-label">Listo Offline</span>
+<span id="hdr-shield-label">Guardado Seguro</span>
 </span>
 <div id="hdr-smart-alerts" style="display:none;gap:6px;align-items:center;flex-wrap:wrap;"></div>
 </div>
 <div class="hdr-btns" id="hdr-btns">
 <input type="file" id="fi-import" class="visually-hidden" accept=".json">
-<button class="btn btn-ghost" id="btn-quick-catalog" title="Buscar en Catálogo Maestro (Ctrl+K)" style="border-color:var(--b2);color:var(--cyan);font-weight:600;"><svg class="ic"><use href="#ic-search"/></svg><span>Catálogo <kbd style="font-size:0.62rem;opacity:0.75;background:var(--s2);border:1px solid var(--b2);padding:1px 5px;border-radius:4px;margin-left:2px;">Ctrl+K</kbd></span></button>
-<button class="btn btn-ghost" id="btn-open-recipe-import" title="Importar Escandallo desde Excel (.xlsx / .csv)" style="border-color:var(--b2);color:var(--green);font-weight:600;"><svg class="ic"><use href="#ic-download"/></svg><span>Importar Excel</span></button>
+<button class="btn btn-ghost" id="btn-quick-catalog" title="Buscar en Catálogo Maestro (Ctrl+K)" style="border-color:var(--b2);color:var(--cyan);font-weight:600;"><svg class="ic"><use href="#ic-search"/></svg><span>Catálogo</span></button>
+<button class="btn btn-ghost" id="btn-open-recipe-import" title="Importar Escandallo desde Excel (.xlsx / .csv)" style="display:none;"><svg class="ic"><use href="#ic-download"/></svg><span>Importar</span></button>
 <button class="btn btn-ghost" id="btn-brigade-lock" title="Modo Brigada / Bloquear Finanzas con PIN" style="border-color:var(--b2);color:var(--t2);font-weight:600;"><svg class="ic"><use href="#ic-lock"/></svg><span>Brigada</span></button>
 <button class="btn btn-ghost" id="btn-open-superadmin" title="Panel Superadmin SaaS" style="display:none;border-color:var(--gold);color:var(--gold);font-weight:700;"><span>👑 Admin</span></button>
-<button class="btn btn-ghost" id="btn-open-settings" title="Ajustes del Sistema, IA y Conectividad" style="border-color:var(--b2);color:var(--gold);font-weight:600;"><svg class="ic"><use href="#ic-settings"/></svg><span>Ajustes</span></button>
-<button class="btn btn-ghost" id="btn-hdr-new" onclick="window.gc && window.gc.openNewRecipeModal()" title="Crear Nuevo Plato o Elaboración (Ctrl+N)" style="border-color:var(--b3);color:var(--cyan);font-weight:700;"><svg class="ic"><use href="#ic-plus"/></svg><span>Nuevo Plato</span></button>
-<button class="btn btn-primary" id="btn-hdr-save" onclick="window.gc && window.gc.saveCurrentRecipe()" title="Guardar Plato en Base de Datos (Ctrl+S)" style="display:none;font-weight:700;"><svg class="ic"><use href="#ic-save"/></svg><span>Guardar Plato</span></button>
-<button class="btn btn-primary" id="btn-open-export" title="Exportar o Compartir Receta"><svg class="ic"><use href="#ic-share"/></svg><span>Exportar</span></button>
+<button class="btn btn-ghost" id="btn-open-settings" title="Ajustes del Restaurante" style="border-color:var(--b2);color:var(--gold);font-weight:600;"><svg class="ic"><use href="#ic-settings"/></svg><span>Ajustes</span></button>
+<button class="btn btn-ghost" id="btn-hdr-new" onclick="window.gc && window.gc.openNewRecipeModal()" title="Crear Nuevo Plato o Elaboración (Ctrl+N)" style="display:none;"><svg class="ic"><use href="#ic-plus"/></svg><span>Nuevo Plato</span></button>
+<button class="btn btn-primary" id="btn-hdr-save" onclick="window.gc && window.gc.saveCurrentRecipe()" title="Guardar Plato (Ctrl+S)" style="display:none;font-weight:700;"><svg class="ic"><use href="#ic-save"/></svg><span>Guardar</span></button>
+<button class="btn btn-primary" id="btn-open-export" title="Exportar o Compartir Documentos"><svg class="ic"><use href="#ic-share"/></svg><span>Exportar</span></button>
 </div>
 </header>
 <div id="saas-grace-banner" class="saas-grace-banner" role="alert">
@@ -3843,6 +3850,29 @@ Configuración
   <!-- ═══════ MAIN ═══════ -->
 <main style="display:flex;flex-direction:column;gap:12px">
 
+<section id="exec-today-strip" class="exec-strip" aria-label="Resumen Ejecutivo del Restaurante">
+<button type="button" class="exec-card" id="exec-card-fc" onclick="gc.setTab('tab-finanzas')">
+<span class="exec-lbl">Food Cost Carta</span>
+<span class="exec-val" id="exec-kpi-fc">—%</span>
+<span class="exec-sub" id="exec-kpi-fc-sub">Media de tus platos</span>
+</button>
+<button type="button" class="exec-card" id="exec-card-alerts" onclick="gc.setTab('tab-finanzas'); const rt = document.querySelector('[data-subpanel=\'fin-panel-radar\']'); if (rt) rt.click();">
+<span class="exec-lbl">Platos en Alerta</span>
+<span class="exec-val" id="exec-kpi-alerts">0</span>
+<span class="exec-sub" id="exec-kpi-alerts-sub">Revisar margen / PVP</span>
+</button>
+<button type="button" class="exec-card" id="exec-card-spend" onclick="gc.setTab('tab-albaranes')">
+<span class="exec-lbl">Compras del Mes</span>
+<span class="exec-val" id="exec-kpi-spend" style="color:var(--gold);">0,00 €</span>
+<span class="exec-sub" id="exec-kpi-spend-sub">Albaranes registrados</span>
+</button>
+<button type="button" class="exec-card" id="exec-card-appcc" onclick="gc.setTab('tab-appcc')">
+<span class="exec-lbl">APPCC Hoy</span>
+<span class="exec-val" id="exec-kpi-appcc">0% L+D</span>
+<span class="exec-sub" id="exec-kpi-appcc-sub">Control sanitario diario</span>
+</button>
+</section>
+
 <div class="tabs-nav">
 <button class="tab-btn active" data-tab="tab-escandallo" type="button">
 <svg class="tab-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><line x1="9" y1="14" x2="15" y2="14"></line><line x1="9" y1="18" x2="13" y2="18"></line><line x1="9" y1="10" x2="15" y2="10"></line></svg>
@@ -3885,7 +3915,7 @@ Configuración
 </div>
 </div>
 <div class="cmd-bar-right">
-<div class="cmd-mode-switch" role="group" aria-label="Modo de trabajo">
+<div class="cmd-mode-switch" role="group" aria-label="Modo de trabajo" style="display:none;">
 <button type="button" class="cmd-mode-btn" id="btn-mode-consult" title="Modo Consulta"><svg class="ic ic-sm"><use href="#ic-eye"/></svg>Consulta</button>
 <button type="button" class="cmd-mode-btn active" id="btn-mode-edit" title="Modo Edición"><svg class="ic ic-sm"><use href="#ic-edit"/></svg>Edición</button>
 </div>
@@ -4938,12 +4968,12 @@ Activa el OCR de fotos/PDF de Albaranes, el Asistente Culinario IA y la redacci�
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
 <div style="display:flex;align-items:center;gap:8px;">
 <svg class="ic" style="color:var(--green);"><use href="#ic-shield"/></svg>
-<strong style="color:var(--t1);font-size:0.85rem;">Motor de Persistencia Multi-Nivel</strong>
+<strong style="color:var(--t1);font-size:0.85rem;">Copias de Seguridad y Carpeta del Local</strong>
 </div>
-<span id="settings-storage-badge" class="status-pill status-ok"><span class="s-dot"></span>IndexedDB + LocalStorage</span>
+<span id="settings-storage-badge" class="status-pill status-ok"><span class="s-dot"></span>Guardado Automático Activo</span>
 </div>
 <div style="font-size:0.72rem;color:var(--t3);margin-bottom:8px;line-height:1.4;">
-Tus recetas y registros APPCC se guardan en <strong>IndexedDB + LocalStorage</strong> del dispositivo. Si vinculas una <strong>Carpeta Maestra</strong> (PC, Google Drive de escritorio o OneDrive), todas tus exportaciones se archivarán ordenadas en subcarpetas.
+Tus recetas y registros APPCC se guardan automáticamente en este dispositivo y se sincronizan con tu nube. Si vinculas una <strong>Carpeta Maestra</strong> (PC, Google Drive o OneDrive), todas tus exportaciones se archivarán ordenadas en subcarpetas.
 </div>
 <div id="settings-master-folder-status" style="font-size:0.74rem;color:var(--t2);margin-bottom:10px;padding:7px 10px;border-radius:6px;background:var(--s2);border:1px solid var(--b1);">📂 Carpeta Maestra: sin vincular (descargas normales del navegador)</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -4951,19 +4981,19 @@ Tus recetas y registros APPCC se guardan en <strong>IndexedDB + LocalStorage</st
 <svg class="ic ic-sm"><use href="#ic-folder"/></svg>Carpeta Maestra (PC / Drive)
 </button>
 <button type="button" class="btn btn-ghost" id="btn-force-persist-sync" style="font-size:0.72rem;padding:6px 12px;border-color:color-mix(in srgb, var(--green) 40%, transparent);color:var(--green);">
-<svg class="ic ic-sm"><use href="#ic-refresh"/></svg>Verificar Almacenamiento
+<svg class="ic ic-sm"><use href="#ic-refresh"/></svg>Verificar Guardado
 </button>
 <button type="button" class="btn btn-ghost" id="btn-force-sw-update" style="font-size:0.72rem;padding:6px 12px;border-color:var(--b3);color:var(--cyan);">
-<svg class="ic ic-sm"><use href="#ic-refresh"/></svg>Forzar Actualización App
+<svg class="ic ic-sm"><use href="#ic-refresh"/></svg>Buscar Actualización
 </button>
 <button type="button" class="btn btn-ghost" id="btn-settings-export-backup" style="font-size:0.72rem;padding:6px 12px;border-color:var(--b3);color:var(--gold);">
-<svg class="ic ic-sm"><use href="#ic-download"/></svg>Exportar Copia JSON
+<svg class="ic ic-sm"><use href="#ic-download"/></svg>Descargar Copia de Seguridad
 </button>
 <button type="button" class="btn btn-ghost" id="btn-settings-restore-backup" style="font-size:0.72rem;padding:6px 12px;border-color:var(--b3);color:var(--cyan);">
-<svg class="ic ic-sm"><use href="#ic-folder"/></svg>Restaurar Copia JSON
+<svg class="ic ic-sm"><use href="#ic-folder"/></svg>Restaurar Copia de Seguridad
 </button>
 <button type="button" class="btn btn-ghost" id="btn-settings-clear-demos" style="font-size:0.72rem;padding:6px 12px;border-color:color-mix(in srgb, var(--amber) 40%, transparent);color:var(--amber);">
-<svg class="ic ic-sm"><use href="#ic-trash"/></svg>Vaciar Recetas de Ejemplo
+<svg class="ic ic-sm"><use href="#ic-trash"/></svg>Vaciar Platos de Ejemplo
 </button>
 </div>
 </div>
@@ -4992,8 +5022,12 @@ Tus recetas y registros APPCC se guardan en <strong>IndexedDB + LocalStorage</st
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
 <button type="button" class="btn btn-ghost" id="btn-settings-set-pin" style="font-size:0.72rem;padding:6px 12px;border-color:var(--b3);color:var(--gold);">🔑 PIN Dirección</button>
 <button type="button" class="btn btn-ghost" id="btn-settings-open-onboarding" style="font-size:0.72rem;padding:6px 12px;border-color:var(--b3);color:var(--cyan);">🧭 Asistente Inicial</button>
-<button type="button" class="btn btn-ghost" id="btn-settings-open-superadmin" style="font-size:0.72rem;padding:6px 12px;border-color:var(--gold);color:var(--gold);">👑 Panel Admin / Conectar Supabase</button>
+<button type="button" class="btn btn-ghost" id="btn-settings-open-superadmin" style="font-size:0.72rem;padding:6px 12px;border-color:var(--gold);color:var(--gold);">👑 Panel Admin / Nube</button>
 <button type="button" class="btn btn-ghost" id="btn-settings-logout" style="display:none;font-size:0.72rem;padding:6px 12px;border-color:color-mix(in srgb, var(--red) 45%, transparent);color:var(--red);">🚪 Cerrar Sesión</button>
+</div>
+<div id="settings-change-pass-wrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--b1);gap:8px;flex-wrap:wrap;align-items:center;">
+<input class="fi" id="cfg-new-password" type="password" placeholder="Nueva contraseña (mín. 6 caracteres)" style="flex:1;min-width:180px;margin-bottom:0;min-height:38px;">
+<button type="button" class="btn btn-primary" id="btn-settings-change-pass" style="font-size:0.72rem;padding:6px 12px;min-height:38px;">🔐 Cambiar Contraseña</button>
 </div>
 </div>
 </div>
@@ -9133,6 +9167,7 @@ class GC {
     this._renderKPIs();
     this._renderActiveTab();
     this._updateSubRecipeCostInfo();
+    if (typeof this._renderExecSummaryStrip === 'function') this._renderExecSummaryStrip();
     const isSub = !!(this.R && this.R.config && this.R.config.isSubRecipe);
     const cmdDishTitle = document.getElementById('cmd-dish-title');
     if (cmdDishTitle) {
@@ -21424,12 +21459,91 @@ function doPost(e) {
   _updateSaasSettingsUi() {
     const badge = document.getElementById('settings-plan-badge');
     const logoutBtn = document.getElementById('btn-settings-logout');
+    const passWrap = document.getElementById('settings-change-pass-wrap');
     const plan = this._getEffectiveCommercialPlan();
     if (badge) {
       badge.textContent = plan === 'pro' ? '⭐ Plan Pro' : (plan === 'essential' ? '💼 Plan Base (Sin IA)' : '🖥️ Modo Local');
       badge.className = 'status-pill ' + (plan === 'pro' ? 'status-ok' : (plan === 'essential' ? 'status-accent' : ''));
     }
-    if (logoutBtn) logoutBtn.style.display = (this._sbSession && this._sbSession.access_token) ? 'inline-flex' : 'none';
+    const loggedIn = !!(this._sbSession && this._sbSession.access_token);
+    if (logoutBtn) logoutBtn.style.display = loggedIn ? 'inline-flex' : 'none';
+    if (passWrap) passWrap.style.display = loggedIn ? 'flex' : 'none';
+  }
+
+  _renderExecSummaryStrip() {
+    const fcEl = document.getElementById('exec-kpi-fc');
+    const fcSub = document.getElementById('exec-kpi-fc-sub');
+    const alEl = document.getElementById('exec-kpi-alerts');
+    const spEl = document.getElementById('exec-kpi-spend');
+    const apEl = document.getElementById('exec-kpi-appcc');
+    const apSub = document.getElementById('exec-kpi-appcc-sub');
+    if (!fcEl && !alEl && !spEl && !apEl) return;
+
+    const dishes = Object.values((this.db && this.db.recipes) || {}).filter(r => r && r.config && !r.config.isSubRecipe);
+    let fcSum = 0, fcCount = 0, alertDishes = 0;
+    dishes.forEach(r => {
+      const p = this._getEffectivePricing(r, 1);
+      if (p.fcReal > 0) { fcSum += p.fcReal; fcCount++; }
+      if (p.fcReal > (Number(r.config.fcGoal) || 28) + 2) alertDishes++;
+    });
+    const avgFc = fcCount > 0 ? Math.round((fcSum / fcCount) * 10) / 10 : 0;
+    if (fcEl) {
+      fcEl.textContent = fcCount > 0 ? `${avgFc}%` : '—%';
+      fcEl.style.color = avgFc > 34 ? 'var(--red)' : (avgFc > 28 ? 'var(--amber)' : 'var(--green)');
+    }
+    if (fcSub) fcSub.textContent = `${dishes.length} plato${dishes.length === 1 ? '' : 's'} en carta`;
+
+    const radarRows = (typeof this._analyzeWeeklyPriceImpact === 'function') ? this._analyzeWeeklyPriceImpact().rows.length : 0;
+    const totalAlerts = Math.max(alertDishes, radarRows);
+    if (alEl) {
+      alEl.textContent = String(totalAlerts);
+      alEl.style.color = totalAlerts > 0 ? 'var(--amber)' : 'var(--green)';
+    }
+
+    const curMonth = new Date().toISOString().slice(0, 7);
+    const albs = (this.db && Array.isArray(this.db.albaranes)) ? this.db.albaranes : [];
+    const monthSpend = albs.filter(a => a.sanitaryStatus !== 'rejected' && (a.date || '').startsWith(curMonth))
+      .reduce((s, a) => s + (Number(a.totalAmount) || 0), 0);
+    if (spEl) spEl.textContent = EUR.format(monthSpend);
+
+    const appcc = (this.db && this.db.appcc) || {};
+    const daily = (appcc.cleaningTasks || []).filter(t => t.frequencyGroup === 'daily');
+    const doneCount = daily.filter(t => t.done).length;
+    const ldPct = daily.length > 0 ? Math.round((doneCount / daily.length) * 100) : 100;
+    const today = new Date().toISOString().slice(0, 10);
+    const todayTemps = (appcc.tempLogs || []).filter(t => (t.timestamp || '').startsWith(today));
+    const tempAlerts = todayTemps.filter(t => t.isAlert).length;
+    if (apEl) {
+      apEl.textContent = `${ldPct}% L+D`;
+      apEl.style.color = tempAlerts > 0 ? 'var(--red)' : (ldPct === 100 ? 'var(--green)' : 'var(--amber)');
+    }
+    if (apSub) apSub.textContent = tempAlerts > 0 ? `⚠️ ${tempAlerts} alerta frío hoy` : `${todayTemps.length} lecturas frío hoy`;
+  }
+
+  async _sbChangePassword(newPassword) {
+    const pass = String(newPassword || '').trim();
+    if (pass.length < 6) {
+      toast('La nueva contraseña debe tener al menos 6 caracteres', 'w');
+      return { ok: false, error: 'MIN_LENGTH' };
+    }
+    if (!this._sbSession || !this._sbSession.access_token) {
+      toast('Inicia sesión en la nube para cambiar la contraseña', 'w');
+      return { ok: false, error: 'NOT_AUTHENTICATED' };
+    }
+    const res = await this._sbFetch('/auth/v1/user', {
+      method: 'PUT',
+      body: JSON.stringify({ password: pass })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = data.msg || data.error_description || 'No se pudo actualizar la contraseña';
+      toast(msg, 'e');
+      return { ok: false, error: msg };
+    }
+    const inp = document.getElementById('cfg-new-password');
+    if (inp) inp.value = '';
+    toast('🔐 Contraseña actualizada correctamente ✓');
+    return { ok: true };
   }
 
   async _openSuperadminModal() {
@@ -21539,6 +21653,10 @@ function doPost(e) {
     on('btn-open-superadmin', 'click', () => this._openSuperadminModal());
     on('btn-close-superadmin', 'click', () => document.getElementById('superadmin-modal')?.classList.remove('open'));
     on('btn-settings-logout', 'click', () => this._sbSignOut());
+    on('btn-settings-change-pass', 'click', () => {
+      const p = document.getElementById('cfg-new-password')?.value || '';
+      this._sbChangePassword(p);
+    });
     on('btn-saas-locked-logout', 'click', () => this._sbSignOut());
     on('btn-saas-locked-export', 'click', () => this._exportBackup());
     on('btn-grace-renew-wa', 'click', () => this._openSupportWhatsApp('Renovación de licencia GastroCost PRO'));
